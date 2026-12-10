@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Saarthi — idea note</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+:root { --navy:#292075; --ink:#1b1640; --ink2:#4b4770; --ink3:#6a6789; --cyan:#00b5ef; --cs:#e3f6fd; --berry:#c2185b; --bs:#fbe9f0; --paper:#f6f5f1; --line:#e6e3dc; --good:#0f8a5f; --serif:"Instrument Serif",Georgia,serif; --sans:"Schibsted Grotesk","Avenir Next",sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: var(--sans); color: var(--ink); font-size: 10.6pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+.page { width: 210mm; height: 297mm; padding: 16mm 17mm 14mm; position: relative; overflow: hidden; page-break-after: always; background: var(--paper); display: flex; flex-direction: column; gap: 6mm; }
+.page:last-child { page-break-after: auto; }
+.top { display: flex; justify-content: space-between; align-items: center; font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); font-weight: 600; }
+.top b { color: var(--navy); }
+.foot span:last-child { white-space: nowrap; }
+.foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 7.6pt; color: var(--ink3); border-top: 1px solid var(--line); padding-top: 3mm; gap: 8mm; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: 46pt; line-height: 1; letter-spacing: -.015em; }
+h1 em, h2 em { font-style: italic; color: var(--navy); }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 25pt; line-height: 1.08; letter-spacing: -.01em; }
+h3 { font-size: 11pt; font-weight: 700; }
+.eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); display: flex; align-items: center; gap: 2mm; }
+.eyebrow::before { content: ""; width: 2mm; height: 2mm; border-radius: 50%; background: var(--cyan); }
+.lede { font-size: 12.5pt; color: var(--ink2); line-height: 1.45; }
+p { color: var(--ink2); }
+b { color: var(--ink); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 4mm; padding: 5mm; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.stat .n { font-family: var(--serif); font-size: 30pt; line-height: 1; color: var(--berry); }
+.stat h3 { margin: 1.5mm 0 1mm; }
+.stat p { font-size: 9.2pt; line-height: 1.4; }
+.src { font-size: 7.2pt; color: var(--ink3); margin-top: 1.5mm; display: block; }
+.hero { border-radius: 5mm; overflow: hidden; height: 78mm; position: relative; }
+.hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+.hero .tag { position: absolute; left: 5mm; bottom: 5mm; background: #fff; border-radius: 3mm; padding: 3mm 4mm; font-size: 9pt; font-weight: 600; display: flex; gap: 2mm; align-items: center; }
+.dot { width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--good); }
+.breath { background: var(--navy); color: #fff; border-radius: 4mm; padding: 6mm 7mm; }
+.breath p { color: #e4e1fa; font-size: 12pt; line-height: 1.45; }
+.breath b { color: #fff; }
+.breath .eyebrow { color: #bfe9fa; margin-bottom: 2mm; }
+.list { display: grid; gap: 3.2mm; }
+.item { display: grid; grid-template-columns: 9mm 1fr; gap: 3mm; align-items: start; }
+.item .k { width: 9mm; height: 9mm; border-radius: 50%; background: var(--cs); color: var(--navy); display: grid; place-items: center; font-weight: 700; font-size: 10pt; }
+.item p { font-size: 9.8pt; }
+svg text { font-family: var(--sans); }
+.insight { background: var(--cs); border: 1px solid #c5eafa; border-radius: 4mm; padding: 5mm 6mm; display: grid; grid-template-columns: 1fr auto; gap: 6mm; align-items: center; }
+.insight p { color: var(--ink); font-size: 11.5pt; line-height: 1.4; }
+.insight .big { font-family: var(--serif); font-size: 40pt; line-height: .95; color: var(--navy); text-align: right; }
+.insight .big small { display: block; font-family: var(--sans); font-size: 8pt; color: var(--ink2); line-height: 1.3; margin-top: 1mm; }
+.shot { border-radius: 3mm; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 2mm 6mm rgba(27,22,64,.08); }
+.shot img { width: 100%; display: block; }
+.feat { display: grid; grid-template-columns: 25mm 1fr; gap: 4mm; align-items: center; padding: 3mm; }
+.feat .ph { border-radius: 2.5mm; overflow: hidden; height: 34mm; border: 1px solid var(--line); }
+.feat .ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.feat h3 { font-size: 10.5pt; }
+.feat p { font-size: 8.9pt; line-height: 1.38; margin-top: .8mm; }
+.pw { display: inline-block; margin-top: 1.5mm; font-size: 7.4pt; font-weight: 600; color: #075f80; background: var(--cs); padding: .6mm 2.2mm; border-radius: 9mm; }
+table { width: 100%; border-collapse: collapse; font-size: 9.2pt; }
+th { text-align: left; font-size: 7.6pt; letter-spacing: .07em; text-transform: uppercase; color: var(--ink3); padding: 0 2mm 2mm 0; border-bottom: 1px solid var(--line); }
+td { padding: 2.1mm 2mm 2.1mm 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink2); }
+td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.q { padding-left: 4.5mm; }
+.q li { font-size: 9.2pt; color: var(--ink2); margin-bottom: 1.3mm; line-height: 1.4; }
+.tight { gap: 4.2mm; }
+.time { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+.time div { border-top: 2px solid var(--navy); padding: 2.5mm 3mm 0 0; font-size: 8.6pt; color: var(--ink2); position: relative; }
+.time div::before { content: ""; position: absolute; top: -1.6mm; left: 0; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: var(--navy); }
+.time b { display: block; font-size: 9.4pt; }
+.time .now { border-top-color: var(--berry); } .time .now::before { background: var(--berry); }
+</style></head><body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="top"><span><b>Idea note</b> · for team discussion</span><span>SBI Life IdeationX 3.0 · 10 Dec 2026</span></div>
+  <div>
+    <div class="eyebrow">Working name: Saarthi</div>
+    <h1 style="margin-top:3mm">The insurance co-pilot that <em>never</em> calls you.</h1>
+  </div>
+  <div class="hero"><img src="../saarthi-app/assets/sofa.jpg" alt=""><div class="tag"><span class="dot"></span>Sales calls: off by default</div></div>
+  <div class="breath">
+    <div class="eyebrow">The idea in one breath</div>
+    <p>An SBI Life app where you answer a few questions once and an AI agent tests every plan against <b>5,000 simulated futures</b>. You get <b>three clear options, each with a confidence score and the reasoning shown</b>. You learn, compare and buy at your own pace. <b>Nobody rings you unless you book a slot.</b></p>
+  </div>
+  <div class="grid3">
+    <div class="card stat"><div class="n">95%</div><h3>get unwanted calls daily</h3><p>and 66% say most of them sell financial products.</p><span class="src">LocalCircles, Sept 2024</span></div>
+    <div class="card stat"><div class="n">26,667</div><h3>mis-selling complaints</h3><p>against life insurers in FY25, up 14% in a year.</p><span class="src">IRDAI Annual Report 2024-25</span></div>
+    <div class="card stat"><div class="n">25%</div><h3>of Gen Z feel sure</h3><p>they understand a term plan. The rest are guessing.</p><span class="src">Policybazaar survey, 2025</span></div>
+  </div>
+  <div class="foot"><span>Saarthi is a student concept. It is not an SBI Life product and is not endorsed by any company named.</span><span>1 / 4</span></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="top"><span><b>1. The problem</b></span><span>Saarthi · idea note</span></div>
+  <h2>People want protection. They do not want the <em>process</em> of buying it.</h2>
+  <div class="grid2">
+    <div class="list">
+      <div class="item"><span class="k">1</span><div><h3>Too many tabs</h3><p>Every insurer and aggregator shows different numbers in different formats. Comparing them is homework.</p></div></div>
+      <div class="item"><span class="k">2</span><div><h3>Too many calls</h3><p>Most quote forms ask for a phone number first. After that the calls come for weeks.</p></div></div>
+      <div class="item"><span class="k">3</span><div><h3>Too much jargon</h3><p>Sum assured, riders, ULIP, free-look. First-time buyers cannot tell what matters.</p></div></div>
+      <div class="item"><span class="k">4</span><div><h3>Too little trust</h3><p>The person advising you earns more when you buy the costlier plan.</p></div></div>
+    </div>
+    <div class="card">
+      <h3>Life cover is shrinking as a share of the economy</h3>
+      <p style="font-size:8.6pt">Life insurance premium as % of GDP</p>
+      <svg viewBox="0 0 300 150" style="width:100%;margin-top:2mm">
+        <g stroke="#e6e3dc"><line x1="30" x2="290" y1="20" y2="20"/><line x1="30" x2="290" y1="60" y2="60"/><line x1="30" x2="290" y1="100" y2="100"/></g>
+        <g font-size="9" fill="#7d7a99"><text x="24" y="23" text-anchor="end">3.2</text><text x="24" y="63" text-anchor="end">2.9</text><text x="24" y="103" text-anchor="end">2.6</text>
+        <text x="50" y="135" text-anchor="middle">FY22</text><text x="123" y="135" text-anchor="middle">FY23</text><text x="197" y="135" text-anchor="middle">FY24</text><text x="270" y="135" text-anchor="middle">FY25</text></g>
+        <path d="M50 20 L123 46.7 L197 73.3 L270 86.7 L270 118 L50 118Z" fill="#c2185b" opacity=".08"/>
+        <path d="M50 20 L123 46.7 L197 73.3 L270 86.7" fill="none" stroke="#c2185b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#fff" stroke="#c2185b" stroke-width="2"><circle cx="50" cy="20" r="3.5"/><circle cx="123" cy="46.7" r="3.5"/><circle cx="197" cy="73.3" r="3.5"/><circle cx="270" cy="86.7" r="3.5"/></g>
+        <g font-size="10" font-weight="700" fill="#1b1640"><text x="50" y="12" text-anchor="middle">3.2%</text><text x="123" y="38" text-anchor="middle">3.0%</text><text x="197" y="65" text-anchor="middle">2.8%</text><text x="270" y="78" text-anchor="middle">2.7%</text></g>
+      </svg>
+      <span class="src">IRDAI annual reports, FY2021-22 to FY2024-25. Third straight yearly fall.</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="grid2" style="align-items:center;gap:8mm">
+      <div>
+        <div class="eyebrow">What the data says</div>
+        <h3 style="font-size:13pt;margin-top:2mm;line-height:1.25">Policies people choose for themselves are the ones they keep.</h3>
+        <p style="margin-top:2mm;font-size:9.6pt">Five years after purchase, 71% of policies bought online are still being paid for. For policies sold through banks and other corporate agents, the figure is 43%. A policy that lapses protects nobody and loses the insurer money.</p>
+        <span class="src">Share of policies still active in the 61st month, by sales channel. IRDAI data reported by Cafemutual, Oct 2026.</span>
+      </div>
+      <svg viewBox="0 0 300 140" style="width:100%">
+        <g font-size="10" fill="#4b4770"><text x="0" y="24">Bought online</text><text x="0" y="56">Brokers</text><text x="0" y="88">Individual agents</text><text x="0" y="120">Banks, corporate agents</text></g>
+        <rect x="118" y="12" width="127.8" height="18" rx="4" fill="#292075"/><rect x="118" y="44" width="91.8" height="18" rx="4" fill="#cfcbe6"/><rect x="118" y="76" width="84.6" height="18" rx="4" fill="#cfcbe6"/><rect x="118" y="108" width="77.4" height="18" rx="4" fill="#c2185b"/>
+        <g font-size="11" font-weight="700" fill="#1b1640"><text x="251" y="25">71%</text><text x="215" y="57">51%</text><text x="208" y="89">47%</text><text x="201" y="121">43%</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="insight">
+    <p><b>The gap we are going after:</b> self-serve buyers are the most loyal customers an insurer can have, yet buying online is still rare. SBI Life sells about 60% of its business through bank branches, the channel where policies lapse most.</p>
+    <div class="big">0.87%<small>of individual life premium<br>was bought online in FY25</small></div>
+  </div>
+  <div class="foot"><span>Sources: IRDAI Annual Report 2024-25 (via Outlook Money, Business Standard); SBI Life FY26 earnings call (channel mix).</span><span>2 / 4</span></div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="top"><span><b>2. The solution</b></span><span>Saarthi · idea note</span></div>
+  <h2>One calm app that does the agent's job, <em>without</em> the agent's incentives.</h2>
+  <div class="shot"><img src="img/results_top.png" alt="Planner screen showing the cover needed and three plan options" style="height:74mm;object-fit:cover;object-position:top"></div>
+  <div class="grid2" style="gap:3mm">
+    <div class="card feat"><div class="ph"><img src="img/m_results.png" alt=""></div><div><h3>Plan: the agent and its simulation</h3><p>Answer four short screens. A Monte Carlo simulation runs 5,000 random futures per plan (different markets, prices and timing) and the agent picks the cheapest plan that keeps your family funded in 9 out of 10.</p><span class="pw">SBI Life products and pricing</span></div></div>
+    <div class="card feat"><div class="ph"><img src="img/learn_mods.png" alt="" style="object-position:left top"></div><div><h3>Learn: Bima School</h3><p>Six three-minute lessons, a jargon buster and a "cost of waiting" slider. Free to use without buying anything.</p><span class="pw">Proposed with Zerodha Varsity</span></div></div>
+    <div class="card feat"><div class="ph"><img src="img/m_ask.png" alt=""></div><div><h3>Ask: voice in your language</h3><p>Speak or type a question in Hindi, Bengali, Tamil, Telugu, Marathi or English and get a plain answer read back to you.</p><span class="pw">Gnani.ai-style voice AI</span></div></div>
+    <div class="card feat"><div class="ph"><img src="img/m_track.png" alt=""></div><div><h3>Track: everything at your door</h3><p>Paperless KYC, a health check at home, and documents picked up and delivered by a doorstep partner with live tracking.</p><span class="pw">DigiLocker + delivery partner</span></div></div>
+  </div>
+  <div class="grid2">
+    <div class="card" style="background:var(--navy);border-color:var(--navy)"><h3 style="color:#fff">The do-not-call promise</h3><p style="color:#d9d5f5;font-size:9.4pt;margin-top:1.5mm">A switch at the top of every screen. Calls are off by default. If you want a human, you pick a time and get exactly one call from a licensed SBI Life adviser.</p></div>
+    <div class="card"><h3>Money never leaves SBI Life</h3><p style="font-size:9.4pt;margin-top:1.5mm">Premiums go straight to the insurer by UPI AutoPay. There is no wallet and no middleman, so the app needs no new licence to hold money.</p></div>
+  </div>
+  <div class="foot"><span>Screens are from our working prototype. Prices and simulation results in it are illustrative, not real quotes. Photos: Unsplash; people shown are not customers.</span><span>3 / 4</span></div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page tight">
+  <div class="top"><span><b>3. Why it can work, and what we do next</b></span><span>Saarthi · idea note</span></div>
+  <h2>SBI Life already has the hard parts. Saarthi <em>connects</em> them.</h2>
+  <div class="card">
+    <table>
+      <tr><th>Who</th><th>What they bring</th><th>What they get</th></tr>
+      <tr><td>SBI Life</td><td>Products, underwriting, claims, a 25.5% share of private individual new business, 8 crore+ policyholders</td><td>Customers who stay, fewer complaints, a route to Gen Z</td></tr>
+      <tr><td>Gnani.ai</td><td>Speech recognition and voice in Indian languages</td><td>A large insurance deployment</td></tr>
+      <tr><td>Zerodha Varsity</td><td>2 million+ learners and a trusted teaching style; its insurance module covers health only today</td><td>A life-insurance chapter it does not have</td></tr>
+      <tr><td>Doorstep partner</td><td>Riders for document pickup, medical visits and welcome-kit delivery</td><td>Steady, scheduled order volume</td></tr>
+      <tr><td>DigiLocker, UPI</td><td>Paperless KYC and direct premium payment</td><td>Public rails, no commercial deal needed</td></tr>
+    </table>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="eyebrow">Why now</div>
+      <ul class="q" style="margin-top:2.5mm">
+        <li>IRDAI's goal is <b>Insurance for All by 2047</b>, and the competition brief asks for "reinvention".</li>
+        <li>Young adults are already looking: <b>83%</b> of 21 to 30 year olds research insurance, <b>36%</b> have bought any.</li>
+        <li>Voice AI in Indian languages is finally good enough to hold a real conversation.</li>
+        <li>TRAI logged 31 lakh spam-call complaints in 2025. Patience with tele-selling has run out.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Things to settle as a team</div>
+      <ul class="q" style="margin-top:2.5mm">
+        <li><b>Voice partner.</b> SBI Life signed with Sarvam AI in Feb 2026 for conversational AI. Do we pitch Gnani, or build on Sarvam?</li>
+        <li><b>Delivery partner.</b> Which one do we name, and is same-day pickup realistic outside metros?</li>
+        <li><b>Agents.</b> How do we show this helps SBI Life's 2.9 lakh agents instead of replacing them?</li>
+        <li><b>Proof.</b> Can we test the prototype with 20 to 30 classmates before Round 2?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <div class="eyebrow" style="margin-bottom:4mm">Competition timeline</div>
+    <div class="time">
+      <div class="now"><b>By 27 Dec 2026</b>Round 1: a 2-slide deck or 2-minute pitch. Draft attached.</div>
+      <div><b>4 to 17 Jan 2027</b>Round 2: 8 to 10 slides plus a 2-minute video.</div>
+      <div><b>1 to 8 Feb 2027</b>Zonal semi-final, in person.</div>
+      <div><b>17 to 18 Feb 2027</b>Grand finale. Winner: ₹10 lakh.</div>
+    </div>
+    <span class="src" style="margin-top:3mm">Dates as listed on Unstop on 10 Dec 2026. Registration closes 25 Dec. Teams of 2 to 4. Please re-check the live page before we rely on them.</span>
+  </div>
+  <div class="insight" style="grid-template-columns:1fr">
+    <p><b>What exists today:</b> a working web prototype of all five parts (Plan with the Monte Carlo agent, Learn, Ask, Track and the calls switch), this note, and a first 2-slide deck. Open the prototype, try to break it, and send back what confused you.</p>
+  </div>
+  <div class="foot"><span>Sources: SBI Life FY26 results release; Zerodha (Nov 2024); Bajaj Capital Suraksha Kavach Report 2025; TRAI; Cafemutual (agent count, Jun 2026); Angel One (Sarvam AI partnership).</span><span>4 / 4</span></div>
+</div>
+</body></html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saarthi — a no-call insurance co-pilot (student concept for IdeationX 3.0)</title>
+<meta name="claude:search" content="Saarthi is a student concept prototype of a no-call life insurance co-pilot, made for a case competition. A visitor answers a few questions, sees how much cover a family needs, compares three illustrative plans in a what-if lab, takes short insurance lessons, chats with a scripted assistant and follows a doorstep paperwork tracker. Calm, minimalist design in indigo and cyan. All prices are illustrative and it sells nothing.">
+<meta name="description" content="Student concept prototype: an AI co-pilot that compares life-cover scenarios for you, teaches the basics, answers by voice and never makes a sales call.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#home" aria-label="Saarthi home">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#292075"/><path d="M17 8.5c3 2.4 5.6 3 8 3.2 0 7-2.6 11.6-8 14-5.4-2.4-8-7-8-14 2.4-.2 5-.8 8-3.2z" fill="none" stroke="#00b5ef" stroke-width="2" stroke-linejoin="round"/><path d="M13.6 17.2l2.5 2.5 4.4-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">Saarthi</span>
+      <span class="brand-tag">Student concept<br>for SBI Life IdeationX 3.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#home" data-nav="home"><i data-ic="home"></i>Home</a>
+      <a href="#plan" data-nav="plan"><i data-ic="sliders"></i>Plan</a>
+      <a href="#learn" data-nav="learn"><i data-ic="book"></i>Learn</a>
+      <a href="#ask" data-nav="ask"><i data-ic="mic"></i>Ask</a>
+      <a href="#track" data-nav="track"><i data-ic="route"></i>Track</a>
+    </nav>
+    <button class="calls" id="callsToggle" role="switch" aria-checked="true" aria-label="Sales calls">
+      <span class="t">Sales calls: <b id="callsState">Off</b></span><span class="switch" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ================= HOME ================= -->
+<div class="view" id="v-home">
+  <section class="hero">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow rv"><i></i>Life cover, minus the phone calls</span>
+        <h1 class="display rv">Insurance that <em>never</em> calls you. It answers when you ask.</h1>
+        <p class="lede rv">Tell Saarthi about your life once. Its AI agent simulates 5,000 possible futures for every plan, picks the one that keeps your family safe in at least 9 out of 10, and shows its working. You decide, in your own time.</p>
+        <div class="hero-cta rv">
+          <a class="btn btn-primary" href="#plan">Find my cover in 90 seconds <i data-ic="arrow"></i></a>
+          <a class="btn btn-ghost" href="#ask"><i data-ic="mic"></i>Ask in your language</a>
+        </div>
+        <div class="hero-facts rv">
+          <div><b class="num">0</b><span>sales calls, unless you book one</span></div>
+          <div><b class="num" data-count="5000">5,000</b><span>futures simulated for every plan</span></div>
+          <div><b class="num">6</b><span>languages by voice</span></div>
+        </div>
+      </div>
+      <div class="hero-art rv">
+        <div class="hero-photo"><img src="assets/sofa.jpg" alt="A mother and her daughter laughing together on a sofa at home" width="1400" height="882"></div>
+        <div class="float float-2"><span class="dot-live"></span>Do-not-call promise is on</div>
+        <div class="float float-1">
+          <h4>Your best-fit cover</h4>
+          <div class="big num">₹1.5 Cr</div>
+          <div class="row"><span>Balanced plan</span><b class="num">₹1,215 / month</b></div>
+          <svg class="spark" viewBox="0 0 220 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C30 28 40 10 70 12 S110 26 140 14 S190 4 220 6" fill="none" stroke="#00b5ef" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="float float-3">
+          <h4>Confidence</h4>
+          <div class="big num">96%</div>
+          <div class="row"><span>of 5,000 futures</span><b class="num">funded</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><i></i>Why buying cover feels hard</span>
+        <h2 class="display">People want protection. They do not want the <em>process</em>.</h2>
+      </div>
+      <div class="pain">
+        <div class="card rv2">
+          <div class="n num">95%</div>
+          <h3>Too many calls</h3>
+          <p>of Indians surveyed get unwanted calls every day, and 66% say most of them sell financial products. Leave your number on one quote form and the phone does not stop.</p>
+          <span class="src">LocalCircles survey, Sept 2024 (71,000+ responses)</span>
+        </div>
+        <div class="card rv2">
+          <div class="n num">26,667</div>
+          <h3>Too little trust</h3>
+          <p>mis-selling complaints against life insurers in FY25, up 14% in a year. When the adviser earns on the sale, the advice is hard to believe.</p>
+          <span class="src">IRDAI Annual Report 2024-25</span>
+        </div>
+        <div class="card rv2">
+          <div class="n num">25%</div>
+          <h3>Too little clarity</h3>
+          <p>of Gen Z say they are very confident they understand a term plan. The rest open a dozen tabs, compare jargon and give up.</p>
+          <div class="tabs-viz" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <span class="src">Policybazaar survey, 2025 (4,620 respondents)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><i></i>How Saarthi works</span>
+        <h2 class="display">Four steps. No form that asks for your number first.</h2>
+      </div>
+      <div class="steps" id="steps">
+        <span class="prog" aria-hidden="true"></span>
+        <div class="step"><span class="b"><i data-ic="user"></i></span><span class="t">90 seconds</span><h3>Tell it once</h3><p>Age, income, who depends on you, what you owe. Sliders and taps, by voice if you prefer.</p></div>
+        <div class="step"><span class="b"><i data-ic="spark"></i></span><span class="t">Under a second</span><h3>It simulates 5,000 futures</h3><p>A Monte Carlo run varies markets, prices and the year things go wrong, then finds the smallest cover that holds up.</p></div>
+        <div class="step"><span class="b"><i data-ic="layers"></i></span><span class="t">Your pace</span><h3>Compare three, not thirty</h3><p>Three clear options with the reason for each. Change any number and watch the outcome move.</p></div>
+        <div class="step"><span class="b"><i data-ic="box"></i></span><span class="t">At your door</span><h3>Done without a branch visit</h3><p>e-KYC on your phone, documents picked up and delivered by a doorstep partner.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><i></i>What is inside</span>
+        <h2 class="display">One calm place for the whole journey.</h2>
+      </div>
+      <div class="bento">
+        <a class="card b-a rv2" href="#plan">
+          <span class="ic"><i data-ic="spark"></i></span>
+          <h3>The agent and its simulation</h3>
+          <p>A Monte Carlo engine tests each plan against 5,000 random futures and gives a confidence score. The agent then recommends the cheapest plan that clears 90%, and lists every step it took.</p>
+          <span class="pill" style="justify-self:start;background:rgba(255,255,255,.14);color:#fff">Open the planner <i data-ic="arrow"></i></span>
+          <svg class="mini-chart" viewBox="0 0 300 160" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00b5ef" stop-opacity=".5"/><stop offset="1" stop-color="#00b5ef" stop-opacity="0"/></linearGradient></defs><path d="M0 40 C60 44 120 60 180 90 S270 140 300 150 L300 160 L0 160Z" fill="url(#mg)"/><path d="M0 40 C60 44 120 60 180 90 S270 140 300 150" fill="none" stroke="#00b5ef" stroke-width="3"/><path d="M0 120 C20 130 40 150 60 158" fill="none" stroke="#ff7aa8" stroke-width="3" stroke-dasharray="5 5"/></svg>
+        </a>
+        <a class="card b-b rv2" href="#learn">
+          <span class="ic"><i data-ic="book"></i></span>
+          <h3>Bima School</h3>
+          <p>Three-minute lessons and a jargon buster, proposed with Zerodha Varsity. Learn first, buy later or never.</p>
+        </a>
+        <a class="card b-c rv2" href="#ask">
+          <span class="ic"><i data-ic="mic"></i></span>
+          <h3>Voice in six languages</h3>
+          <p>Ask out loud in Hindi, Bengali, Tamil and more. Built on a Gnani.ai-style voice stack.</p>
+        </a>
+        <a class="card b-d rv2" href="#track">
+          <span class="ic"><i data-ic="box"></i></span>
+          <h3>Doorstep paperwork</h3>
+          <p>Signatures, medicals and the policy kit come to you, with live tracking.</p>
+        </a>
+        <div class="card b-e rv2">
+          <span class="ic"><i data-ic="lock"></i></span>
+          <h3>Money stays with SBI Life</h3>
+          <p>Premiums go straight to the insurer through UPI AutoPay. No wallet, no middleman.</p>
+        </div>
+        <div class="card b-photo rv2">
+          <img src="assets/lift.jpg" alt="A father lifting his laughing toddler into the air" loading="lazy" width="900" height="1350">
+          <div class="cap">Cover is bought for the people in this picture. The app keeps them in view.</div>
+        </div>
+        <div class="card b-wide rv2">
+          <span class="ic"><i data-ic="link"></i></span>
+          <h3>Proposed partner stack</h3>
+          <p>Each partner does the one thing it is already good at. SBI Life owns the customer and the money.</p>
+          <div class="partner-row">
+            <span class="partner">SBI Life<small>Products, underwriting, claims</small></span>
+            <span class="partner">Gnani.ai<small>Voice AI in Indian languages</small></span>
+            <span class="partner">Zerodha Varsity<small>Insurance education</small></span>
+            <span class="partner">Doorstep partner<small>Document pickup and delivery</small></span>
+            <span class="partner">DigiLocker<small>Paperless KYC</small></span>
+            <span class="partner">YONO SBI<small>Reach to SBI customers</small></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap quote">
+      <div class="quote-img rv2"><img src="assets/doorway.jpg" alt="A young woman standing in a doorway reading on her phone" loading="lazy" width="900" height="1328"></div>
+      <div>
+        <span class="eyebrow"><i></i>The promise</span>
+        <blockquote style="margin-top:14px">“I chose my plan at 11 pm on a Tuesday. Nobody called me the next morning.”</blockquote>
+        <p class="small muted" style="margin-top:10px">Illustrative user story for this concept.</p>
+        <ul class="promise">
+          <li><i data-ic="check"></i><span><b>Calls are off by default.</b> A human adviser speaks to you only in a slot you book.</span></li>
+          <li><i data-ic="check"></i><span><b>The reason is always shown.</b> Every recommendation comes with its working.</span></li>
+          <li><i data-ic="check"></i><span><b>Learning is free.</b> You can use Bima School and the planner without buying anything.</span></li>
+        </ul>
+        <div class="hero-cta" style="margin-top:28px"><a class="btn btn-primary" href="#plan">Start my plan <i data-ic="arrow"></i></a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PLAN ================= -->
+<div class="view" id="v-plan">
+  <div class="wrap plan-shell">
+    <aside class="side">
+      <div class="side-photo card"><img src="assets/river.jpg" alt="A father holding his child, looking at lights across a river at dusk" width="1400" height="933"></div>
+      <ol class="card progress" id="progress" aria-label="Progress">
+        <li data-s="0"><span class="k">1</span>About you</li>
+        <li data-s="1"><span class="k">2</span>Your money</li>
+        <li data-s="2"><span class="k">3</span>Your people</li>
+        <li data-s="3"><span class="k">4</span>Your goals</li>
+        <li data-s="4"><span class="k">5</span>Your scenarios</li>
+      </ol>
+      <div class="card note"><i data-ic="lock"></i><span>Nothing here asks for a phone number. Figures are illustrative estimates for this prototype, not a quote.</span></div>
+    </aside>
+
+    <div>
+      <div class="card stage" id="stage">
+        <!-- step 1 -->
+        <div class="q" data-q="0">
+          <div><span class="eyebrow"><i></i>Step 1 of 4</span><h2 style="margin-top:10px">First, a little about you.</h2></div>
+          <div class="field">
+            <label for="age">Your age <span class="val num"><span id="ageV">27</span></span></label>
+            <input type="range" id="age" min="18" max="55" value="27">
+            <span class="hint">Cover costs less the younger you start.</span>
+          </div>
+          <div class="two">
+            <div class="field"><span class="lab">Gender</span>
+              <div class="chips" role="radiogroup" aria-label="Gender" data-group="gender">
+                <button class="chip" role="radio" aria-checked="true" data-v="f">Woman</button>
+                <button class="chip" role="radio" aria-checked="false" data-v="m">Man</button>
+              </div>
+            </div>
+            <div class="field"><span class="lab">Tobacco in the last year?</span>
+              <div class="chips" role="radiogroup" aria-label="Tobacco use" data-group="smoker">
+                <button class="chip" role="radio" aria-checked="true" data-v="n">No</button>
+                <button class="chip" role="radio" aria-checked="false" data-v="y">Yes</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- step 2 -->
+        <div class="q" data-q="1">
+          <div><span class="eyebrow"><i></i>Step 2 of 4</span><h2 style="margin-top:10px">What does your money look like?</h2></div>
+          <div class="field">
+            <label for="income">Yearly income <span class="val num">₹<span id="incomeV">9 L</span></span></label>
+            <input type="range" id="income" min="3" max="50" step="1" value="9">
+          </div>
+          <div class="field">
+            <label for="spend">Monthly family expenses <span class="val num">₹<span id="spendV">40,000</span></span></label>
+            <input type="range" id="spend" min="10" max="200" step="5" value="40">
+            <span class="hint">Rent, food, school, bills. What your family would still need each month.</span>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="loans">Loans outstanding <span class="val num">₹<span id="loansV">12 L</span></span></label>
+              <input type="range" id="loans" min="0" max="150" step="1" value="12">
+            </div>
+            <div class="field">
+              <label for="savings">Savings and existing cover <span class="val num">₹<span id="savingsV">6 L</span></span></label>
+              <input type="range" id="savings" min="0" max="150" step="1" value="6">
+            </div>
+          </div>
+        </div>
+        <!-- step 3 -->
+        <div class="q" data-q="2">
+          <div><span class="eyebrow"><i></i>Step 3 of 4</span><h2 style="margin-top:10px">Who depends on your income?</h2></div>
+          <div class="field"><span class="lab">Tap everyone who does</span>
+            <div class="chips" data-multi="deps">
+              <button class="chip" aria-pressed="true" data-v="spouse"><i data-ic="heart"></i>Spouse or partner</button>
+              <button class="chip" aria-pressed="false" data-v="parents"><i data-ic="users"></i>Parents</button>
+              <button class="chip" aria-pressed="false" data-v="sibling"><i data-ic="user"></i>Sibling</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="kids">Children <span class="val num"><span id="kidsV">1</span></span></label>
+            <input type="range" id="kids" min="0" max="4" value="1">
+          </div>
+          <div class="field">
+            <label for="years">Years they would need support <span class="val num"><span id="yearsV">20</span> yrs</span></label>
+            <input type="range" id="years" min="5" max="35" value="20">
+            <span class="hint">Usually until the youngest child is earning, or a parent's lifetime.</span>
+          </div>
+        </div>
+        <!-- step 4 -->
+        <div class="q" data-q="3">
+          <div><span class="eyebrow"><i></i>Step 4 of 4</span><h2 style="margin-top:10px">What must happen, no matter what?</h2></div>
+          <div class="field"><span class="lab">Pick the goals your cover should protect</span>
+            <div class="chips" data-multi="goals">
+              <button class="chip" aria-pressed="true" data-v="edu"><i data-ic="cap"></i>Children's education</button>
+              <button class="chip" aria-pressed="true" data-v="home"><i data-ic="home"></i>Home stays ours</button>
+              <button class="chip" aria-pressed="false" data-v="parents"><i data-ic="users"></i>Parents' care</button>
+              <button class="chip" aria-pressed="false" data-v="wedding"><i data-ic="heart"></i>A family wedding</button>
+              <button class="chip" aria-pressed="false" data-v="retire"><i data-ic="sun"></i>Spouse's retirement</button>
+            </div>
+          </div>
+          <div class="card note" style="box-shadow:none;background:var(--paper)"><i data-ic="spark"></i><span>Saarthi will now run a Monte Carlo simulation: 5,000 random futures for each plan, with a different shock year, market return and inflation rate every time.</span></div>
+        </div>
+
+        <div class="q-nav" id="qnav">
+          <button class="btn btn-ghost btn-sm" id="back"><i data-ic="back"></i>Back</button>
+          <button class="btn btn-primary" id="next">Continue <i data-ic="arrow"></i></button>
+        </div>
+
+        <div class="running" id="running" aria-live="polite">
+          <div class="ring"><svg viewBox="0 0 150 150"><circle class="tr" cx="75" cy="75" r="68"/><circle class="fg" id="ringFg" cx="75" cy="75" r="68"/></svg><b class="num" id="runN">0</b></div>
+          <h2 class="display" style="font-size:36px">Simulating possible futures</h2>
+          <ul class="run-list" id="runList">
+            <li><i data-ic="check"></i>Working out what your family needs each year</li>
+            <li><i data-ic="check"></i>Running 5,000 random futures for each plan</li>
+            <li><i data-ic="check"></i>Searching for the smallest cover that clears 90%</li>
+            <li><i data-ic="check"></i>Checking the pick against your budget</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="results" id="results">
+        <div class="card need">
+          <div>
+            <span class="eyebrow"><i></i>What your family would need</span>
+            <div class="fig num" id="needFig" style="margin-top:10px">₹1.50<small>Cr</small></div>
+            <p class="lede" style="font-size:16px;margin-top:10px" id="needLine"></p>
+          </div>
+          <div class="stack">
+            <div class="stack-bar" id="stackBar"></div>
+            <ul class="legend" id="stackLegend"></ul>
+          </div>
+        </div>
+
+        <div class="plans" role="radiogroup" aria-label="Plan options" id="plans"></div>
+
+        <div class="card why" id="why">
+          <span class="av"><i data-ic="spark"></i></span>
+          <div><p id="whyMain"></p><p id="whySub"></p></div>
+        </div>
+
+        <div class="card trace" id="trace"></div>
+
+        <div class="card lab-grid">
+          <div class="lab-ctl">
+            <div><span class="eyebrow"><i></i>What-if lab</span><h3 class="display" style="margin-top:8px">Change a number. See the outcome.</h3></div>
+            <div class="field">
+              <label for="cover">Cover amount <span class="val num">₹<span id="coverV">1.5 Cr</span></span></label>
+              <input type="range" id="cover" min="25" max="500" step="25" value="150">
+            </div>
+            <div class="field">
+              <label for="term">Policy term <span class="val num"><span id="termV">33</span> yrs</span></label>
+              <input type="range" id="term" min="10" max="40" value="33">
+            </div>
+            <button class="toggle-row" role="switch" aria-checked="true" data-rider="ci"><span>Critical illness cover<small>Pays a lump sum on diagnosis</small></span><span class="switch"></span></button>
+            <button class="toggle-row" role="switch" aria-checked="true" data-rider="acc"><span>Accident cover<small>Extra payout for accidental death</small></span><span class="switch"></span></button>
+            <button class="toggle-row" role="switch" aria-checked="false" data-rider="wop"><span>Premium waiver<small>Policy continues if you cannot work</small></span><span class="switch"></span></button>
+          </div>
+          <div class="chart-box">
+            <div class="chart-head">
+              <h3 id="chartTitle">If your income stopped today: where the family's money could go</h3>
+              <div class="chart-kpis">
+                <div class="a"><b class="num" id="kWith">90%</b>confidence with this plan</div>
+                <div class="b"><b class="num" id="kWithout">0%</b>with no cover</div>
+              </div>
+            </div>
+            <svg class="chart" id="runway" viewBox="0 0 520 300" role="img" aria-label="Range of the family's money over the years across simulated futures, with and without cover"></svg>
+            <div class="mc-hint" id="mcHint" aria-live="polite"></div>
+            <div class="chart-key"><span><i style="background:var(--navy)"></i>Middle outcome with this cover</span><span><i style="background:rgba(41,32,117,.25);height:10px"></i>8 in 10 futures fall in this band</span><span><i style="background:var(--berry)"></i>No cover</span></div>
+            <p class="small muted">Confidence is the share of 5,000 simulated futures in which the money never runs out while your family needs it. Assumptions: returns average 7% a year and swing by 10 points; prices rise 6% a year on average; the shock lands in a random year; 1 in 5 shocks is a critical illness, the rest a death.</p>
+          </div>
+        </div>
+
+        <div class="card act">
+          <div class="sum"><span class="small muted" id="actName">Balanced plan</span><b class="num" id="actPrice">₹1,215 a month</b></div>
+          <div class="btns">
+            <a class="btn btn-ghost btn-sm" href="#ask" id="askAbout"><i data-ic="mic"></i>Ask Saarthi about this</a>
+            <button class="btn btn-ghost btn-sm" id="redo"><i data-ic="back"></i>Change my answers</button>
+            <button class="btn btn-primary" id="lock">Lock this plan <i data-ic="arrow"></i></button>
+          </div>
+        </div>
+        <p class="small muted">Premiums shown are illustrative, built from typical market rates for a healthy applicant. A real quote depends on underwriting. Product names are examples of existing SBI Life plan types.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LEARN ================= -->
+<div class="view" id="v-learn">
+  <div class="wrap">
+    <div class="learn-hero">
+      <div style="display:grid;gap:18px">
+        <span class="eyebrow"><i></i>Bima School</span>
+        <h1 class="display" style="font-size:clamp(40px,5.4vw,70px)">Understand insurance in the time it takes to drink a <em>chai</em>.</h1>
+        <p class="lede">Six short lessons, written the way a friend would explain it. No product is sold inside a lesson.</p>
+        <div class="collab"><span class="pill plain">Proposed collaboration</span><span><b>SBI Life × Zerodha Varsity</b>. Varsity has 2 million+ learners and an insurance module that covers health only. Life cover is the missing chapter.</span></div>
+      </div>
+      <div class="ph">
+        <img src="assets/friends.jpg" alt="A group of young friends sitting together and smiling" width="1400" height="934">
+        <div class="xp"><span><span id="xpN" class="num">0</span> / 6 lessons</span><span class="bar"><i id="xpBar"></i></span><span class="pill good" id="xpPts">0 XP</span></div>
+      </div>
+    </div>
+
+    <section style="padding:40px 0">
+      <div class="mods" id="mods"></div>
+    </section>
+
+    <section style="padding:20px 0 56px">
+      <div class="card wait">
+        <div style="display:grid;gap:16px">
+          <span class="eyebrow"><i></i>Try it yourself</span>
+          <h3 class="display">The cost of waiting</h3>
+          <p class="muted" style="font-size:15px">The same ₹1 crore cover, bought at different ages. Drag to see what each year of delay adds.</p>
+          <div class="field">
+            <label for="waitAge">I buy at age <span class="val num"><span id="waitV">25</span></span></label>
+            <input type="range" id="waitAge" min="22" max="45" value="25">
+          </div>
+          <p style="font-size:15px" id="waitLine"></p>
+        </div>
+        <svg class="chart" id="waitChart" viewBox="0 0 640 280" role="img" aria-label="Yearly premium for one crore cover by age at purchase"></svg>
+      </div>
+    </section>
+
+    <section style="padding:0 0 80px">
+      <div class="sec-head"><span class="eyebrow"><i></i>Jargon buster</span><h2 class="display">Tap a word. Get it in one line.</h2></div>
+      <div class="flip-grid" id="flips"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= ASK ================= -->
+<div class="view" id="v-ask">
+  <div class="wrap ask">
+    <div class="card orb-card">
+      <canvas id="orb" width="480" height="480" aria-hidden="true"></canvas>
+      <h2 id="orbTitle">Ask me anything about life cover</h2>
+      <p id="orbSub">Tap the mic and speak, or type on the right.</p>
+      <button class="mic" id="mic" aria-label="Start speaking"><i data-ic="mic"></i></button>
+      <div class="langs" role="radiogroup" aria-label="Language" id="langs">
+        <button class="lang" role="radio" aria-checked="true" data-l="en">English</button>
+        <button class="lang" role="radio" aria-checked="false" data-l="hi">हिन्दी</button>
+        <button class="lang" role="radio" aria-checked="false" data-l="bn">বাংলা</button>
+        <button class="lang" role="radio" aria-checked="false" data-l="ta">தமிழ்</button>
+        <button class="lang" role="radio" aria-checked="false" data-l="te">తెలుగు</button>
+        <button class="lang" role="radio" aria-checked="false" data-l="mr">मराठी</button>
+      </div>
+      <span class="pw">Voice layer proposed on Gnani.ai speech models. This demo uses your browser's speech engine and scripted answers.</span>
+    </div>
+    <div class="card chat">
+      <div class="chat-head"><h3>Conversation</h3><button class="pill plain" id="speakToggle" aria-pressed="true" style="min-height:36px"><i data-ic="volume"></i><span>Read answers aloud: On</span></button></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div>
+        <div class="sugg" id="sugg"></div>
+        <form class="composer" id="composer">
+          <label class="skip" for="askInput">Your question</label>
+          <input id="askInput" autocomplete="off" placeholder="Type a question, e.g. how much cover do I need?">
+          <button class="send" aria-label="Send"><i data-ic="send"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TRACK ================= -->
+<div class="view" id="v-track">
+  <div class="wrap track">
+    <div class="card tl">
+      <div class="tl-head">
+        <div><span class="eyebrow"><i></i>From decision to policy</span><h2 class="display" style="margin-top:8px">Everything comes to you.</h2></div>
+        <button class="btn btn-ghost btn-sm" id="advance"><i data-ic="play"></i>Play next step</button>
+      </div>
+      <div id="tlList"></div>
+    </div>
+    <aside class="rail">
+      <div class="card policy">
+        <div><span class="lbl">Your plan</span><div class="v num" id="pCover">₹1.5 Cr</div></div>
+        <div class="grid">
+          <div><span class="lbl">Plan</span><b id="pName">Balanced</b></div>
+          <div><span class="lbl">Premium</span><b class="num" id="pPrem">₹1,215 / mo</b></div>
+          <div><span class="lbl">Term</span><b class="num" id="pTerm">33 years</b></div>
+          <div><span class="lbl">Status</span><b id="pStatus">Plan locked</b></div>
+        </div>
+      </div>
+      <div class="card kv">
+        <h3>Need a person? You choose when.</h3>
+        <p class="small muted">A licensed SBI Life adviser calls only in the slot you pick. One call, then silence.</p>
+        <div class="slots" id="slots">
+          <button class="chip" aria-pressed="false">Today 7:30 pm</button>
+          <button class="chip" aria-pressed="false">Sat 11:00 am</button>
+          <button class="chip" aria-pressed="false">Sun 5:00 pm</button>
+        </div>
+      </div>
+      <div class="card kv">
+        <h3>Standing promises</h3>
+        <ul style="display:grid;gap:9px">
+          <li><i data-ic="check"></i>30-day free-look: cancel for a refund if you change your mind</li>
+          <li><i data-ic="check"></i>Premium goes to SBI Life directly by UPI AutoPay</li>
+          <li><i data-ic="check"></i>Your data is never passed to tele-callers</li>
+        </ul>
+      </div>
+      <div class="claim-ph">
+        <img src="assets/paper.jpg" alt="Two elderly women sitting together, one holding a sheet of paper" loading="lazy" width="900" height="1349">
+        <div class="cap"><b>One-tap claim for the nominee</b>Papers are collected at home and the status is read out in their language.</div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Saarthi is a student concept prototype</b> made for SBI Life's IdeationX 3.0 case competition. It is not an SBI Life product, is not affiliated with or endorsed by SBI Life, Zerodha, Gnani.ai or any other company named, and does not sell insurance.</p>
+    <p>All premiums, cover amounts and outcomes are illustrative calculations. Nothing here is financial advice. Partner names describe proposed integrations only. Photos are free-licence images from Unsplash (Vivek Kumar, BenMoses M, Vidit Goswami, Dewang Gupta, Anubhav Shekhar, Zoshua Colah, Anil Reddy). The people shown are not customers and have no connection to this concept.</p>
+  </div>
+</footer>
+
+<nav class="bnav" aria-label="Primary (mobile)">
+  <a href="#home" data-nav="home"><i data-ic="home"></i>Home</a>
+  <a href="#plan" data-nav="plan"><i data-ic="sliders"></i>Plan</a>
+  <a href="#learn" data-nav="learn"><i data-ic="book"></i>Learn</a>
+  <a href="#ask" data-nav="ask"><i data-ic="mic"></i>Ask</a>
+  <a href="#track" data-nav="track"><i data-ic="route"></i>Track</a>
+</nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="lessonTitle">
+  <div class="sheet">
+    <button class="x" id="modalX" aria-label="Close lesson"><i data-ic="x"></i></button>
+    <span class="eyebrow" id="lessonTitle"><i></i>Lesson</span>
+    <div class="dots" id="dots"></div>
+    <div class="slide" id="slide"></div>
+    <div style="display:flex;justify-content:space-between;gap:10px">
+      <button class="btn btn-ghost btn-sm" id="lPrev"><i data-ic="back"></i>Back</button>
+      <button class="btn btn-primary btn-sm" id="lNext">Next <i data-ic="arrow"></i></button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="app.js"></script>
+<script type="module" src="hero3d.js"></script>
+</body>
+</html>
