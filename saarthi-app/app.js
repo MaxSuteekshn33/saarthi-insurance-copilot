@@ -212,9 +212,9 @@
   }
 
   const PLANS = {
-    essential: { name: 'Essential', sub: 'Pure term cover', riders: { ci: false, acc: false, wop: false }, pts: ['Full cover for your family', 'Lowest cost for the amount', 'Add riders later if life changes'], eg: 'Similar to a plain online term plan such as SBI Life eShield Next' },
-    balanced: { name: 'Balanced', sub: 'Term cover with health riders', riders: { ci: true, acc: true, wop: false }, pts: ['Full cover for your family', 'Lump sum on a critical illness', 'Extra payout for an accident'], eg: 'Term plan with critical illness and accident riders' },
-    grow: { name: 'Protect + Grow', sub: 'Cover plus a goal fund', riders: { ci: true, acc: true, wop: true }, pts: ['Everything in Balanced', 'Premium waiver if you cannot work', 'Monthly goal fund for education'], eg: 'Term plan plus a market-linked savings plan such as SBI Life eWealth Plus' }
+    essential: { name: 'Essential', sub: 'Pure term cover', riders: { ci: false, acc: false, wop: false }, pts: ['Full cover for your family', 'Lowest cost for the amount', 'Add riders later if life changes'], eg: 'SBI Life plan of this type: Smart Shield Plus', prods: ['smart_shield_plus'] },
+    balanced: { name: 'Balanced', sub: 'Term cover with health riders', riders: { ci: true, acc: true, wop: false }, pts: ['Full cover for your family', 'Lump sum on a critical illness', 'Extra payout for an accident'], eg: 'SBI Life Smart Shield Plus with the Accident Benefit Rider', prods: ['smart_shield_plus', 'rider_acc', 'gap_ci'] },
+    grow: { name: 'Protect + Grow', sub: 'Cover plus a goal fund', riders: { ci: true, acc: true, wop: true }, pts: ['Everything in Balanced', 'Premium waiver if you cannot work', 'Monthly goal fund for education'], eg: 'SBI Life Smart Shield Plus with a goal plan alongside', prods: ['smart_shield_plus', 'rider_acc', 'gap_ci'] }
   };
   let NEED = null, REC = 'balanced', CONF = {};
   const planPrice = k => { const p = PLANS[k]; const inv = k === 'grow' ? Math.round(S.income * 100000 * .05 / 12 / 100) * 100 : 0; return { prem: premiumYear(NEED.cover, C.term, p.riders) / 12, inv }; };
@@ -278,7 +278,19 @@
     }[k];
     $('#whyMain').textContent = (k === REC ? 'Why this one: ' : 'About this option: ') + why;
     $('#whySub').textContent = k === REC ? 'Saarthi picks the lowest-cost plan that clears its 90% confidence target and stays within a safe share of your income. It earns nothing extra on a costlier plan.' : `Saarthi's pick for your numbers is still ${PLANS[REC].name}.`;
-    updateLab(first);
+    updateLab(first); renderFit(k);
+  }
+  // The real SBI Life plans behind the chosen option, matched to this person's goals and budget.
+  function renderFit(k) {
+    const SBI = window.SBI; if (!SBI) return;
+    const ids = PLANS[k].prods.slice(), small = NEED.cover <= 25;
+    if (small) ids[0] = 'saral_jeevan';
+    if (k === 'grow') { ids.push(S.goals.includes('edu') && S.kids > 0 ? (S.income >= 12 ? 'scholar_plus' : 'platina_young') : S.goals.includes('retire') ? 'retire_smart_plus' : 'ewealth_plus'); }
+    const why = { smart_shield_plus: `Pure term cover of ₹${lakh(NEED.cover)}. This is what pays your family the full amount.`, saral_jeevan: `A simple standard term plan for a cover of ₹${lakh(NEED.cover)}.`, rider_acc: 'Adds an extra payout if death is caused by an accident.', gap_ci: 'The simulation counts on a lump sum for a critical illness. SBI Life does not sell that add-on today, so Saarthi flags it instead of hiding it.', scholar_plus: `Your ₹${inr(planPrice('grow').inv)} a month goal fund, invested for your child's education. Premiums are waived if you are not around.`, platina_young: 'A guaranteed amount for your child, with premiums waived if you are not around.', retire_smart_plus: 'Builds a retirement fund for your spouse from the monthly goal amount.', ewealth_plus: `Your ₹${inr(planPrice('grow').inv)} a month goal fund, invested in market-linked funds with no entry charge.` };
+    const items = ids.map(id => SBI.byId[id]).filter(Boolean);
+    $('#fit').innerHTML = `<div class="fit-head"><div><span class="eyebrow"><i></i>Real plans behind this option</span><h3 class="display" style="margin-top:8px">What ${PLANS[k].name} is made of at SBI Life.</h3></div><span class="pill plain">${svg('layers')}From SBI Life's public brochures, ${SBI.asOf}</span></div>
+      <div class="fit-list">${items.map(p => `<div class="fit-item${p.type === 'gap' ? ' gapi' : ''}"><span class="pill ${p.type === 'gap' ? 'berry' : 'plain'}" style="justify-self:start">${p.cat}</span><h4>${p.name}</h4><p class="fwhy">${why[p.id] || ''}</p><ul>${p.facts.slice(0, 3).map(f => `<li>${svg('check')}<span>${f}</span></li>`).join('')}</ul>${p.url ? `<a href="${p.url}" target="_blank" rel="noopener">${svg('link')}Official page</a>` : ''}</div>`).join('')}</div>
+      <p class="small muted">${SBI.note}</p>`;
   }
   function renderTrace() {
     const steps = [
@@ -335,7 +347,7 @@
     if (G && animate) { const p = $('#pW'), len = p.getTotalLength(); G.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.out', delay: .5 }); G.from('#pBand', { opacity: 0, duration: 1, delay: 1.1 }); }
   }
   $('#redo').addEventListener('click', () => { $('#results').classList.remove('on'); $('#stage').style.display = ''; $('#qnav').style.display = ''; showStep(0, -1); });
-  $('#lock').addEventListener('click', () => { C.locked = true; trackStep = 1; syncPolicy(); renderTL(); toast('Plan locked. Nothing is charged until you finish KYC.'); location.hash = '#track'; });
+  $('#lock').addEventListener('click', () => { C.locked = true; handoff(); trackStep = 1; syncPolicy(); renderTL(); toast('Plan locked. Nothing is charged until you finish KYC.'); location.hash = '#track'; });
   enter.plan = () => { if (!$('#results').classList.contains('on') && !$('#running').classList.contains('on')) showStep(step); };
 
   /* ---------- LEARN ---------- */
@@ -515,10 +527,18 @@
     if (trackStep >= TL.length) toast('All done. Your cover is active.');
   }
   $('#advance').addEventListener('click', advance);
-  $('#slots').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; $$('#slots .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b))); toast(`Booked: one call, ${b.textContent}. Nothing before or after.`); });
+  $('#slots').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; $$('#slots .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b))); handoff(b.textContent); toast(`Booked: one call, ${b.textContent}. Your adviser sees your simulation first.`); });
   function syncPolicy() {
     $('#pCover').textContent = '₹' + lakh(C.cover); $('#pName').textContent = PLANS[C.plan].name + (C.custom ? ' (custom)' : '');
     $('#pPrem').textContent = `₹${inr(C.prem || 0)} / mo`; $('#pTerm').textContent = C.term + ' years';
+  }
+  // Share the locked plan with the advisor window (same device only, nothing is sent to a server).
+  function handoff(slot) {
+    if (!NEED) return;
+    try {
+      const prev = JSON.parse(localStorage.getItem('saarthi_handoff') || 'null') || {};
+      localStorage.setItem('saarthi_handoff', JSON.stringify({ S, plan: PLANS[C.plan].name, cover: C.cover, term: C.term, prem: C.prem, conf: C.conf, slot: slot || prev.slot || '', lang: { en: 'English', hi: 'Hindi', bn: 'Bengali', ta: 'Tamil', te: 'Telugu', mr: 'Marathi' }[lang], at: Date.now() }));
+    } catch (e) { /* storage unavailable */ }
   }
   let trackDone = false;
   enter.track = () => { if (!NEED) { C.prem = premiumYear(C.cover, C.term, C) / 12; } syncPolicy(); renderTL(); if (G && !trackDone) { trackDone = true; G.from('.tl-item', { opacity: 0, x: -18, duration: .5, ease: 'power3.out', stagger: .08, delay: .1 }); G.from('.rail > *', { opacity: 0, y: 22, duration: .55, ease: 'power3.out', stagger: .1, delay: .2 }); } };

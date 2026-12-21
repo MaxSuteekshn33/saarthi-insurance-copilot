@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Saarthi — research note and version 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+:root { --navy:#292075; --ink:#1b1640; --ink2:#4b4770; --ink3:#6a6789; --cyan:#00b5ef; --cs:#e3f6fd; --berry:#c2185b; --bs:#fbe9f0; --paper:#f6f5f1; --line:#e6e3dc; --good:#0f8a5f; --gs:#e4f4ec; --serif:"Instrument Serif",Georgia,serif; --sans:"Schibsted Grotesk","Avenir Next",sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: var(--sans); color: var(--ink); font-size: 9.8pt; line-height: 1.46; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+.page { width: 210mm; height: 297mm; padding: 14mm 16mm 12mm; position: relative; overflow: hidden; page-break-after: always; background: var(--paper); display: flex; flex-direction: column; gap: 4.6mm; }
+.page:last-child { page-break-after: auto; }
+.top { display: flex; justify-content: space-between; font-size: 7.6pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); font-weight: 600; }
+.top b { color: var(--navy); }
+.foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 7.2pt; color: var(--ink3); border-top: 1px solid var(--line); padding-top: 2.6mm; gap: 8mm; }
+.foot span:last-child { white-space: nowrap; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: 42pt; line-height: 1; letter-spacing: -.015em; }
+h1 em, h2 em { font-style: italic; color: var(--navy); }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 23pt; line-height: 1.08; letter-spacing: -.01em; }
+h3 { font-size: 10.4pt; font-weight: 700; }
+.eyebrow { font-size: 7.8pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); display: flex; align-items: center; gap: 2mm; }
+.eyebrow::before { content: ""; width: 2mm; height: 2mm; border-radius: 50%; background: var(--cyan); }
+.lede { font-size: 11.6pt; color: var(--ink2); line-height: 1.42; }
+p, li { color: var(--ink2); }
+b { color: var(--ink); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 3.5mm; padding: 4.2mm 4.6mm; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.6mm; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.6mm; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.2mm; }
+.n { font-family: var(--serif); font-size: 26pt; line-height: 1; color: var(--berry); }
+.n.g { color: var(--good); } .n.v { color: var(--navy); }
+.stat h3 { margin: 1.2mm 0 .8mm; }
+.stat p { font-size: 8.6pt; line-height: 1.36; }
+.src { font-size: 6.9pt; color: var(--ink3); margin-top: 1.2mm; display: block; }
+.dark { background: var(--navy); border-color: var(--navy); }
+.dark p, .dark li { color: #e4e1fa; } .dark b, .dark h3 { color: #fff; } .dark .eyebrow { color: #bfe9fa; }
+.soft { background: var(--cs); border-color: #c5eafa; }
+.warn { background: var(--bs); border-color: #f3c9d9; }
+.ok { background: var(--gs); border-color: #bfe3d2; }
+ul { padding-left: 4.2mm; display: grid; gap: 1.3mm; }
+ul.tight { gap: .8mm; font-size: 9pt; }
+table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+th { text-align: left; font-size: 7.1pt; letter-spacing: .07em; text-transform: uppercase; color: var(--ink3); padding: 0 2mm 1.6mm 0; border-bottom: 1px solid var(--line); }
+td { padding: 1.7mm 2mm 1.7mm 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink2); line-height: 1.34; }
+td:first-child { color: var(--ink); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.r, th.r { text-align: right; padding-right: 0; white-space: nowrap; }
+.shot { border-radius: 3mm; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 2mm 6mm rgba(27,22,64,.08); }
+.shot img { width: 100%; display: block; }
+.cap { font-size: 7.8pt; color: var(--ink3); margin-top: 1.4mm; }
+svg text { font-family: var(--sans); }
+.tag { display: inline-block; font-size: 7.2pt; font-weight: 700; padding: .5mm 2.2mm; border-radius: 9mm; background: var(--cs); color: #075f80; }
+.tag.b { background: var(--bs); color: #8e1043; } .tag.g { background: var(--gs); color: #0b6646; }
+.k { width: 7mm; height: 7mm; border-radius: 50%; background: var(--cs); color: var(--navy); display: inline-grid; place-items: center; font-weight: 700; font-size: 8.6pt; flex: none; }
+.row { display: flex; gap: 3mm; align-items: flex-start; }
+.small { font-size: 8.6pt; line-height: 1.38; }
+</style></head><body>
+
+<!-- 1 -->
+<section class="page">
+  <div class="top"><span><b>Saarthi</b> · research note and version 2</span><span>IdeationX 3.0 · 21 Dec 2026</span></div>
+  <div style="display:grid;gap:5mm;margin-top:6mm">
+    <span class="eyebrow">For the team to read and pick apart</span>
+    <h1>What SBI Life is struggling with, and what we <em>changed</em> because of it.</h1>
+    <p class="lede">We took the feedback on version 1, went back to the public record on SBI Life, read its current product pages, and rebuilt the prototype with two windows: one for the buyer and one for the advisor. This note is the evidence and the list of what is still weak.</p>
+  </div>
+  <div class="g4" style="margin-top:2mm">
+    <div class="card stat"><div class="n">58.1%</div><h3>stay to year five</h3><p>SBI Life's 61st-month persistency in FY26, down from 62.7%. HDFC Life is at 66%.</p></div>
+    <div class="card stat"><div class="n">9.2%</div><h3>is protection</h3><p>of FY26 new business. 59% is market-linked plans. Only about 4% of bank-branch sales are protection.</p></div>
+    <div class="card stat"><div class="n">60%</div><h3>comes via SBI branches</h3><p>of FY26 new business, sold by about 59,000 bank staff. We found no advice tool built for them.</p></div>
+    <div class="card stat"><div class="n">0</div><h3>critical illness plans</h3><p>on SBI Life's individual shelf today. Our simulation shows this is the gap that moves outcomes most.</p></div>
+  </div>
+  <div class="card dark" style="padding:6mm 6.5mm">
+    <span class="eyebrow" style="margin-bottom:2mm">The one-paragraph version</span>
+    <p style="font-size:11pt;line-height:1.45"><b>SBI Life does not have a selling problem. It has a keeping and advising problem.</b> It leads the industry on first-year renewals, then loses customers by year five. It sells mostly investment plans through bank counters, and little pure protection. It already uses Sarvam AI to answer product questions for 3.5 lakh sellers. Nobody, including Sarvam, is yet telling a seller <b>which family is under-covered, which policy is about to lapse, and which plan must not be sold to this person.</b> That is what Saarthi version 2 does.</p>
+  </div>
+  <div class="g3">
+    <div class="card"><h3>Inside this note</h3><ul class="tight" style="margin-top:1.5mm"><li>The feedback and what we did</li><li>Six pain points, with numbers</li><li>What SBI Life and rivals already do</li></ul></div>
+    <div class="card"><h3>&nbsp;</h3><ul class="tight" style="margin-top:1.5mm"><li>SBI Life's current plan shelf</li><li>The two windows, with screenshots</li><li>What we have, what to do better</li></ul></div>
+    <div class="card soft"><h3>How to read the numbers</h3><p class="small" style="margin-top:1mm">Company figures come from broker notes and call summaries, because SBI Life's own filings would not open for our tools. Page 8 lists what to re-check by hand.</p></div>
+  </div>
+  <div class="foot"><span>Student concept for a case competition. Not an SBI Life document. All figures are from public sources listed on page 8.</span><span>1 / 8</span></div>
+</section>
+
+<!-- 2 -->
+<section class="page">
+  <div class="top"><span><b>Saarthi</b> · research note and version 2</span><span>Feedback and response</span></div>
+  <span class="eyebrow">Part 1</span>
+  <h2>Four pieces of feedback, and what each one <em>changed</em>.</h2>
+  <div class="card">
+    <table>
+      <tr><th style="width:27%">Feedback</th><th style="width:36%">What we found</th><th>What we changed</th></tr>
+      <tr><td>“SBI works with Sarvam AI. Naming Gnani is a problem.”</td><td>Correct. Sarvam announced the SBI Life partnership in Feb 2026: a WhatsApp assistant for 3.5 lakh+ sellers in 11 languages, with voice servicing for 8 crore+ customers planned.</td><td>Gnani is removed everywhere. The voice layer is now proposed on Sarvam. We also stopped pitching “a vernacular question-answer bot”, because Sarvam already is one.</td></tr>
+      <tr><td>“Make two windows: a buyer and an agent login.”</td><td>SBI Life has about 3.1 lakh agents and 64,000 bank staff who sell. Its agent app, Smart Advisor, is a dashboard and calculator with no advice features listed.</td><td>Built an advisor window with a sign-in, a daily list, a client book, a walk-in simulator and a plan shelf. Both windows run the same simulation.</td></tr>
+      <tr><td>“Research the real policy packages and use them.”</td><td>Read every individual plan page on sbilife.co.in. Two surprises: eShield Next is no longer sold (replaced by Smart Shield Plus), and there is no critical illness plan or rider.</td><td>Both windows now name real, current plans. Where the simulation needs something SBI Life does not sell, the app says so openly.</td></tr>
+      <tr><td>“Test the prototype with a few people.”</td><td>Not done yet. Nobody outside the team has used it.</td><td>A one-page test plan is on page 7. Five buyers and two people who have sold insurance would be enough for round one.</td></tr>
+    </table>
+  </div>
+  <div class="g2" style="align-items:start">
+    <div><div class="shot"><img src="img/a_today.png" alt="Advisor window: today view"></div><p class="cap">The advisor's first screen. Three people asked to talk; seven families are under-covered; three renewals may slip.</p></div>
+    <div style="display:grid;gap:3.6mm">
+      <div class="card ok"><h3>The idea in version 2</h3><p class="small" style="margin-top:1mm">The buyer plans alone, in their own time. If they want a person, they book a slot. The advisor sees that request with the buyer's simulation attached, so the call starts where the buyer stopped. The advisor cannot call anyone who has not asked, and cannot send a plan that fails the suitability check.</p></div>
+      <div class="card"><h3>Why this helps existing agents</h3><ul class="tight" style="margin-top:1.2mm"><li>They get warm requests in place of cold lists.</li><li>They get a ranked list of existing clients to serve.</li><li>They get words to use, in the client's language.</li><li>Renewal commission is protected, because lapses are flagged early.</li></ul></div>
+      <div class="card warn"><h3>One thing we could not do</h3><p class="small" style="margin-top:1mm">You asked us to use a Google model for the research. No Gemini tool or key is set up on this machine, so the research was done with web search and page reading only. If you run the same questions through Gemini, compare its answers with pages 3 to 5.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Sarvam details: sarvam.ai case study (18 Feb 2026), Business Today (26 Feb 2026). Agent and staff counts: company releases and H1 FY27 call summaries.</span><span>2 / 8</span></div>
+</section>
+
+<!-- 3 -->
+<section class="page">
+  <div class="top"><span><b>Saarthi</b> · research note and version 2</span><span>Pain points</span></div>
+  <span class="eyebrow">Part 2</span>
+  <h2>Six pain points, in order of how much a product like ours can <em>move</em> them.</h2>
+  <div class="g2">
+    <div class="card">
+      <h3>1. Customers stay one year, then drift away</h3>
+      <svg viewBox="0 0 330 150" style="width:100%;margin-top:2mm">
+        <g font-size="8" fill="#6a6789">
+          <line x1="64" x2="320" y1="128" y2="128" stroke="#e6e3dc"/>
+          <text x="0" y="24">Tata AIA</text><rect x="64" y="14" width="221.6" height="13" rx="3" fill="#cfcce6"/><text x="290" y="24" fill="#1b1640" font-weight="600">69.3%</text>
+          <text x="0" y="44">HDFC Life</text><rect x="64" y="34" width="211.2" height="13" rx="3" fill="#cfcce6"/><text x="280" y="44" fill="#1b1640" font-weight="600">66.0%</text>
+          <text x="0" y="64">ICICI Pru</text><rect x="64" y="54" width="200" height="13" rx="3" fill="#cfcce6"/><text x="269" y="64" fill="#1b1640" font-weight="600">62.5%</text>
+          <text x="0" y="84">LIC</text><rect x="64" y="74" width="195.3" height="13" rx="3" fill="#cfcce6"/><text x="264" y="84" fill="#1b1640" font-weight="600">61.0%</text>
+          <text x="0" y="104" fill="#292075" font-weight="700">SBI Life</text><rect x="64" y="94" width="188" height="13" rx="3" fill="#c2185b"/><text x="257" y="104" fill="#8e1043" font-weight="700">58.8%</text>
+          <text x="0" y="124">Bajaj Life</text><rect x="64" y="114" width="167" height="13" rx="3" fill="#cfcce6"/><text x="236" y="124" fill="#1b1640" font-weight="600">52.2%</text>
+          <text x="64" y="143">Share of premium still being paid in month 61 (H1 FY27)</text>
+        </g>
+      </svg>
+      <p class="small">SBI Life is the best large insurer at month 13 (87.4%) and near the bottom at month 61. Counted by number of policies, even month 13 is only 80.1%: small policies lapse most.</p>
+      <span class="src">Cafemutual, 24 Nov 2026 (public disclosures); Emkay, Apr 2026.</span>
+    </div>
+    <div class="card">
+      <h3>2. It sells investment plans, not protection</h3>
+      <svg viewBox="0 0 330 96" style="width:100%;margin-top:2mm">
+        <g font-size="8">
+          <rect x="0" y="16" width="196" height="26" fill="#292075"/><rect x="196" y="16" width="67.6" height="26" fill="#8f88d6"/><rect x="263.6" y="16" width="23.4" height="26" fill="#00b5ef"/><rect x="287" y="16" width="30.4" height="26" fill="#c2185b"/><rect x="317.4" y="16" width="12.6" height="26" fill="#cfcce6"/>
+          <text x="6" y="33" fill="#fff" font-weight="700">Market-linked 59%</text><text x="200" y="33" fill="#fff" font-weight="600">Guaranteed 21%</text>
+          <text x="0" y="58" fill="#6a6789">FY26 new business by product type</text>
+          <rect x="0" y="70" width="8" height="8" fill="#00b5ef"/><text x="12" y="77" fill="#4b4770">With-bonus 7%</text>
+          <rect x="88" y="70" width="8" height="8" fill="#c2185b"/><text x="100" y="77" fill="#4b4770">Protection 9% (retail 4%)</text>
+          <rect x="222" y="70" width="8" height="8" fill="#cfcce6"/><text x="234" y="77" fill="#4b4770">Group savings 4%</text>
+        </g>
+      </svg>
+      <p class="small">Management says it wants more protection and fewer market-linked plans to hold its margin near 27 to 28%. Of the protection it does sell to individuals, about two-thirds is “premiums back” cover and one-third pure term.</p>
+      <span class="src">Emkay result note, 23 Apr 2026; Q1 FY27 call summary.</span>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card"><h3>3. Six rupees in ten come through one channel</h3><p class="small" style="margin-top:1mm">SBI and its regional rural banks brought <b>60%</b> of FY26 new business; agents 28 to 29%. In April 2026 a senior finance ministry official said banks should not sell only their own group's insurer, and SBI Life's share fell 3.3% that day. From 1 Jan 2027, RBI rules require separate consent for each product sold at a bank and compensation for mis-selling.</p><span class="src">Emkay; Whalesbook, Apr 2026; RBI directions (search result only, re-check).</span></div>
+    <div class="card"><h3>4. Mis-selling is the regulator's main worry</h3><p class="small" style="margin-top:1mm">Industry complaints about unfair selling rose 14% to <b>26,667</b> in FY25. SBI Life reports a very low ratio of its own (0.02%). Even so, IRDAI's Sept 2026 paper proposes tying every policy to the person who sold it, publishing mis-selling cases and taking back commission. A record of why a plan suited the buyer is about to become valuable.</p><span class="src">IRDAI Annual Report 2024-25 via PTI; Insurance Business Asia, 24 Sep 2026 (proposal, not final).</span></div>
+  </div>
+  <div class="g2">
+    <div class="card"><h3>5. Agents arrive fast and leave fast</h3><p class="small" style="margin-top:1mm">SBI Life added over <b>1.2 lakh</b> agents in FY26 and 72,000 more in the next six months, yet the total rose by only about 28,000 in that half-year. Each agent brings in about ₹2.6 lakh of new premium a year. New sellers need to be useful in week one.</p><span class="src">Q4 FY26 and H1 FY27 call summaries. The churn reading is our inference.</span></div>
+    <div class="card"><h3>6. Young buyers want to understand first</h3><p class="small" style="margin-top:1mm">Only <b>25%</b> of Gen Z say they are very confident about term plans; 23% already use AI tools to research insurance. SBI Life's customer app is rated 1.8 out of 5 on the App Store, from only 20 ratings. Its online share is not disclosed and sits inside “other channels” at 11%.</p><span class="src">Policybazaar survey, Jun 2025 (n=4,620); App Store listing (small sample).</span></div>
+  </div>
+  <div class="foot"><span>Persistency compares insurers' own public disclosures and methods can differ slightly. Product mix is by annualised premium.</span><span>3 / 8</span></div>
+</section>
+
+<!-- 4 -->
+<section class="page">
+  <div class="top"><span><b>Saarthi</b> · research note and version 2</span><span>What already exists</span></div>
+  <span class="eyebrow">Part 3</span>
+  <h2>What SBI Life already does, and where rivals have set the <em>bar</em>.</h2>
+  <div class="card">
+    <h3>SBI Life's own moves</h3>
+    <table style="margin-top:2mm">
+      <tr><th style="width:24%">Move</th><th>What it does</th><th style="width:30%">What it leaves open</th></tr>
+      <tr><td>Sarvam AI (Feb 2026)</td><td>WhatsApp assistant for 3.5 lakh+ sellers: product questions in 11 languages, sales material, premium sums, underwriting rules. Voice servicing and an agent co-pilot were reported as planned.</td><td>Answers questions about products. Does not look at a client's situation or flag who needs attention.</td></tr>
+      <tr><td>Smart Advisor app</td><td>The agent app: business dashboard, meeting planner, renewal and maturity reports, calculator.</td><td>Reports what happened. Gives no advice on what to do next.</td></tr>
+      <tr><td>Datamatics (May 2026)</td><td>AI that reads medical reports and prepares a case summary for the underwriter.</td><td>Speeds up issuing. Nothing for advice or renewals.</td></tr>
+      <tr><td>Digital intake</td><td>99.7% of proposals submitted digitally; 57% underwritten automatically; a new AI chatbot (RIA); a 24-hour contact centre.</td><td>Buying is already paperless. The gap is the quality of advice before it.</td></tr>
+      <tr><td>Agency push</td><td>120 new branches in FY26, the “Agency Next” programme, and a stated aim to grow agency faster than the bank channel.</td><td>More new agents who need guidance from day one.</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>What competitors give their sellers</h3>
+    <table style="margin-top:2mm">
+      <tr><th style="width:22%">Company</th><th>Tool</th><th style="width:32%">Claimed result</th></tr>
+      <tr><td>ICICI Prudential</td><td>AI plan recommender by life stage, and a chatbot (LIVA) for use during a customer conversation.</td><td>54% of savings policies issued the same day.</td></tr>
+      <tr><td>HDFC Life</td><td>An “AI Sales Agent” that gives sellers live insights, quotes and prompts.</td><td>31% higher frontline productivity (company claim).</td></tr>
+      <tr><td>Bajaj Life</td><td>Smart Coach (role-play practice in 11 languages), Smart Pitch, and an AI voice bot for renewals.</td><td>About ₹340 crore of renewals collected by the bot in five months.</td></tr>
+      <tr><td>LIC</td><td>Super Sales Saathi agent app with AI nudges and reminders (Apr 2026).</td><td>Not published.</td></tr>
+      <tr><td>Policybazaar</td><td>Ask Genie answers about 1 lakh seller questions a day; an AI coach; a pre-call customer summary.</td><td>20% better conversion (company claim).</td></tr>
+    </table>
+  </div>
+  <div class="g2">
+    <div class="card warn"><h3>What this means for us</h3><p class="small" style="margin-top:1mm">A language bot, a pitch helper and a renewal bot all exist somewhere already. If our pitch is “AI assistant for agents”, a judge can say SBI Life has one. We need to be specific about what is new.</p></div>
+    <div class="card ok"><h3>The space that is still empty</h3><p class="small" style="margin-top:1mm">Nobody we found shows the buyer and the seller <b>the same simulated number</b>, lets the buyer <b>control who may call</b>, and <b>blocks an unsuitable plan</b> with the reason saved. That is where Saarthi sits.</p></div>
+  </div>
+  <div class="foot"><span>Competitor results are the companies' own claims from investor material and press, Jul to Dec 2026. Sarvam's planned features come from one outlet and are not confirmed as live.</span><span>4 / 8</span></div>
+</section>
+
+<!-- 5 -->
+<section class="page">
+  <div class="top"><span><b>Saarthi</b> · research note and version 2</span><span>The plan shelf</span></div>
+  <span class="eyebrow">Part 4</span>
+  <h2>SBI Life's current plans, sorted by the <em>job</em> they do.</h2>
+  <p class="small">Read from sbilife.co.in on 21 Dec 2026. These are the plans both windows now pick from.</p>
+  <div class="card" style="padding-block:3mm;font-size:8.3pt">
+    <table>
+      <tr><th style="width:17%">Need</th><th style="width:27%">Plan</th><th>What it is, in a line</th><th style="width:17%" class="r">Starts at</th></tr>
+      <tr><td rowspan="3">Protect the family</td><td>Smart Shield Plus</td><td>The main term plan since Aug 2025. Level, rising, or life-stage cover. Age 18 to 65.</td><td class="r">₹25 lakh cover</td></tr>
+      <tr><td>Smart Shield Premier</td><td>Term plan for large covers, up to age 85.</td><td class="r">₹2 crore cover</td></tr>
+      <tr><td>Saral Jeevan Bima</td><td>The simple standard term plan.</td><td class="r">₹5 to 25 lakh</td></tr>
+      <tr><td>Premiums back</td><td>Smart Swadhan Supreme, Neo</td><td>Cover that returns all premiums if you outlive the term. Costs more than pure term.</td><td class="r">₹5 lakh cover</td></tr>
+      <tr><td>Add-ons</td><td>Accident Benefit Rider; Waiver of Premium Rider</td><td>Extra payout for an accident; premiums waived on illness or disability (not offered on Smart Shield Plus).</td><td class="r">—</td></tr>
+      <tr><td rowspan="2">Grow with markets</td><td>eWealth Plus</td><td>Online market-linked plan, no entry charge, 14 funds.</td><td class="r">₹3,000 a month</td></tr>
+      <tr><td>Smart Invest Builder, Fortune Builder, Elite Plus</td><td>Market-linked plans for monthly, yearly and large-ticket savers.</td><td class="r">₹5,000 a month</td></tr>
+      <tr><td rowspan="2">Save with guarantees</td><td>Smart Platina Advantage, Plus, Supreme</td><td>Pay 6 to 10 years; receive a guaranteed lump sum or income later.</td><td class="r">₹50,000 a year</td></tr>
+      <tr><td>New Smart Samriddhi; Smart Bachat Plus</td><td>Small-ticket savings with guaranteed additions or bonuses.</td><td class="r">₹12,000 a year</td></tr>
+      <tr><td>Child goals</td><td>Smart Scholar Plus; Platina Young Achiever; Future Star</td><td>Market-linked, guaranteed, or with bonuses. All waive premiums if the parent dies.</td><td class="r">₹40,000 a year</td></tr>
+      <tr><td>Retirement</td><td>Retire Smart Plus; Smart Annuity Plus; Saral Pension</td><td>Build a fund, or turn a lump sum into income for life.</td><td class="r">₹3,000 a month</td></tr>
+    </table>
+  </div>
+  <div class="g3">
+    <div class="card warn"><span class="tag b">Finding</span><h3 style="margin-top:1.5mm">eShield Next is gone</h3><p class="small" style="margin-top:1mm">Version 1 named it as our example plan. Its web address now redirects to Smart Shield Plus. Many price-comparison pages still show the old plan, so they cannot be trusted for this.</p></div>
+    <div class="card warn"><span class="tag b">Finding</span><h3 style="margin-top:1.5mm">No critical illness payout</h3><p class="small" style="margin-top:1mm">There is no individual health, cancer or critical illness plan on the site, and no rider that pays a lump sum on diagnosis. In our simulation, adding that payout lifts a sample buyer from 75% to 96%.</p></div>
+    <div class="card soft"><span class="tag">Price check</span><h3 style="margin-top:1.5mm">₹1 crore, age 30</h3><p class="small" style="margin-top:1mm">Smart Shield Plus: about ₹12,268 a year to age 65 for a non-smoking man. ICICI ₹12,154, Axis Max ₹11,937, HDFC ₹14,241. No GST since 22 Sep 2025.</p></div>
+  </div>
+  <div class="card ok"><h3>How the two windows use the shelf</h3><p class="small" style="margin-top:1mm"><b>Buyer:</b> each of the three options now opens to show the real plans it is made of, with a link to the official page. <b>Advisor:</b> for each client the engine picks plans, runs five suitability checks (need comes first, affordability, age, time horizon, emergency savings) and shows a verdict. Any plan can be tested, and one that fails cannot be sent. <b>Both:</b> the missing critical illness cover is shown as a gap, which doubles as a product suggestion to SBI Life.</p></div>
+  <div class="foot"><span>Premiums: Ditto, 7 Dec 2026 (third-party quotes). Our app's prices are still an illustrative model.</span><span>5 / 8</span></div>
+</section>
+
+<!-- 6 -->
+<section class="page">
+  <div class="top"><span><b>Saarthi</b> · research note and version 2</span><span>The two windows</span></div>
+  <span class="eyebrow">Part 5</span>
+  <h2>One engine, two windows. What each person <em>sees</em>.</h2>
+  <div class="g2" style="align-items:start">
+    <div style="display:grid;gap:3mm">
+      <div class="shot" style="height:128mm"><img src="img/a_client.png" alt="Advisor window: a client page"></div>
+      <p class="cap"><b>Advisor window, one client.</b> Arjun took a home loan after he bought cover. With what he holds, his family stays funded in 37 of 100 simulated futures. A ₹75 lakh top-up takes that to 92 for about ₹1,310 a month.</p>
+    </div>
+    <div style="display:grid;gap:3mm">
+      <div class="shot" style="height:76mm"><img src="img/b_fit.png" alt="Buyer window: real plans behind an option"></div>
+      <p class="cap"><b>Buyer window.</b> The Balanced option now shows the real plans behind it, and says plainly what SBI Life does not sell.</p>
+      <div class="shot"><img src="img/a_blocked.png" alt="Advisor window: a blocked plan"></div>
+      <p class="cap"><b>The guardrail.</b> A schoolteacher with no term cover. The advisor tries a market-linked plan; Saarthi blocks it and records why.</p>
+    </div>
+  </div>
+  <div class="g4">
+    <div class="card"><div class="row"><span class="k">1</span><div><h3>Today</h3><p class="small">Who asked to talk, and the five most useful conversations, ranked.</p></div></div></div>
+    <div class="card"><div class="row"><span class="k">2</span><div><h3>Clients</h3><p class="small">Each family with a confidence score, a cover gap and a renewal-risk score.</p></div></div></div>
+    <div class="card"><div class="row"><span class="k">3</span><div><h3>Simulate</h3><p class="small">Eight answers from a walk-in, then the same simulation the buyer app runs.</p></div></div></div>
+    <div class="card"><div class="row"><span class="k">4</span><div><h3>Plan shelf</h3><p class="small">24 current plans and add-ons, searchable by need, with links to official pages.</p></div></div></div>
+  </div>
+  <div class="card soft"><p class="small"><b>How the windows connect.</b> When a buyer locks a plan or books a slot, that request appears in the advisor's list with the simulation attached. In the demo this works when both windows are opened in the same browser. The “conversation brief” gives the advisor the reason they are allowed to call, an opening line, three points with the client's own numbers, likely objections, and things not to say. It is meant to be spoken in the client's language through Sarvam; in the demo it uses the browser's voice.</p></div>
+  <div class="foot"><span>All clients shown are fictional. The renewal-risk score is a simple demonstration model with hand-set weights, not one trained on real policy data.</span><span>6 / 8</span></div>
+</section>
+
+<!-- 7 -->
+<section class="page">
+  <div class="top"><span><b>Saarthi</b> · research note and version 2</span><span>Honest assessment</span></div>
+  <span class="eyebrow">Part 6</span>
+  <h2>What we have now, and what we can do <em>better</em>.</h2>
+  <div class="g2" style="align-items:start">
+    <div class="card ok">
+      <h3>What is solid</h3>
+      <ul class="tight" style="margin-top:1.5mm">
+        <li><b>A working two-sided prototype</b> that runs in a browser with no server.</li>
+        <li><b>A real simulation.</b> 5,000 random futures per plan, in well under a second on a laptop.</li>
+        <li><b>Real plan names</b> from SBI Life's current site, with the gaps shown.</li>
+        <li><b>A sharper pitch.</b> It targets persistency, protection share and seller accountability, which are SBI Life's own stated problems.</li>
+        <li><b>The right partner.</b> Sarvam for voice, in line with what SBI Life has announced.</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <h3>What is weak</h3>
+      <ul class="tight" style="margin-top:1.5mm">
+        <li><b>Prices are our own model</b>, not SBI Life's rate table. Close for a 30-year-old; not checked at other ages.</li>
+        <li><b>The simulation is strict.</b> A family is either funded or not, so scores swing sharply. Its assumptions (7% returns, 6% inflation, 1 in 5 shocks an illness) are ours and untested.</li>
+        <li><b>The renewal-risk score is hand-built.</b> It shows the idea; it has learned from no data.</li>
+        <li><b>Chat answers are scripted</b> in English and Hindi only. Voice uses the browser, not Sarvam.</li>
+        <li><b>No user has tested it.</b></li>
+        <li><b>Some facts rest on one source</b> or on search results we could not open. See page 8.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>What to do better, in order</h3>
+    <table style="margin-top:2mm">
+      <tr><th style="width:5%">#</th><th style="width:31%">Improvement</th><th>Why it matters</th><th style="width:16%" class="r">Effort</th></tr>
+      <tr><td>1</td><td>Test with 5 buyers and 2 sellers</td><td>The one thing judges cannot argue with. Also tells us if “confidence %” is understood.</td><td class="r">2 evenings</td></tr>
+      <tr><td>2</td><td>Add a bank-staff view</td><td>60% of sales happen at the SBI counter and no advice tool exists for those staff. A simpler, faster screen for a five-minute counter conversation.</td><td class="r">1 to 2 days</td></tr>
+      <tr><td>3</td><td>Use SBI Life's real premiums</td><td>Run the official calculator for 12 age and cover points and fit our price curve to them.</td><td class="r">Half a day</td></tr>
+      <tr><td>4</td><td>Put a real language model behind the chat</td><td>Replace scripted answers with a model that only answers from the plan shelf and the buyer's own numbers.</td><td class="r">1 to 2 days</td></tr>
+      <tr><td>5</td><td>Show the money case</td><td>One slide: what a 3-point rise in year-five persistency and a 2-point rise in protection share would be worth.</td><td class="r">Half a day</td></tr>
+      <tr><td>6</td><td>Add a “first 30 days” coach for new agents</td><td>Agent churn is high. Bajaj and Policybazaar already coach theirs.</td><td class="r">Later round</td></tr>
+    </table>
+  </div>
+  <div class="card soft">
+    <h3>Test plan for this week</h3>
+    <div class="g3" style="margin-top:2mm">
+      <div><b class="small">Who</b><p class="small">Five people aged 22 to 35 who have never bought life cover. Two people who have sold insurance or worked at a bank counter.</p></div>
+      <div><b class="small">Tasks, with no help</b><p class="small">Buyer: find how much cover you need and say which option you would pick. Seller: find the client you would call first and say why.</p></div>
+      <div><b class="small">What to write down</b><p class="small">Time to finish. Where they got stuck. What “96% confidence” means in their words. Would they trust it? Would they book a call?</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Effort estimates are for building with the tools we have used so far.</span><span>7 / 8</span></div>
+</section>
+
+<!-- 8 -->
+<section class="page">
+  <div class="top"><span><b>Saarthi</b> · research note and version 2</span><span>Sources and open questions</span></div>
+  <span class="eyebrow">Part 7</span>
+  <h2>Where each number comes from, and what to <em>re-check</em>.</h2>
+  <div class="card">
+    <table>
+      <tr><th style="width:31%">Claim</th><th>Source</th><th style="width:19%">How sure</th></tr>
+      <tr><td>Persistency FY26: 87.9% / 58.1%</td><td>Emkay result note, 23 Apr 2026 (PDF read directly)</td><td><span class="tag g">Read on page</span></td></tr>
+      <tr><td>Persistency vs peers, H1 FY27</td><td>Cafemutual, 24 Nov 2026</td><td><span class="tag g">Read on page</span></td></tr>
+      <tr><td>Product and channel mix FY26</td><td>Emkay result note; Sovrenn call summary</td><td><span class="tag g">Read on page</span></td></tr>
+      <tr><td>Mis-selling complaints 26,667</td><td>IRDAI Annual Report 2024-25, via PTI / Outlook Business, 4 Jan 2026</td><td><span class="tag g">Read on page</span></td></tr>
+      <tr><td>SBI Life mis-selling ratio 0.02%</td><td>Call summaries; one summary says 0.035%</td><td><span class="tag b">Sources differ</span></td></tr>
+      <tr><td>Sarvam: WhatsApp assistant, 11 languages</td><td>sarvam.ai case study, 18 Feb 2026; Business Today, 26 Feb 2026</td><td><span class="tag g">Read on page</span></td></tr>
+      <tr><td>Sarvam: agent co-pilot, claim bot, pilot states</td><td>Analytics India Magazine, 27 Feb 2026 only</td><td><span class="tag b">Single source</span></td></tr>
+      <tr><td>IRDAI distribution paper (seller-level tracking)</td><td>Insurance Business Asia, 24 Sep 2026</td><td><span class="tag">Proposal, not final</span></td></tr>
+      <tr><td>RBI consent rules from 1 Jan 2027</td><td>RBI circular index</td><td><span class="tag b">Search result only</span></td></tr>
+      <tr><td>Agent numbers and additions</td><td>Company press-release text; call summaries</td><td><span class="tag g">Read on page</span></td></tr>
+      <tr><td>Plan details and the two findings</td><td>sbilife.co.in product pages and brochures, 21 Dec 2026</td><td><span class="tag g">Read on page</span></td></tr>
+      <tr><td>₹1 crore premiums</td><td>Ditto, 7 Dec 2026</td><td><span class="tag">Third party</span></td></tr>
+      <tr><td>Competitor tools and results</td><td>Company presentations and press, Jul to Dec 2026</td><td><span class="tag">Company claims</span></td></tr>
+      <tr><td>Gen Z survey</td><td>Policybazaar, Jun 2025, via Outlook Money</td><td><span class="tag g">Read on page</span></td></tr>
+    </table>
+  </div>
+  <div class="g2" style="align-items:start">
+    <div class="card">
+      <h3>Not found, so do not claim</h3>
+      <ul class="tight" style="margin-top:1.5mm">
+        <li>SBI Life's online share of sales and its average customer age.</li>
+        <li>SBI Life's own complaint counts by type.</li>
+        <li>Whether Sarvam's voice rollout actually went live in Aug 2026.</li>
+        <li>Any recent, confirmed case of forced selling at an SBI branch.</li>
+        <li>Any tool built for bank staff who sell SBI Life.</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <h3>Questions for the team</h3>
+      <ul class="tight" style="margin-top:1.5mm">
+        <li>Do we lead with the buyer or the advisor in the two-slide deck? The research points to the advisor and the bank counter.</li>
+        <li>Is “no sales calls” still the headline, or is it now “the same number for buyer and seller”?</li>
+        <li>Do we say openly that SBI Life lacks a critical illness plan? It is true and useful, but it is criticism.</li>
+        <li>The rules exclude general insurance. Is a critical illness idea inside or outside that line?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card soft"><p class="small"><b>Check by hand before the final deck:</b> SBI Life's FY26 and H1 FY27 press releases and call transcript on the NSE site, its public disclosures on sbilife.co.in, and the IRDAI Annual Report 2024-25. Our tools could not open these, so every company figure here is second-hand.</p></div>
+  <div class="foot"><span>Saarthi is a student concept for SBI Life's IdeationX 3.0. It is not affiliated with or endorsed by SBI Life, Sarvam AI or any company named.</span><span>8 / 8</span></div>
+</section>
+</body></html>

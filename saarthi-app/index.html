@@ -28,6 +28,7 @@
       <a href="#ask" data-nav="ask"><i data-ic="mic"></i>Ask</a>
       <a href="#track" data-nav="track"><i data-ic="route"></i>Track</a>
     </nav>
+    <a class="adv" href="agent.html" title="Open the advisor window"><i data-ic="users"></i><span>Advisor login</span></a>
     <button class="calls" id="callsToggle" role="switch" aria-checked="true" aria-label="Sales calls">
       <span class="t">Sales calls: <b id="callsState">Off</b></span><span class="switch" aria-hidden="true"></span>
     </button>
@@ -141,7 +142,7 @@
         <a class="card b-c rv2" href="#ask">
           <span class="ic"><i data-ic="mic"></i></span>
           <h3>Voice in six languages</h3>
-          <p>Ask out loud in Hindi, Bengali, Tamil and more. Built on a Gnani.ai-style voice stack.</p>
+          <p>Ask out loud in Hindi, Bengali, Tamil and more. Proposed on Sarvam AI, the voice partner SBI Life already works with.</p>
         </a>
         <a class="card b-d rv2" href="#track">
           <span class="ic"><i data-ic="box"></i></span>
@@ -163,13 +164,36 @@
           <p>Each partner does the one thing it is already good at. SBI Life owns the customer and the money.</p>
           <div class="partner-row">
             <span class="partner">SBI Life<small>Products, underwriting, claims</small></span>
-            <span class="partner">Gnani.ai<small>Voice AI in Indian languages</small></span>
+            <span class="partner">Sarvam AI<small>Voice AI in Indian languages, already an SBI Life partner</small></span>
             <span class="partner">Zerodha Varsity<small>Insurance education</small></span>
             <span class="partner">Doorstep partner<small>Document pickup and delivery</small></span>
             <span class="partner">DigiLocker<small>Paperless KYC</small></span>
             <span class="partner">YONO SBI<small>Reach to SBI customers</small></span>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><i></i>Two windows, one engine</span>
+        <h2 class="display">Built for the buyer <em>and</em> for SBI Life's 2.9 lakh advisers.</h2>
+      </div>
+      <div class="windows">
+        <a class="card win rv2" href="#plan">
+          <span class="pill">Buyer window</span>
+          <h3>You are here</h3>
+          <p>Answer a few questions, see the simulation, compare real SBI Life plans and decide in your own time. Nobody calls unless you book a slot.</p>
+          <span class="go">Start my plan <i data-ic="arrow"></i></span>
+        </a>
+        <a class="card win dark rv2" href="agent.html">
+          <span class="pill" style="background:rgba(255,255,255,.14);color:#fff">Advisor window</span>
+          <h3>For Life Mitras and SBI branch staff</h3>
+          <p>The same engine, pointed at an adviser's client book. It shows who asked to talk, which families are under-covered, whose renewal may slip, and blocks any plan that does not suit the customer.</p>
+          <span class="go">Open the advisor demo <i data-ic="arrow"></i></span>
+        </a>
       </div>
     </div>
   </section>
@@ -327,6 +351,8 @@
           <div><p id="whyMain"></p><p id="whySub"></p></div>
         </div>
 
+        <div class="card fit" id="fit"></div>
+
         <div class="card trace" id="trace"></div>
 
         <div class="card lab-grid">
@@ -340,7 +366,7 @@
               <label for="term">Policy term <span class="val num"><span id="termV">33</span> yrs</span></label>
               <input type="range" id="term" min="10" max="40" value="33">
             </div>
-            <button class="toggle-row" role="switch" aria-checked="true" data-rider="ci"><span>Critical illness cover<small>Pays a lump sum on diagnosis</small></span><span class="switch"></span></button>
+            <button class="toggle-row" role="switch" aria-checked="true" data-rider="ci"><span>Critical illness cover<small>Lump sum on diagnosis. Not sold by SBI Life today</small></span><span class="switch"></span></button>
             <button class="toggle-row" role="switch" aria-checked="true" data-rider="acc"><span>Accident cover<small>Extra payout for accidental death</small></span><span class="switch"></span></button>
             <button class="toggle-row" role="switch" aria-checked="false" data-rider="wop"><span>Premium waiver<small>Policy continues if you cannot work</small></span><span class="switch"></span></button>
           </div>
@@ -367,7 +393,7 @@
             <button class="btn btn-primary" id="lock">Lock this plan <i data-ic="arrow"></i></button>
           </div>
         </div>
-        <p class="small muted">Premiums shown are illustrative, built from typical market rates for a healthy applicant. A real quote depends on underwriting. Product names are examples of existing SBI Life plan types.</p>
+        <p class="small muted">Premiums shown are illustrative, built from typical market rates for a healthy applicant. A real quote depends on underwriting. Plans named are real SBI Life products described from public brochures; check sbilife.co.in for current terms.</p>
       </div>
     </div>
   </div>
@@ -432,7 +458,7 @@
         <button class="lang" role="radio" aria-checked="false" data-l="te">తెలుగు</button>
         <button class="lang" role="radio" aria-checked="false" data-l="mr">मराठी</button>
       </div>
-      <span class="pw">Voice layer proposed on Gnani.ai speech models. This demo uses your browser's speech engine and scripted answers.</span>
+      <span class="pw">Voice layer proposed on Sarvam AI's Indian-language speech models, the partner SBI Life announced in 2026. This demo uses your browser's speech engine and scripted answers.</span>
     </div>
     <div class="card chat">
       <div class="chat-head"><h3>Conversation</h3><button class="pill plain" id="speakToggle" aria-pressed="true" style="min-height:36px"><i data-ic="volume"></i><span>Read answers aloud: On</span></button></div>
@@ -471,7 +497,7 @@
       </div>
       <div class="card kv">
         <h3>Need a person? You choose when.</h3>
-        <p class="small muted">A licensed SBI Life adviser calls only in the slot you pick. One call, then silence.</p>
+        <p class="small muted">A licensed SBI Life adviser calls only in the slot you pick. They see your simulation first, so you never repeat yourself. One call, then silence.</p>
         <div class="slots" id="slots">
           <button class="chip" aria-pressed="false">Today 7:30 pm</button>
           <button class="chip" aria-pressed="false">Sat 11:00 am</button>
@@ -498,7 +524,7 @@
 
 <footer>
   <div class="wrap">
-    <p><b>Saarthi is a student concept prototype</b> made for SBI Life's IdeationX 3.0 case competition. It is not an SBI Life product, is not affiliated with or endorsed by SBI Life, Zerodha, Gnani.ai or any other company named, and does not sell insurance.</p>
+    <p><b>Saarthi is a student concept prototype</b> made for SBI Life's IdeationX 3.0 case competition. It is not an SBI Life product, is not affiliated with or endorsed by SBI Life, Zerodha, Sarvam AI or any other company named, and does not sell insurance.</p>
     <p>All premiums, cover amounts and outcomes are illustrative calculations. Nothing here is financial advice. Partner names describe proposed integrations only. Photos are free-licence images from Unsplash (Vivek Kumar, BenMoses M, Vidit Goswami, Dewang Gupta, Anubhav Shekhar, Zoshua Colah, Anil Reddy). The people shown are not customers and have no connection to this concept.</p>
   </div>
 </footer>
@@ -528,6 +554,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="products.js"></script>
 <script src="app.js"></script>
 <script type="module" src="hero3d.js"></script>
 </body>

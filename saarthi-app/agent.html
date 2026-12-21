@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saarthi for advisors — the agent window (student concept for IdeationX 3.0)</title>
+<meta name="description" content="Student concept prototype: the advisor side of Saarthi. An SBI Life agent sees who asked for a conversation, which families are under-covered, and what to say, backed by a Monte Carlo simulation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="agent.css">
+</head>
+<body class="agent">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ LOGIN ============ -->
+<div class="login" id="login">
+  <div class="login-art">
+    <img src="assets/river.jpg" alt="A father holding his child, looking at lights across a river at dusk">
+    <div class="login-quote">
+      <span class="eyebrow" style="color:#fff"><i></i>Saarthi for advisors</span>
+      <p class="display">Fewer cold calls. More conversations people <em>asked</em> for.</p>
+    </div>
+  </div>
+  <form class="login-card" id="loginForm">
+    <a class="brand" href="index.html" aria-label="Saarthi buyer window">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#292075"/><path d="M17 8.5c3 2.4 5.6 3 8 3.2 0 7-2.6 11.6-8 14-5.4-2.4-8-7-8-14 2.4-.2 5-.8 8-3.2z" fill="none" stroke="#00b5ef" stroke-width="2" stroke-linejoin="round"/><path d="M13.6 17.2l2.5 2.5 4.4-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">Saarthi</span>
+    </a>
+    <div>
+      <h1 class="display" style="font-size:44px">Advisor sign-in</h1>
+      <p class="muted" style="margin-top:8px">This is a demo. No real account is needed and nothing you type is sent anywhere.</p>
+    </div>
+    <div class="field"><span class="lab">I am a</span>
+      <div class="chips" role="radiogroup" aria-label="Role" id="roleChips">
+        <button type="button" class="chip" role="radio" aria-checked="true" data-v="Life Mitra">Life Mitra (agent)</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-v="Branch CIF">SBI branch staff (CIF)</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="agentCode">Advisor code</label>
+      <input class="txt" id="agentCode" value="DEMO-KOL-0417" autocomplete="off" readonly>
+      <span class="hint">Filled in for the demo. In a real build this would be SBI Life's own single sign-on.</span>
+    </div>
+    <button class="btn btn-primary" type="submit">Open the demo cockpit <i data-ic="arrow"></i></button>
+    <a class="small" href="index.html">I am a customer, take me to the buyer window</a>
+  </form>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#today" aria-label="Saarthi advisor home">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#292075"/><path d="M17 8.5c3 2.4 5.6 3 8 3.2 0 7-2.6 11.6-8 14-5.4-2.4-8-7-8-14 2.4-.2 5-.8 8-3.2z" fill="none" stroke="#00b5ef" stroke-width="2" stroke-linejoin="round"/><path d="M13.6 17.2l2.5 2.5 4.4-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-name">Saarthi</span>
+      <span class="brand-tag">Advisor window<br>student concept</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#today" data-nav="today"><i data-ic="home"></i>Today</a>
+      <a href="#clients" data-nav="clients"><i data-ic="users"></i>Clients</a>
+      <a href="#simulate" data-nav="simulate"><i data-ic="sliders"></i>Simulate</a>
+      <a href="#shelf" data-nav="shelf"><i data-ic="layers"></i>Plan shelf</a>
+    </nav>
+    <a class="who" href="index.html" title="Switch to the buyer window"><span class="av" id="whoAv">PN</span><span class="t"><b id="whoName">Priya Nair</b><small id="whoRole">Life Mitra · Kolkata</small></span><i data-ic="swap"></i></a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ TODAY ============ -->
+<div class="view" id="v-today">
+  <div class="wrap pad">
+    <div class="hello">
+      <div>
+        <span class="eyebrow"><i></i><span id="todayDate">Today</span></span>
+        <h1 class="display" style="font-size:clamp(38px,4.6vw,60px);margin-top:10px">Good day, <span id="helloName">Priya</span>. <em id="helloLine">Five families need you today.</em></h1>
+        <p class="lede" style="margin-top:12px">Saarthi re-ran the simulation for every client in your book overnight. Here is who asked to talk, who is under-covered and whose renewal may slip.</p>
+      </div>
+      <div class="card guard">
+        <i data-ic="shield"></i>
+        <div><b>How this window keeps you safe</b><p>You only see people who asked for a conversation or already hold a policy with you. Every recommendation is checked for suitability before you can send it.</p></div>
+      </div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="today-grid">
+      <section class="card blk">
+        <div class="blk-head"><div><h2>People who asked for you</h2><p class="muted small">Each one booked a slot in the buyer app. Their simulation comes attached, so the call starts where they left off.</p></div><span class="pill good" id="leadCount">0 waiting</span></div>
+        <div id="leads" class="rows"></div>
+      </section>
+      <section class="card blk">
+        <div class="blk-head"><div><h2>Next best conversations</h2><p class="muted small">Ranked by how much the family's safety improves and how soon it matters.</p></div><span class="pill">Ranked by Saarthi</span></div>
+        <div id="nba" class="rows"></div>
+      </section>
+    </div>
+
+    <section class="card blk" style="margin-top:18px">
+      <div class="blk-head"><div><h2>Your book at a glance</h2><p class="muted small">Share of simulated futures in which each family stays funded with the cover they hold today. The line marks the 90% target.</p></div><a class="btn btn-ghost btn-sm" href="#clients">Open all clients <i data-ic="arrow"></i></a></div>
+      <svg class="chart" id="bookChart" viewBox="0 0 1080 250" role="img" aria-label="Confidence score for each client with current cover"></svg>
+    </section>
+  </div>
+</div>
+
+<!-- ============ CLIENTS ============ -->
+<div class="view" id="v-clients">
+  <div class="wrap pad">
+    <div class="list-head">
+      <div><span class="eyebrow"><i></i>Client book</span><h1 class="display" style="font-size:clamp(34px,4vw,52px);margin-top:8px">Every family, with a number you can explain.</h1></div>
+      <div class="list-tools">
+        <label class="skip" for="search">Search clients</label>
+        <input class="txt" id="search" placeholder="Search by name or city" autocomplete="off">
+        <div class="chips" role="radiogroup" aria-label="Filter" id="filters">
+          <button class="chip sm" role="radio" aria-checked="true" data-f="all">All</button>
+          <button class="chip sm" role="radio" aria-checked="false" data-f="gap">Under-covered</button>
+          <button class="chip sm" role="radio" aria-checked="false" data-f="lapse">Renewal at risk</button>
+          <button class="chip sm" role="radio" aria-checked="false" data-f="ok">On track</button>
+        </div>
+      </div>
+    </div>
+    <div class="cgrid" id="cgrid"></div>
+    <p class="small muted" style="margin-top:18px">Sample book. Every client here is fictional and all figures are illustrative.</p>
+  </div>
+</div>
+
+<!-- ============ CLIENT DETAIL ============ -->
+<div class="view" id="v-client">
+  <div class="wrap pad" id="detail"></div>
+</div>
+
+<!-- ============ SIMULATE ============ -->
+<div class="view" id="v-simulate">
+  <div class="wrap pad sim">
+    <div class="card sim-form">
+      <div><span class="eyebrow"><i></i>Walk-in or referral</span><h1 class="display" style="font-size:38px;margin-top:8px">Run a simulation while they are sitting with you.</h1><p class="muted" style="margin-top:8px;font-size:15px">Eight answers. Turn the screen around and show the result.</p></div>
+      <div class="field"><label for="pName">Name</label><input class="txt" id="pName" value="Walk-in customer" autocomplete="off"></div>
+      <div class="two">
+        <div class="field"><label for="pAge">Age <span class="val num" id="pAgeV">34</span></label><input type="range" id="pAge" min="18" max="60" value="34"></div>
+        <div class="field"><label for="pIncome">Yearly income <span class="val num">₹<span id="pIncomeV">12 L</span></span></label><input type="range" id="pIncome" min="2" max="60" value="12"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="pSpend">Monthly expenses <span class="val num">₹<span id="pSpendV">45,000</span></span></label><input type="range" id="pSpend" min="10" max="200" step="5" value="45"></div>
+        <div class="field"><label for="pYears">Years of support <span class="val num"><span id="pYearsV">18</span></span></label><input type="range" id="pYears" min="5" max="35" value="18"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="pLoans">Loans <span class="val num">₹<span id="pLoansV">25 L</span></span></label><input type="range" id="pLoans" min="0" max="150" value="25"></div>
+        <div class="field"><label for="pSavings">Savings <span class="val num">₹<span id="pSavingsV">8 L</span></span></label><input type="range" id="pSavings" min="0" max="150" value="8"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="pKids">Children <span class="val num" id="pKidsV">2</span></label><input type="range" id="pKids" min="0" max="4" value="2"></div>
+        <div class="field"><label for="pCover">Cover they already hold <span class="val num">₹<span id="pCoverV">0 L</span></span></label><input type="range" id="pCover" min="0" max="200" step="5" value="0"></div>
+      </div>
+      <div class="two">
+        <div class="field"><span class="lab">Gender</span><div class="chips" role="radiogroup" data-g="gender" aria-label="Gender"><button class="chip sm" role="radio" aria-checked="false" data-v="f">Woman</button><button class="chip sm" role="radio" aria-checked="true" data-v="m">Man</button></div></div>
+        <div class="field"><span class="lab">Tobacco</span><div class="chips" role="radiogroup" data-g="smoker" aria-label="Tobacco use"><button class="chip sm" role="radio" aria-checked="true" data-v="n">No</button><button class="chip sm" role="radio" aria-checked="false" data-v="y">Yes</button></div></div>
+      </div>
+      <button class="btn btn-primary" id="runSim">Run 5,000 futures <i data-ic="spark"></i></button>
+    </div>
+    <div class="sim-side">
+      <div class="card sim-how">
+        <h2>What the customer sees and what you see</h2>
+        <ul class="twocol">
+          <li><b>Customer</b><span>One number for the cover they need, three plain options and a confidence score for each.</span></li>
+          <li><b>You</b><span>The same numbers, plus the SBI Life plans that fit, a suitability check and words to use.</span></li>
+        </ul>
+        <p class="small muted">Because both windows run the same engine, the customer never hears one figure from the app and another from the advisor.</p>
+      </div>
+      <div class="card sim-photo"><img src="assets/doorway.jpg" alt="A young woman standing in a doorway reading on her phone" loading="lazy"><div class="cap">The buyer window is where most people start. This screen is for the ones who walk in.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SHELF ============ -->
+<div class="view" id="v-shelf">
+  <div class="wrap pad">
+    <div class="list-head">
+      <div><span class="eyebrow"><i></i>Plan shelf</span><h1 class="display" style="font-size:clamp(34px,4vw,52px);margin-top:8px">SBI Life's plans, sorted by the job they do.</h1><p class="muted" style="margin-top:8px;max-width:62ch">Saarthi picks from this shelf when it recommends. Tap a need to see which plans fit and who they suit.</p></div>
+      <div class="list-tools">
+        <label class="skip" for="shelfSearch">Search plans</label>
+        <input class="txt" id="shelfSearch" placeholder="Search a plan or feature" autocomplete="off">
+        <div class="chips" role="radiogroup" aria-label="Need" id="needs"></div>
+      </div>
+    </div>
+    <div class="sgrid" id="sgrid"></div>
+    <p class="small muted" style="margin-top:18px" id="shelfNote"></p>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Saarthi is a student concept prototype</b> made for SBI Life's IdeationX 3.0 case competition. It is not an SBI Life product and is not affiliated with or endorsed by SBI Life, Sarvam AI or any other company named. The clients, leads and advisor shown are fictional.</p>
+    <p>All premiums, scores and outcomes are illustrative calculations, not quotes or advice. Plan names are real SBI Life products, described from public brochures; check sbilife.co.in for current terms. The renewal-risk score is a simple demonstration model, not one trained on real policy data.</p>
+  </div>
+</footer>
+
+<nav class="bnav" aria-label="Primary (mobile)" style="grid-template-columns:repeat(4,1fr)">
+  <a href="#today" data-nav="today"><i data-ic="home"></i>Today</a>
+  <a href="#clients" data-nav="clients"><i data-ic="users"></i>Clients</a>
+  <a href="#simulate" data-nav="simulate"><i data-ic="sliders"></i>Simulate</a>
+  <a href="#shelf" data-nav="shelf"><i data-ic="layers"></i>Shelf</a>
+</nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet wide" id="sheet" data-lenis-prevent>
+    <button class="x" id="modalX" aria-label="Close"><i data-ic="x"></i></button>
+    <div id="mBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="products.js"></script>
+<script src="engine.js"></script>
+<script src="agent.js"></script>
+</body>
+</html>
