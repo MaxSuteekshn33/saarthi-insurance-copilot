@@ -609,3 +609,32 @@ footer b { color: var(--ink-2); }
   .bnav.six a { font-size: 10px; }
 }
 @media (max-width: 560px) { .rem { grid-template-columns: 1fr; } .so b { font-size: 36px; } }
+
+/* ---------- Guide pages (plain HTML, readable without scripts) ---------- */
+.docnav { display: flex; gap: 4px; margin-right: 6px; }
+.docnav a { padding: 9px 13px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--ink-2); text-decoration: none; }
+.docnav a:hover { background: var(--line-2); color: var(--ink); }
+.doc { max-width: 820px; padding-block: 48px 90px; }
+.doc article { display: grid; gap: 16px; }
+.doc h1.display { font-size: clamp(36px, 5vw, 58px); line-height: 1.04; }
+.doc h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(25px, 3vw, 32px); line-height: 1.15; margin-top: 22px; }
+.doc p, .doc li { font-size: 16.5px; color: var(--ink-2); line-height: 1.6; }
+.doc p b, .doc li b { color: var(--ink); }
+.doc .lede { font-size: 19px; max-width: none; }
+.doc .updated { font-size: 13.5px; color: var(--ink-3); border-block: 1px solid var(--line); padding: 10px 0; }
+.doc a { color: var(--navy); font-weight: 500; text-underline-offset: 3px; }
+.doc ol, .doc ul { padding-left: 22px; display: grid; gap: 8px; margin: 0; }
+.doc code { font-size: 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 3px 7px; word-break: break-all; }
+.tablewrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); }
+.doc table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+.doc caption { text-align: left; padding: 12px 16px 0; font-size: 13px; color: var(--ink-3); }
+.doc th { text-align: left; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.doc td { padding: 11px 16px; border-bottom: 1px solid var(--line-2); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.doc tr:last-child td { border-bottom: 0; }
+.doc td:first-child { color: var(--ink); font-weight: 600; }
+.qa { display: grid; gap: 8px; }
+.docpage footer { padding-bottom: 40px; }
+footer a { color: var(--ink-2); }
+footer .guides a { font-weight: 600; color: var(--navy); }
+@media (max-width: 1020px) { .docnav { display: none; } }
+@media (max-width: 560px) { .docpage .btn-sm { padding: 0 14px; font-size: 13px; } }

@@ -1,0 +1,15 @@
+# Saarthi
+
+> Saarthi is a student concept prototype (SBI Life IdeationX 3.0 case competition) of a no-call life insurance co-pilot for India. It runs a Monte Carlo simulation (5,000 futures per plan) to recommend how much life cover a family needs, with a confidence score and the working shown. It is not an SBI Life product and sells nothing.
+
+## Read these
+- [How it works](https://saarthi-insurance-copilot.vercel.app/how-it-works.html): method, every assumption, and a worked example
+- [Answers](https://saarthi-insurance-copilot.vercel.app/answers.html): 12 short, sourced answers on term cover, cost, GST, grace period, revival and SBI Life's 2026 plans
+- [Cost of waiting](https://saarthi-insurance-copilot.vercel.app/cost-of-waiting.html): ₹1 crore premium by age 22 to 45, with [CSV](https://saarthi-insurance-copilot.vercel.app/cost-of-waiting.csv)
+
+## Run the simulation
+- GET https://saarthi-insurance-copilot.vercel.app/api/simulate?age=27&gender=f&income=9&spend=40&loans=12&savings=6&kids=1&years=20
+- income, loans, savings in lakh rupees; spend is monthly in thousand rupees; returns JSON
+
+## Note
+All premiums and outcomes are illustrative. Not financial advice.
