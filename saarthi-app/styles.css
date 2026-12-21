@@ -567,3 +567,45 @@ footer b { color: var(--ink-2); }
 .fit-item a { font-size: 13px; font-weight: 600; color: var(--navy); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
 .fit-item a svg { width: 14px; height: 14px; }
 @media (max-width: 1020px) { .windows { grid-template-columns: 1fr; } .adv span { display: none; } .adv { padding: 0 13px; } }
+
+/* ---------- Care (retention) ---------- */
+.care { padding-block: 40px 100px; display: grid; gap: 18px; }
+.care-head { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: end; margin-bottom: 10px; }
+.care-plan { padding: 22px 24px; display: grid; gap: 6px; background: var(--navy); border-color: var(--navy); color: #fff; justify-items: start; }
+.care-plan .lbl { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.care-plan b { font-family: var(--serif); font-weight: 400; font-size: 52px; line-height: 1; }
+.care-plan span { color: rgba(255,255,255,.85); font-size: 14.5px; }
+.care-plan .pill { margin-top: 6px; }
+.care-plan .pill.good { color: #0b6646; } .care-plan .pill.berry { color: #8e1043; }
+.care-blk { padding: clamp(22px, 3vw, 34px); display: grid; gap: 18px; align-content: start; }
+.care-blk h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.8vw, 34px); line-height: 1.1; margin: 8px 0 6px; }
+.care-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.care-top > div:first-child { flex: 1; min-width: 260px; }
+.rem { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.rem li { background: var(--paper); border-radius: var(--r-sm); padding: 14px 16px; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+.rem .k { width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.rem b { display: block; font-size: 14.5px; }
+.rem .via { font-size: 12px; color: #075f80; font-weight: 600; }
+.rem p { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+.stop-out { display: grid; grid-template-columns: auto auto 1fr; gap: 14px 34px; align-items: center; padding: 20px 22px; border-radius: var(--r-sm); background: var(--good-soft); }
+.stop-out.bad { background: var(--berry-soft); }
+.so { display: grid; gap: 2px; }
+.so span, .so small { font-size: 12.5px; color: var(--ink-2); }
+.so b { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1; }
+.so b.hi { color: var(--good); } .so b.mid { color: #9a6412; } .so b.lo { color: var(--berry); }
+.stop-out p { font-size: 15px; color: var(--ink); }
+.care-two { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: start; }
+.rv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.rv-list li { display: flex; gap: 10px; font-size: 14.5px; color: var(--ink-2); }
+.rv-list svg { width: 18px; height: 18px; flex: none; color: var(--navy); margin-top: 2px; }
+.care-blk .btn { justify-self: start; }
+.nav a { padding-inline: 13px; }
+@media (max-width: 1020px) {
+  .care-head, .care-two { grid-template-columns: 1fr; }
+  .rem { grid-template-columns: 1fr 1fr; }
+  .stop-out { grid-template-columns: 1fr 1fr; }
+  .stop-out p { grid-column: 1 / -1; }
+  .bnav.six { grid-template-columns: repeat(6, 1fr); }
+  .bnav.six a { font-size: 10px; }
+}
+@media (max-width: 560px) { .rem { grid-template-columns: 1fr; } .so b { font-size: 36px; } }

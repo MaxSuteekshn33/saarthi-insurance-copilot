@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Saarthi — answer engine note</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+:root { --navy:#292075; --ink:#1b1640; --ink2:#4b4770; --ink3:#6a6789; --cyan:#00b5ef; --cs:#e3f6fd; --berry:#c2185b; --bs:#fbe9f0; --paper:#f6f5f1; --line:#e6e3dc; --good:#0f8a5f; --gs:#e4f4ec; --serif:"Instrument Serif",Georgia,serif; --sans:"Schibsted Grotesk","Avenir Next",sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: var(--sans); color: var(--ink); font-size: 9.2pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+.page { width: 210mm; height: 297mm; padding: 11mm 15mm 9mm; position: relative; overflow: hidden; page-break-after: always; background: var(--paper); display: flex; flex-direction: column; gap: 3.3mm; }
+.page:last-child { page-break-after: auto; }
+.top { display: flex; justify-content: space-between; font-size: 7.6pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); font-weight: 600; }
+.top b { color: var(--navy); }
+.foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 7pt; color: var(--ink3); border-top: 1px solid var(--line); padding-top: 2.6mm; gap: 8mm; line-height: 1.35; }
+.foot span:last-child { white-space: nowrap; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: 1.02; letter-spacing: -.015em; }
+h1 em, h2 em { font-style: italic; color: var(--navy); }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 20pt; line-height: 1.08; }
+h3 { font-size: 10.2pt; font-weight: 700; }
+.eyebrow { font-size: 7.8pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); display: flex; align-items: center; gap: 2mm; }
+.eyebrow::before { content: ""; width: 2mm; height: 2mm; border-radius: 50%; background: var(--cyan); }
+.lede { font-size: 10.2pt; color: var(--ink2); line-height: 1.42; }
+p, li { color: var(--ink2); }
+b { color: var(--ink); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 3.5mm; padding: 3.2mm 3.8mm; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.6mm; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.6mm; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.2mm; }
+.n { font-family: var(--serif); font-size: 22pt; line-height: 1; color: var(--navy); }
+.n.b { color: var(--berry); }
+.stat h3 { margin: 1.2mm 0 .8mm; }
+.stat p, .small { font-size: 8.1pt; line-height: 1.33; }
+.src { font-size: 6.8pt; color: var(--ink3); margin-top: 1.2mm; display: block; }
+.dark { background: var(--navy); border-color: var(--navy); }
+.dark p { color: #e4e1fa; } .dark b, .dark h3 { color: #fff; } .dark .eyebrow { color: #bfe9fa; }
+.soft { background: var(--cs); border-color: #c5eafa; }
+.warn { background: var(--bs); border-color: #f3c9d9; }
+.ok { background: var(--gs); border-color: #bfe3d2; }
+ul { padding-left: 4.2mm; display: grid; gap: .7mm; font-size: 8.2pt; }
+table { width: 100%; border-collapse: collapse; font-size: 8.1pt; }
+th { text-align: left; font-size: 7pt; letter-spacing: .07em; text-transform: uppercase; color: var(--ink3); padding: 0 2mm 1.6mm 0; border-bottom: 1px solid var(--line); }
+td { padding: 1.25mm 2mm 1.25mm 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink2); line-height: 1.34; }
+td:first-child { color: var(--ink); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+.tag { display: inline-block; font-size: 7pt; font-weight: 700; padding: .5mm 2.2mm; border-radius: 9mm; background: var(--cs); color: #075f80; white-space: nowrap; }
+.tag.b { background: var(--bs); color: #8e1043; } .tag.g { background: var(--gs); color: #0b6646; }
+.lvl { display: grid; grid-template-columns: 1fr 5mm 1fr 5mm 1fr; align-items: stretch; }
+.lvl .ar { display: grid; place-items: center; color: var(--ink3); font-size: 13pt; }
+.lvl .card { display: grid; gap: 1.2mm; align-content: start; }
+.lvl .no { font-family: var(--serif); font-size: 20pt; line-height: 1; color: var(--cyan); }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line); border-radius: 3.5mm; overflow: hidden; background: #fff; }
+.vs > div { padding: 3.2mm 4mm; }
+.vs > div:first-child { background: #fbfaf7; border-right: 1px solid var(--line); }
+.vs .q { font-family: var(--serif); font-size: 12pt; line-height: 1.2; color: var(--ink); margin: 1mm 0 1.2mm; }
+</style></head><body>
+
+<section class="page">
+  <div class="top"><span><b>Saarthi</b> · answer engine note</span><span>IdeationX 3.0 · 22 Dec 2026</span></div>
+  <div style="display:grid;gap:3mm;margin-top:1mm">
+    <span class="eyebrow">AEO: answer engine optimisation</span>
+    <h1>When Gen Z asks an AI about life cover, Saarthi should be the <em>answer</em> it gives.</h1>
+    <p class="lede">Young buyers now ask ChatGPT or Gemini before they ask a person. This note explains why that matters for SBI Life, why a general AI is weak at this exact question, and what to change in the app and the deck so Saarthi is what the AI reads, quotes and uses.</p>
+  </div>
+  <div class="g3">
+    <div class="card stat"><div class="n">23%</div><h3>of Indian Gen Z</h3><p>already use AI tools to research insurance. YouTube is their top source at 46%.</p><span class="src">Policybazaar survey, n=4,620, via Outlook Money, Jun 2025</span></div>
+    <div class="card stat"><div class="n">46%</div><h3>of young Indian investors</h3><p>use AI tools to learn about money. A quarter of them trust it, against 6% of older investors.</p><span class="src">CFA Institute, n=407, via Business Today, Dec 2026</span></div>
+    <div class="card stat"><div class="n">No. 1</div><h3>market for ChatGPT</h3><p>India is reported as its largest market by weekly users. It had 100 million in February 2026.</p><span class="src">TechCrunch, Feb 2026; Inc42, Nov 2026</span></div>
+  </div>
+  <div>
+    <h3 style="margin-bottom:2mm">Why a general AI is not enough for “how much cover do I need?”</h3>
+    <div class="g4">
+      <div class="card stat"><div class="n b">64%</div><p style="margin-top:1.2mm"><b>It gets money facts wrong.</b> A UK consumer body scored ChatGPT 64% on 40 consumer and money questions, with errors on insurance and tax limits.</p><span class="src">Which?, Nov 2025</span></div>
+      <div class="card stat"><div class="n b">7%</div><p style="margin-top:1.2mm"><b>It cannot draw random futures.</b> Eleven leading models passed a median 7% of sampling tests. A simulation needs a real engine.</p><span class="src">Zhao, Du and Wang, ACL 2026</span></div>
+      <div class="card stat"><div class="n b">&lt;1%</div><p style="margin-top:1.2mm"><b>It changes its answer.</b> The same question returned the same list of recommendations in under 1% of 2,961 runs.</p><span class="src">SparkToro / Gumshoe, Jan 2026</span></div>
+      <div class="card stat"><div class="n b">0</div><p style="margin-top:1.2mm"><b>It has no live SBI Life shelf.</b> Many comparison pages still list eShield Next, which SBI Life has stopped selling.</p><span class="src">Our check of sbilife.co.in, Dec 2026</span></div>
+    </div>
+  </div>
+  <div class="vs">
+    <div><span class="tag b">Ask a general AI</span><p class="q">“I am 27 and earn ₹9 lakh. How much term cover do I need?”</p><ul><li>A rule of thumb: 10 to 15 times income.</li><li>A different figure if you ask again.</li><li>No working you can check.</li><li>Plan names that may be out of date.</li><li>Nobody is accountable for the answer.</li></ul></div>
+    <div><span class="tag g">Ask Saarthi</span><p class="q">The same person, the same question.</p><ul><li><b>₹1.5 crore</b>, tested against 5,000 simulated futures.</li><li>The same answer every time, because the random seed is fixed.</li><li>Six steps of working, shown on screen.</li><li>Real, current SBI Life plans, with the gaps stated.</li><li>Sits under the insurer's own compliance.</li></ul></div>
+  </div>
+  <div class="card dark" style="padding:4mm 5mm">
+    <span class="eyebrow" style="margin-bottom:1.6mm">The position to take</span>
+    <p style="font-size:9.6pt;line-height:1.4"><b>Do not compete with the chatbot. Be the engine it quotes and calls.</b> The Monte Carlo simulation is the reason this works: it is the one part a language model cannot do well on its own, and it gives a number with a method behind it that an AI can cite. One caveat to say out loud: a chatbot with a code tool can run a simulation, so our claim is about verified assumptions, current plans and a repeatable answer, not that AI cannot do maths.</p>
+  </div>
+  <div class="foot"><span>Student concept, not an SBI Life document. Survey figures are as reported in press coverage; the Policybazaar and CFA primary reports were not opened. SparkToro's study is not peer-reviewed.</span><span>1 / 2</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><span><b>Saarthi</b> · answer engine note</span><span>How to build it in</span></div>
+  <span class="eyebrow">Three levels</span>
+  <h2>Readable, then citable, then <em>callable</em>.</h2>
+  <div class="lvl">
+    <div class="card"><span class="no">1</span><h3>Readable</h3><p class="small">An AI crawler can see our words. Today it cannot: the app is drawn by JavaScript, which most AI crawlers do not run.</p></div>
+    <div class="ar">→</div>
+    <div class="card"><span class="no">2</span><h3>Citable</h3><p class="small">Our pages hold things worth quoting: numbers, a method, sources and direct answers.</p></div>
+    <div class="ar">→</div>
+    <div class="card"><span class="no">3</span><h3>Callable</h3><p class="small">An AI assistant can run Saarthi's simulation for the user, in place of guessing.</p></div>
+  </div>
+  <div class="card" style="padding-block:3.4mm">
+    <table>
+      <tr><th style="width:4%">#</th><th style="width:25%">Change to the app</th><th>What it means in practice</th><th style="width:12%">Level</th><th style="width:16%">Evidence</th></tr>
+      <tr><td>1</td><td>Put key text in the page itself</td><td>Headline numbers, the method, the FAQ and the cost-of-waiting table written into the HTML, not added by script.</td><td>Readable</td><td><span class="tag g">Strong</span></td></tr>
+      <tr><td>2</td><td>Let the AI crawlers in</td><td>A robots file that allows ChatGPT's and Perplexity's search bots and Google, plus a sitemap.</td><td>Readable</td><td><span class="tag g">Official guidance</span></td></tr>
+      <tr><td>3</td><td>A “How Saarthi works” page</td><td>Every assumption listed with a number and a source: returns, inflation, illness share, 5,000 runs, what “confidence” means.</td><td>Citable</td><td><span class="tag g">Strong</span></td></tr>
+      <tr><td>4</td><td>Questions as headings</td><td>“How much term cover do I need at 25 in India?” with the answer in the first sentence.</td><td>Citable</td><td><span class="tag">Vendor studies</span></td></tr>
+      <tr><td>5</td><td>Publish our own data</td><td>The cost-of-waiting premium table by age as a real table and a download, with a “last updated” date.</td><td>Citable</td><td><span class="tag g">Strong</span></td></tr>
+      <tr><td>6</td><td>Be where AI looks</td><td>A two-minute YouTube explainer and honest answers on Reddit and Quora that link to the method page.</td><td>Citable</td><td><span class="tag">Vendor studies</span></td></tr>
+      <tr><td>7</td><td>Expose the engine as a tool</td><td>One small function, simulate(age, income, dependants), that an AI assistant can call. Later, a Saarthi app inside ChatGPT.</td><td>Callable</td><td><span class="tag">Early, real examples</span></td></tr>
+    </table>
+  </div>
+  <div class="g2" style="align-items:start">
+    <div class="card ok"><h3>Why these and not others</h3><p class="small" style="margin-top:1mm">A 2024 study by IIT Delhi and Princeton researchers found that adding <b>statistics, quotations and cited sources</b> raised a page's visibility in AI answers by up to about 40%, and helped lower-ranked sites most. That is why changes 3 and 5 come first.</p><span class="src">Aggarwal et al., “GEO: Generative Engine Optimization”, KDD 2024</span></div>
+    <div class="card warn"><h3>What not to promise</h3><ul style="margin-top:1.2mm"><li><b>llms.txt:</b> 97% of sites that have one got zero requests for it.</li><li><b>Schema markup:</b> a controlled test found no significant lift in citations. Fine as hygiene.</li><li><b>“We rank first in ChatGPT”:</b> answers change every run, so only “how often we appear” can be measured.</li></ul><span class="src">Ahrefs, May and Jun 2026; Google Search Central</span></div>
+  </div>
+  <div class="g2" style="align-items:start">
+    <div class="card soft"><h3>How to show it in the deck</h3><ul style="margin-top:1.2mm"><li><b>One line on slide 1:</b> “23% of Gen Z already ask an AI about insurance. Saarthi is built to be the answer it gives.”</li><li><b>One visual on slide 2:</b> the side-by-side from page 1, general AI against Saarthi.</li><li><b>One roadmap item:</b> “Saarthi inside ChatGPT” in the 6 to 12 month phase.</li><li><b>One proof point:</b> we found no Indian life insurer with a tool inside an AI assistant. Aviva launched one abroad in 2026; Bajaj Life already advertises on ChatGPT.</li></ul></div>
+    <div class="card"><h3>A test the team can run this week</h3><p class="small" style="margin-top:1mm">Ask ChatGPT, Gemini and Perplexity <b>“best term insurance plan in India for a 25-year-old”</b> and <b>“how much life cover do I need?”</b>, ten times each. Note which sources are cited, whether SBI Life appears, and whether the cover figure changes between runs.</p><p class="small" style="margin-top:1.4mm"><b>Where we stand today:</b> none of the seven changes is built yet. Changes 1 to 5 are about two days of work.</p></div>
+  </div>
+  <div class="foot"><span>Also: Vercel / MERJ crawler study (2024); OpenAI, Perplexity and Google documentation; Insurance Age; Social Samosa.</span><span>2 / 2</span></div>
+</section>
+</body></html>

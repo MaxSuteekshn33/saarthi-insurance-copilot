@@ -138,7 +138,7 @@
   const pc = v => Math.round(v * 100);
 
   /* ---------- router ---------- */
-  const VIEWS = ['home', 'plan', 'learn', 'ask', 'track'];
+  const VIEWS = ['home', 'plan', 'learn', 'ask', 'track', 'care'];
   let current = null;
   function go() {
     let v = (location.hash.replace(/^#\/?/, '') || 'home').split('?')[0];
@@ -542,6 +542,71 @@
   }
   let trackDone = false;
   enter.track = () => { if (!NEED) { C.prem = premiumYear(C.cover, C.term, C) / 12; } syncPolicy(); renderTL(); if (G && !trackDone) { trackDone = true; G.from('.tl-item', { opacity: 0, x: -18, duration: .5, ease: 'power3.out', stagger: .08, delay: .1 }); G.from('.rail > *', { opacity: 0, y: 22, duration: .55, ease: 'power3.out', stagger: .1, delay: .2 }); } };
+
+  /* ---------- CARE: keeping the cover ---------- */
+  const CARE = { ch: 'WhatsApp', opt: 'keep', lapsed: false };
+  const REMS = {
+    en: [['7 days before', p => `Your SBI Life premium of ₹${p} is due next week. Nothing to do if AutoPay is on.`], ['1 day before', p => `Tomorrow: ₹${p} keeps your family's cover running for another month.`], ['On the due date', p => `Today is the due date. Pay ₹${p} in one tap. Your cover is still active.`], ['Day 10 of the grace period', p => `Your cover is safe for 20 more days. If money is tight this month, see your options before it stops.`]],
+    hi: [['7 दिन पहले', p => `आपका SBI Life प्रीमियम ₹${p} अगले हफ़्ते देय है। AutoPay चालू है तो कुछ नहीं करना।`], ['1 दिन पहले', p => `कल: ₹${p} से आपके परिवार का कवर एक और महीने चलता रहेगा।`], ['देय तिथि पर', p => `आज देय तिथि है। एक टैप में ₹${p} भरें। आपका कवर अभी चालू है।`], ['ग्रेस अवधि का 10वाँ दिन', p => `आपका कवर 20 दिन और सुरक्षित है। इस महीने पैसे की तंगी हो तो कवर रुकने से पहले विकल्प देखें।`]]
+  };
+  const careNums = () => {
+    const r = { ci: C.ci, acc: C.acc, wop: C.wop }, prem = premiumYear(C.cover, C.term, r) / 12;
+    const small = Math.max(25, Math.round(C.cover * .6 / 25) * 25);
+    return { prem, small, premSmall: premiumYear(small, C.term, r) / 12, conf: simulate({ ...r, cover: C.cover }, 2000).conf, confSmall: simulate({ ...r, cover: small }, 2000).conf, confNone: simulate({ cover: 0 }, 2000).conf, later: prem * ratePerLakh(S.age + 3) / ratePerLakh(S.age) };
+  };
+  function renderCare() {
+    const n = careNums();
+    $('#cCover').textContent = '₹' + lakh(C.cover); $('#cLine').textContent = `${PLANS[C.plan].name} · ₹${inr(n.prem)} a month`;
+    $('#cState').className = 'pill ' + (CARE.lapsed ? 'berry' : 'good'); $('#cState').innerHTML = svg(CARE.lapsed ? 'x' : 'check') + (CARE.lapsed ? 'Lapsed' : 'Active');
+    // reminders
+    const msgs = REMS[lang === 'hi' ? 'hi' : 'en'];
+    $('#remList').innerHTML = msgs.map((m, i) => `<li><span class="k">${i + 1}</span><div><b>${m[0]}</b><span class="via">${i === 3 && CARE.ch !== 'Voice call' ? CARE.ch + ', then one voice call' : CARE.ch}</span><p>${m[1](inr(n.prem))}</p></div></li>`).join('');
+    // options
+    const OPTS = {
+      keep: ['Keep it as it is', n.prem, n.conf, 'Nothing changes. Your family stays protected at today\'s price for the full term.'],
+      auto: ['Pay monthly by AutoPay', n.prem, n.conf, `₹${inr(n.prem)} leaves your account each month, in place of ₹${inr(n.prem * 12)} once a year. Nothing to remember, and missed payments are the most common way cover is lost.`],
+      small: [`Reduce cover to ₹${lakh(n.small)}`, n.premSmall, n.confSmall, `You save ₹${inr(n.prem - n.premSmall)} a month, and your family's safety goes from ${pc(n.conf)}% to ${pc(n.confSmall)}%. Less than full cover, far better than none. You can raise it again later, at the price for your age then.`],
+      grace: ['Take a breather', 0, n.conf, 'You have a 30-day grace period after the due date (15 days if you pay monthly). Cover continues in that time and nothing is charged for using it.'],
+      stop: ['Stop the policy', 0, n.confNone, `A term plan pays nothing back when you stop. If you buy the same cover again in three years it would cost about ₹${inr(n.later)} a month, and only if your health allows.`]
+    };
+    $('#stopOpts').innerHTML = Object.keys(OPTS).map(k => `<button class="chip" role="radio" aria-checked="${k === CARE.opt}" data-v="${k}">${OPTS[k][0]}</button>`).join('');
+    const o = OPTS[CARE.opt], bad = CARE.opt === 'stop';
+    $('#stopOut').className = 'stop-out' + (bad ? ' bad' : '');
+    $('#stopOut').innerHTML = `<div class="so"><span>You pay${CARE.opt === 'grace' ? ' this month' : ''}</span><b class="num">₹${inr(o[1])}</b><small>${CARE.opt === 'grace' ? 'then ₹' + inr(n.prem) + ' a month' : 'a month'}</small></div>
+      <div class="so"><span>Family stays funded in</span><b class="num ${o[2] >= MC.target ? 'hi' : o[2] >= .75 ? 'mid' : 'lo'}">${pc(o[2])}%</b><small>of simulated futures</small></div>
+      <p>${o[3]}${bad ? ' <b>Before you stop, try one of the other options.</b>' : ''}</p>`;
+    // revival
+    $('#reviveCard').innerHTML = CARE.lapsed
+      ? `<div><span class="eyebrow" style="color:#8e1043"><i style="background:var(--berry)"></i>Your cover has stopped</span><h2>It lapsed 43 days ago. You can bring it back in one tap.</h2><p class="muted">Right now your family would be funded in ${pc(n.confNone)}% of simulated futures. Reviving returns that to ${pc(n.conf)}% at the price you locked in.</p></div>
+         <ul class="rv-list"><li>${svg('rupee')}<span>Pay the two missed premiums: <b>₹${inr(n.prem * 2)}</b>. No penalty in the first 90 days in this concept.</span></li><li>${svg('pulse')}<span>Confirm that your health has not changed. No new medical test.</span></li><li>${svg('clock')}<span>You can revive for <b>5 years</b> from the first missed premium (3 years for a market-linked plan). 1,782 days are left.</span></li></ul>
+         <button class="btn btn-primary" id="reviveBtn">Revive my cover ${svg('arrow')}</button>`
+      : `<div><span class="eyebrow"><i></i>If a payment is missed</span><h2>A lapse is not the end. Revival takes one tap.</h2><p class="muted">Cover stops when a premium is still unpaid after the grace period, but the policy can be revived for years afterwards. Most people are never told this.</p></div>
+         <button class="btn btn-ghost btn-sm" id="lapseBtn">${svg('play')}Show me what a lapse looks like</button>`;
+    const lb = $('#lapseBtn'), rb = $('#reviveBtn');
+    if (lb) lb.addEventListener('click', () => { CARE.lapsed = true; renderCare(); toast('Demo: the policy is now shown as lapsed.'); });
+    if (rb) rb.addEventListener('click', () => { CARE.lapsed = false; renderCare(); toast('Cover revived. Your family is protected again from today.'); });
+    drawY5();
+  }
+  $('#remCh').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; CARE.ch = b.dataset.v; $$('#remCh .chip').forEach(x => x.setAttribute('aria-checked', String(x === b))); renderCare(); });
+  $('#stopOpts').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; CARE.opt = b.dataset.v; renderCare(); });
+  // Year-five review: staying invested for five more years against exiting to a deposit, across 2,000 futures.
+  function drawY5() {
+    const inv = C.invest || 3800, yr = inv * 12 / 100000; $('#y5Inv').textContent = inr(inv);
+    const now = yr * (Math.pow(1.08, 5) - 1) / .08, exit = now * Math.pow(1.065, 5) + yr * (Math.pow(1.065, 5) - 1) / .065;
+    const r = rng(77), out = [];
+    for (let s = 0; s < 2000; s++) { let v = now; for (let t = 0; t < 5; t++) v = v * (1 + .09 - .0135 + .14 * gauss(r)) + yr; out.push(v); }
+    const lo = pctl(out, .1), mid = pctl(out, .5), hi = pctl(out, .9), ahead = out.filter(v => v > exit).length / out.length;
+    const l1 = v => v >= 100 ? lakh(v) : v.toFixed(1) + ' L';
+    const W = 520, L = 120, R = 60, max = Math.max(hi, exit) * 1.08, x = v => L + (W - L - R) * v / max;
+    let h = '';
+    [0, .25, .5, .75, 1].forEach(f => { const v = f * max / 1.08; h += `<line x1="${x(v)}" x2="${x(v)}" y1="22" y2="186" stroke="#e6e3dc"/><text x="${x(v)}" y="206" text-anchor="middle">₹${lakh(v)}</text>`; });
+    h += `<text x="${L - 12}" y="66" text-anchor="end" style="fill:#1b1640;font-weight:600">Stay invested</text><rect x="${x(lo)}" y="46" width="${x(hi) - x(lo)}" height="34" rx="8" fill="#292075" opacity=".16"/><rect class="y5b" x="${L}" y="54" width="${x(mid) - L}" height="18" rx="6" fill="#292075"/><text x="${x(hi) + 8}" y="68" style="fill:#292075;font-weight:700">₹${l1(mid)}</text>`;
+    h += `<text x="${L - 12}" y="140" text-anchor="end" style="fill:#1b1640;font-weight:600">Exit to a deposit</text><rect class="y5b" x="${L}" y="128" width="${x(exit) - L}" height="18" rx="6" fill="#00b5ef"/><text x="${x(exit) + 8}" y="142" style="fill:#075f80;font-weight:700">₹${l1(exit)}</text>`;
+    h += `<text x="${x(lo)}" y="98" text-anchor="middle">poor markets ₹${l1(lo)}</text><text x="${x(hi)}" y="38" text-anchor="middle">good markets ₹${l1(hi)}</text>`;
+    $('#y5Chart').innerHTML = h;
+    $('#y5Line').innerHTML = `Your fund is worth about <b>₹${l1(now)}</b> today. Staying ends ahead of exiting in <b>${pc(ahead)} of 100</b> simulated futures, and behind in ${100 - pc(ahead)}. Staying also keeps the life cover and premium waiver attached to the plan. Either choice is yours, and Saarthi will not call to change your mind.`;
+  }
+  enter.care = () => { renderCare(); if (G) { G.from('#v-care .card', { opacity: 0, y: 22, duration: .55, ease: 'power3.out', stagger: .08, clearProps: 'transform' }); G.from('#y5Chart .y5b', { scaleX: 0, transformOrigin: '0 50%', duration: .8, ease: 'power3.out', stagger: .15, delay: .3 }); } };
 
   /* ---------- smooth scroll ---------- */
   if (window.Lenis && !STILL) {

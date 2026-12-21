@@ -53,17 +53,19 @@
     { id: 'imran', name: 'Imran Shaikh', age: 29, gender: 'm', city: 'Hyderabad', lang: 'Telugu', job: 'Sales executive', income: 9, spend: 32, loans: 6, savings: 3, kids: 0, years: 25, goals: ['home'],
       policies: [{ pid: 'ewealth_plus', cover: 6, premium: 60000, since: 2024, dueIn: 12 }, { name: 'SBI Life eShield Next (older plan)', cover: 100, premium: 9100, since: 2023, dueIn: 96 }], behaviour: { missed: 2, autopay: false, tenure: 2, lastContact: 60, incomeShock: true }, event: 'Changed jobs in September. Two premiums on the investment plan were paid late.' },
     { id: 'kavita', name: 'Kavita Iyer', age: 37, gender: 'f', city: 'Chennai', lang: 'Tamil', job: 'Doctor', income: 32, spend: 90, loans: 60, savings: 40, kids: 2, years: 20, goals: ['edu', 'home'],
-      policies: [{ name: 'SBI Life eShield Next (older plan)', cover: 290, premium: 41000, since: 2020, dueIn: 150, acc: true }, { name: 'Critical illness policy with a health insurer', cover: 0, premium: 14000, since: 2021, dueIn: 150, ci: true }, { pid: 'scholar_plus', cover: 10, premium: 100000, since: 2022, dueIn: 88 }], behaviour: { missed: 0, autopay: true, tenure: 6, lastContact: 40 } },
+      policies: [{ name: 'SBI Life eShield Next (older plan)', cover: 290, premium: 41000, since: 2020, dueIn: 150, acc: true }, { name: 'Critical illness policy with a health insurer', cover: 0, premium: 14000, since: 2021, dueIn: 150, ci: true }, { pid: 'scholar_plus', cover: 10, premium: 100000, since: 2022, dueIn: 88, month: 56 }], behaviour: { missed: 0, autopay: true, tenure: 6, lastContact: 40 } },
     { id: 'debashis', name: 'Debashis Roy', age: 46, gender: 'm', smoker: true, city: 'Kolkata', lang: 'Bengali', job: 'Shop owner', income: 11, spend: 45, loans: 10, savings: 14, kids: 2, years: 12, goals: ['edu', 'wedding'],
       policies: [{ pid: 'swadhan_supreme', cover: 100, premium: 46000, since: 2019, dueIn: 64 }], behaviour: { missed: 0, autopay: false, tenure: 7, lastContact: 130 }, prefROP: true, event: 'Daughter starts college in two years.' },
     { id: 'harpreet', name: 'Harpreet Kaur', age: 31, gender: 'f', city: 'Ludhiana', lang: 'Punjabi', job: 'Bank clerk', income: 8, spend: 28, loans: 0, savings: 6, kids: 2, years: 20, goals: ['edu'],
       policies: [{ pid: 'saral_jeevan', cover: 25, premium: 5200, since: 2022, dueIn: 201 }, { pid: 'smart_shield_plus', cover: 100, premium: 8300, since: 2025, dueIn: 143 }], behaviour: { missed: 0, autopay: true, tenure: 3, lastContact: 75 }, event: 'Second child born in October. The need has grown since the cover was bought.' },
     { id: 'ramesh', name: 'Ramesh Patil', age: 52, gender: 'm', city: 'Nashik', lang: 'Marathi', job: 'Farmer and dairy owner', income: 6, spend: 22, loans: 8, savings: 9, kids: 1, years: 8, goals: ['wedding'],
-      policies: [{ pid: 'platina_plus', cover: 6, premium: 50000, since: 2023, dueIn: 27 }, { pid: 'saral_jeevan', cover: 20, premium: 9800, since: 2021, dueIn: 118 }], behaviour: { missed: 1, autopay: false, tenure: 3, lastContact: 190 }, event: 'Income is seasonal. The premium falls due before the harvest payment.' },
+      policies: [{ pid: 'platina_plus', cover: 6, premium: 50000, since: 2023, dueIn: 27 }, { pid: 'saral_jeevan', cover: 20, premium: 9800, since: 2021, dueIn: 118 }], behaviour: { missed: 1, autopay: false, tenure: 3, lastContact: 190 }, event: 'Income is seasonal. The premium falls due before the harvest payment.', stopSignal: 'Opened “Thinking of stopping?” in the app two days ago and looked at “Stop the policy”.' },
     { id: 'ananya', name: 'Ananya Sharma', age: 27, gender: 'f', city: 'Bengaluru', lang: 'Hindi', job: 'Product designer', income: 14, spend: 35, loans: 0, savings: 7, kids: 0, years: 10, goals: ['parents'],
       policies: [{ name: 'SBI Life eShield Next (older plan)', cover: 100, premium: 8900, since: 2024, dueIn: 233 }, { name: 'Critical illness policy with a health insurer', cover: 0, premium: 6500, since: 2024, dueIn: 233, ci: true }], behaviour: { missed: 0, autopay: true, tenure: 2, lastContact: 30 } },
     { id: 'joseph', name: 'Joseph Mathew', age: 39, gender: 'm', city: 'Kochi', lang: 'Malayalam', job: 'Runs a small business', income: 15, spend: 55, loans: 30, savings: 12, kids: 2, years: 18, goals: ['edu', 'home', 'retire'],
-      policies: [{ name: 'SBI Life eShield Next (older plan)', cover: 175, premium: 24500, since: 2020, dueIn: 47 }, { pid: 'retire_smart_plus', cover: 6, premium: 60000, since: 2021, dueIn: 110 }], behaviour: { missed: 0, autopay: true, tenure: 6, lastContact: 160 }, event: 'Expenses have risen since the second child started school.' },
+      policies: [{ name: 'SBI Life eShield Next (older plan)', cover: 175, premium: 24500, since: 2020, dueIn: 47 }, { pid: 'retire_smart_plus', cover: 6, premium: 60000, since: 2022, dueIn: 110, month: 58 }], behaviour: { missed: 0, autopay: true, tenure: 6, lastContact: 160 }, event: 'Expenses have risen since the second child started school.' },
+    { id: 'lakshmi', name: 'Lakshmi Reddy', age: 36, gender: 'f', city: 'Vijayawada', lang: 'Telugu', job: 'Runs a tailoring shop', income: 6, spend: 24, loans: 3, savings: 4, kids: 2, years: 15, goals: ['edu'],
+      policies: [{ pid: 'smart_shield_plus', cover: 150, premium: 14800, since: 2025, lapsedDays: 43 }], behaviour: { missed: 2, autopay: false, tenure: 1, lastContact: 120 }, event: 'Missed the second-year premium. The policy lapsed 43 days ago and can still be revived.' },
     { id: 'meenakshi', name: 'Meenakshi Gupta', age: 58, gender: 'f', city: 'Jaipur', lang: 'Hindi', job: 'Teacher, retires in 2028', income: 9, spend: 30, loans: 0, savings: 45, kids: 0, years: 6, goals: [],
       policies: [{ name: 'SBI Life Smart Platina Assure (older plan)', cover: 6, premium: 50000, since: 2021, dueIn: 72 }], behaviour: { missed: 0, autopay: true, tenure: 5, lastContact: 55 }, wantsIncome: true, event: 'Savings plan matures in 2028. She wants a monthly income after retiring.' }
   ];
@@ -88,7 +90,7 @@
   const polName = p => (P(p.pid) || {}).name || p.name || 'Existing policy';
   function analyse(c) {
     if (cache[c.id]) return cache[c.id];
-    const E = c.policies.reduce((a, p) => a + p.cover, 0), hasCI = c.policies.some(p => p.ci), hasAcc = c.policies.some(p => p.acc);
+    const E = c.policies.reduce((a, p) => a + (p.lapsedDays ? 0 : p.cover), 0), hasCI = c.policies.some(p => p.ci), hasAcc = c.policies.some(p => p.acc);
     const term = Math.max(10, Math.min(40, 60 - c.age));
     const now = { cover: E, ci: hasCI, acc: hasAcc, term };
     const confNow = SE.simulate(c, now).conf, confNone = SE.simulate(c, { cover: 0 }).conf;
@@ -100,12 +102,14 @@
     const premNow = E ? SE.premiumYear(c, E, term, now) : 0;
     const premAdd = Math.max(0, SE.premiumYear(c, target, term, rec) - premNow);
     const lapse = c.policies.length ? SE.lapseRisk(c) : { p: 0, factors: [], premium: 0, share: 0 };
-    const gap = confNow < SE.MC.target && confRec - confNow > .02;
+    const gap = confNow < SE.MC.target && confRec - confNow > .02 && !c.policies.some(p => p.lapsedDays);
     const atRisk = lapse.p >= .45;
     const health = Math.round(100 * (.65 * confNow + .35 * (1 - lapse.p)));
     const dues = c.policies.map(p => p.dueIn).filter(x => x != null), due = dues.length ? Math.min(...dues) : null;
     const a = { E, hasCI, hasAcc, term, now, rec, confNow, confNone, confRec, need, target, topup: target - E, premAdd, lapse, gap, atRisk, health, due };
-    a.recs = recommend(c, a);
+    a.lapsed = c.policies.find(p => p.lapsedDays); a.y5 = c.policies.find(p => p.month >= 54 && p.month <= 60);
+    if (a.lapsed) { const full = { cover: E + a.lapsed.cover, ci: hasCI, acc: hasAcc, term }; a.confRevived = SE.simulate(c, full).conf; }
+    a.recs = a.lapsed ? [] : recommend(c, a);
     a.actions = actions(c, a);
     a.priority = a.actions.reduce((m, x) => Math.max(m, x.score), 0);
     return (cache[c.id] = a);
@@ -150,6 +154,10 @@
   function actions(c, a) {
     const out = [];
     if (c.lead) out.push({ type: 'lead', icon: 'phone', title: c.lead.noSlot ? 'Locked a plan. Wait for them to book a call' : `Call ${c.name.split(' ')[0]} at the time they chose`, why: c.lead.slot + '. ' + c.lead.ask, score: 300 });
+    if (a.lapsed) out.push({ type: 'lapse', icon: 'alert', title: `Policy lapsed ${a.lapsed.lapsedDays} days ago. Send the revival link`, why: `₹${lakh(a.lapsed.cover)} of cover is switched off. Reviving lifts the family from ${pc(a.confNow)}% to ${pc(a.confRevived)}%.`, score: 150 });
+    if (c.stopSignal) out.push({ type: 'lapse', icon: 'alert', title: 'Thinking of stopping. Show the alternatives first', why: c.stopSignal, score: 130 });
+    if (a.y5) out.push({ type: 'goal', icon: 'clock', title: `Year-five review due (month ${a.y5.month} of 60)`, why: 'The lock-in ends soon. Walk through staying against exiting before they decide alone.', score: 66 });
+    if (a.lapsed) return out;
     if (a.gap && c.policies.length && !a.topup) out.push({ type: 'gap', icon: 'shield', title: 'Cover is enough, but illness is not covered', why: `Funded in ${pc(a.confNow)}% of futures today, ${pc(a.confRec)}% with a critical illness payout. SBI Life does not sell one, so record the gap.`, score: 40 + (a.confRec - a.confNow) * 100 });
     if (a.gap && c.policies.length && a.topup) out.push({ type: 'gap', icon: 'shield', title: `Top up cover by ₹${lakh(a.topup)}`, why: `Funded in ${pc(a.confNow)}% of futures today, ${pc(a.confRec)}% with the top-up, for about ₹${inr(a.premAdd / 12)} a month.`, score: 60 + (a.confRec - a.confNow) * 140 });
     if (a.atRisk) out.push({ type: 'lapse', icon: 'alert', title: `Renewal due in ${a.due} days may slip`, why: a.lapse.factors[0] + '. Offer AutoPay or a monthly mode before the due date.', score: 50 + a.lapse.p * 90 + (a.due < 30 ? 25 : 0) });
@@ -203,7 +211,7 @@
     ].map(k => `<div class="card kpi ${k[4]}"><span class="ic">${svg(k[0])}</span><b class="num">${k[1]}</b><span class="l">${k[2]}</span><small>${k[3]}</small></div>`).join('');
     $('#leadCount').textContent = LEADS.length + ' waiting';
     $('#leads').innerHTML = LEADS.map(c => `<a class="rowi lead" href="#client-${c.id}"><span class="av lead">${initials(c.name)}</span><span class="rt"><b>${esc(c.name)}${c.lead.live ? ' <span class="pill berry">Live</span>' : ''}</b><span>${svg('clock')} ${esc(c.lead.slot)} · speaks ${esc(c.lang)}</span><small>“${esc(c.lead.ask)}”</small></span>${svg('arrow')}</a>`).join('') || '<p class="muted small">Nobody is waiting. New requests appear here the moment someone books a slot.</p>';
-    const acts = []; An.forEach(([c, a]) => { const xs = a.actions.filter(x => x.type !== 'ok').sort((x, y) => y.score - x.score); if (xs.length) acts.push([c, xs.length > 1 ? { ...xs[0], why: xs[0].why + ' Also: ' + xs[1].title.toLowerCase() + '.' } : xs[0]]); });
+    const acts = []; An.forEach(([c, a]) => { const xs = a.actions.filter(x => x.type !== 'ok').sort((x, y) => y.score - x.score); if (xs.length) acts.push([c, xs.length > 1 ? { ...xs[0], why: xs[0].why + ' Also: ' + xs[1].title.charAt(0).toLowerCase() + xs[1].title.slice(1) + '.' } : xs[0]]); });
     $('#nba').innerHTML = acts.sort((x, y) => y[1].score - x[1].score).slice(0, 5).map(x => row(x[0], x[1])).join('');
     drawBook(An);
     if (G) { G.from('.kpi', { opacity: 0, y: 18, duration: .5, ease: 'power3.out', stagger: .07 }); G.from('.rowi', { opacity: 0, x: -10, duration: .4, ease: 'power3.out', stagger: .04, delay: .15 }); }
@@ -244,13 +252,13 @@
   function renderDetail(c) {
     const a = analyse(c), first = c.name.split(' ')[0];
     D = { c, a, cover: a.target, ci: true, acc: true, wop: false };
-    const pols = c.policies.length ? c.policies.map(p => `<li><div><b>${esc(polName(p))}</b><span>${p.cover ? '₹' + lakh(p.cover) + ' cover' : ''}${p.premium ? ' · ₹' + inr(p.premium) + ' a year' : ''}${p.since ? ' · since ' + p.since : ''}</span></div>${p.dueIn != null ? `<span class="pill ${p.dueIn < 30 ? 'berry' : 'plain'}">Due in ${p.dueIn} days</span>` : ''}</li>`).join('') : `<li><div><b>No SBI Life policy yet</b><span>${c.lead ? 'Came in through the buyer app.' : 'Walk-in prospect.'}</span></div></li>`;
+    const pols = c.policies.length ? c.policies.map(p => `<li><div><b>${esc(polName(p))}</b><span>${p.cover ? '₹' + lakh(p.cover) + ' cover' : ''}${p.premium ? ' · ₹' + inr(p.premium) + ' a year' : ''}${p.since ? ' · since ' + p.since : ''}</span></div>${p.lapsedDays ? `<span class="pill berry">Lapsed ${p.lapsedDays} days</span>` : p.dueIn != null ? `<span class="pill ${p.dueIn < 30 ? 'berry' : 'plain'}">Due in ${p.dueIn} days</span>` : ''}</li>`).join('') : `<li><div><b>No SBI Life policy yet</b><span>${c.lead ? 'Came in through the buyer app.' : 'Walk-in prospect.'}</span></div></li>`;
     $('#detail').innerHTML = `
       <a class="backl" href="${c.lead ? '#today' : c.walkin ? '#simulate' : '#clients'}">${svg('back')} ${c.lead ? 'Back to today' : c.walkin ? 'Change the answers' : 'All clients'}</a>
       <div class="card dhead">
         <span class="av big">${initials(c.name)}</span>
         <div class="dh-t"><h1 class="display">${esc(c.name)}</h1><p>${c.age} · ${esc(c.job)} · ${esc(c.city)} · prefers ${esc(c.lang)}</p>
-          <div class="tags">${c.lead ? `<span class="pill good">${svg('phone')}${c.lead.noSlot ? 'Locked a plan in the app, no call booked' : 'Asked for a call: ' + esc(c.lead.slot)}</span>` : ''}${a.gap ? `<span class="pill berry">${svg('shield')}${a.topup ? 'Under-covered by ₹' + lakh(a.topup) : 'Illness is not covered'}</span>` : `<span class="pill good">${svg('check')}Protection on track</span>`}${a.atRisk ? `<span class="pill warn">${svg('alert')}Renewal risk ${pc(a.lapse.p)}%</span>` : ''}</div></div>
+          <div class="tags">${c.lead ? `<span class="pill good">${svg('phone')}${c.lead.noSlot ? 'Locked a plan in the app, no call booked' : 'Asked for a call: ' + esc(c.lead.slot)}</span>` : ''}${a.lapsed ? `<span class="pill berry">${svg('alert')}Policy lapsed</span>` : a.gap ? `<span class="pill berry">${svg('shield')}${a.topup ? 'Under-covered by ₹' + lakh(a.topup) : 'Illness is not covered'}</span>` : `<span class="pill good">${svg('check')}Protection on track</span>`}${a.atRisk ? `<span class="pill warn">${svg('alert')}Renewal risk ${pc(a.lapse.p)}%</span>` : ''}</div></div>
         <div class="dh-b"><button class="btn btn-primary btn-sm" id="prep">${svg('file')}Prepare the conversation</button><button class="btn btn-ghost btn-sm" id="sendPlan">${svg('send')}Send plan to ${esc(first)}'s app</button></div>
       </div>
       ${c.event || c.lead ? `<div class="card note ev">${svg(c.lead ? 'phone' : 'spark')}<span>${c.lead ? (c.lead.live ? `<b>From the buyer window:</b> ${esc(c.lead.ask)}` : `<b>What ${esc(first)} asked:</b> “${esc(c.lead.ask)}” They picked the ${esc(c.lead.plan)} option in the app.`) : `<b>What changed:</b> ${esc(c.event)}`}</span></div>` : ''}
@@ -279,6 +287,7 @@
             </div>
           </section>
 
+          ${keepHTML(c, a)}
           <section class="card blk">
             <div class="blk-head"><div><h2>SBI Life plans that fit</h2><p class="muted small">Picked from the plan shelf for this person's numbers. Each one is checked before it can be sent.</p></div><a class="btn btn-ghost btn-sm" href="#shelf">Open the shelf</a></div>
             <div class="recs" id="recs"></div>
@@ -297,6 +306,7 @@
             ${a.lapse.factors.length ? `<ul class="factors">${a.lapse.factors.slice(0, 3).map(f => `<li>${svg('alert')}${esc(f)}</li>`).join('')}</ul>` : '<p class="small muted">Pays on time by AutoPay. Nothing to do.</p>'}
             ${a.atRisk ? `<div class="fixes"><button class="chip sm" data-fix="AutoPay request sent to ${esc(first)}'s app. They approve it in UPI.">Offer UPI AutoPay</button><button class="chip sm" data-fix="Monthly mode proposed: ₹${inr(a.lapse.premium / 12)} a month in place of one yearly payment.">Switch to monthly</button></div>` : ''}
             <p class="small muted">Demonstration score from payment behaviour. A real build would learn it from SBI Life's persistency data.</p></div>` : ''}
+          ${c.policies.length ? remHTML(c, a) : ''}
           <div class="card blk"><h2>The numbers behind it</h2><dl class="facts">
             <div><dt>Yearly income</dt><dd class="num">₹${lakh(c.income)}</dd></div><div><dt>Monthly expenses</dt><dd class="num">₹${inr(c.spend * 1000)}</dd></div>
             <div><dt>Loans</dt><dd class="num">₹${lakh(c.loans)}</dd></div><div><dt>Savings</dt><dd class="num">₹${lakh(c.savings)}</dd></div>
@@ -310,11 +320,58 @@
     const cv = $('#dCover'); fillRange(cv);
     cv.addEventListener('input', () => { D.cover = +cv.value; fillRange(cv); updateWhatIf(); });
     $$('[data-r]').forEach(t => t.addEventListener('click', () => { const on = t.getAttribute('aria-checked') !== 'true'; t.setAttribute('aria-checked', String(on)); D[t.dataset.r] = on; updateWhatIf(); }));
+    $$('[data-keep]').forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', 'true'); addLog(c, b.dataset.keep); toast(b.dataset.keep); }));
     $$('[data-fix]').forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', 'true'); addLog(c, b.dataset.fix); toast(b.dataset.fix); }));
     $('#tryProd').addEventListener('change', e => drawTry(c, a, e.target.value));
     drawRecs(c, a); updateWhatIf(true); drawLog(c);
     if (params.get('try') && P(params.get('try'))) { $('#tryProd').value = params.get('try'); drawTry(c, a, params.get('try')); }
     if (G) G.from('#detail .card', { opacity: 0, y: 18, duration: .45, ease: 'power3.out', stagger: .05 });
+  }
+  /* ---------- keeping customers: revival, alternatives to stopping, year-five review, reminders ---------- */
+  const l1 = v => v >= 100 ? lakh(v) : v.toFixed(1) + ' L';
+  function y5Calc(prem, month) {
+    const yr = prem / 100000, t = month / 12, now = yr * (Math.pow(1.08, t) - 1) / .08, exit = now * Math.pow(1.065, 5) + yr * (Math.pow(1.065, 5) - 1) / .065;
+    let seed = 77; const r = () => { seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+    const g = () => { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); };
+    const out = []; for (let i = 0; i < 2000; i++) { let v = now; for (let k = 0; k < 5; k++) v = v * (1 + .09 - .0135 + .14 * g()) + yr; out.push(v); }
+    return { now, exit, lo: SE.pctl(out, .1), mid: SE.pctl(out, .5), hi: SE.pctl(out, .9), ahead: out.filter(v => v > exit).length / out.length };
+  }
+  function keepHTML(c, a) {
+    const first = c.name.split(' ')[0]; let h = '';
+    if (a.lapsed) {
+      const p = a.lapsed, linked = (P(p.pid) || {}).type === 'ulip', left = (linked ? 3 : 5) * 365 - p.lapsedDays;
+      h += `<section class="card blk keep bad"><div class="blk-head"><div><h2>Revival: bring the cover back</h2><p class="muted small">A lapsed policy can be revived for ${linked ? 3 : 5} years from the first missed premium. ${left.toLocaleString('en-IN')} days are left.</p></div><span class="pill berry">${svg('alert')}Lapsed ${p.lapsedDays} days</span></div>
+        <div class="three"><div class="tn lo"><span>Today, cover switched off</span><b class="num">${pc(a.confNow)}%</b></div><div class="tn ${tone(a.confRevived)} rec"><span>After revival (₹${lakh(p.cover)} back on)</span><b class="num">${pc(a.confRevived)}%</b></div><div class="tn"><span>To pay now</span><b class="num" style="font-size:36px">₹${inr(p.premium)}</b></div></div>
+        <p class="small">What ${esc(first)} does: pays the missed premium and confirms that their health has not changed. No branch visit. The price stays the one locked in at purchase, which a new policy at ${c.age} would not match.</p>
+        <div class="fixes"><button class="chip sm" data-keep="One-tap revival link sent to ${esc(first)}'s app in ${esc(c.lang)}.">Send one-tap revival link</button><button class="chip sm" data-keep="Offered to split the missed premium into three monthly parts.">Offer to split into 3 payments</button></div></section>`;
+    }
+    if (c.stopSignal) {
+      const pol = c.policies[0], yrs = Math.max(1, 2026 - pol.since), paid = pol.premium * yrs, sv = paid * .55, loan = sv * .8;
+      h += `<section class="card blk keep"><div class="blk-head"><div><h2>Before ${esc(first)} stops: the alternatives</h2><p class="muted small">${esc(c.stopSignal)} Nothing has been cancelled yet.</p></div><span class="pill warn">${svg('alert')}Signal from the app</span></div>
+        <div class="alts">
+          <div class="alt"><b>Stop and take the money</b><span class="num big lo">₹${inr(sv)}</span><p>back, against ₹${inr(paid)} paid in. That is ₹${inr(paid - sv)} lost, and the cover ends.</p></div>
+          <div class="alt good"><b>Move the due date</b><span class="num big">₹${inr(pol.premium / 12)}</span><p>a month by AutoPay after the harvest payment, in place of one yearly amount.</p></div>
+          <div class="alt good"><b>Borrow against it</b><span class="num big">₹${inr(loan)}</span><p>policy loan for the cash need. The plan and its guarantees stay in place.</p></div>
+          <div class="alt good"><b>Stop paying, keep the plan</b><span class="num big">Paid-up</span><p>no more premiums; benefits continue at a reduced level for what has been paid.</p></div>
+        </div>
+        <p class="small muted">Surrender and loan amounts are illustrative. The real figures come from the policy's own table.</p>
+        <div class="fixes"><button class="chip sm" data-keep="Alternatives sent to ${esc(first)}'s app in ${esc(c.lang)}. No call made.">Send these options to the app</button><button class="chip sm" data-keep="Asked ${esc(first)} to pick a time to talk. Waiting for a slot.">Ask for a time to talk</button></div></section>`;
+    }
+    if (a.y5) {
+      const p = a.y5, y = y5Calc(p.premium, p.month);
+      h += `<section class="card blk keep"><div class="blk-head"><div><h2>Year-five review: ${esc(polName(p))}</h2><p class="muted small">Month ${p.month} of 60. After the lock-in ${esc(first)} can exit without a charge, and this is when many people leave. Show both paths.</p></div><span class="pill">${svg('clock')}${60 - p.month} months to go</span></div>
+        <div class="three"><div class="tn"><span>Fund value today</span><b class="num" style="font-size:36px">₹${l1(y.now)}</b></div><div class="tn"><span>Exit to a 6.5% deposit, in 5 years</span><b class="num" style="font-size:36px">₹${l1(y.exit)}</b></div><div class="tn rec hi"><span>Stay invested, middle outcome</span><b class="num" style="font-size:36px">₹${l1(y.mid)}</b></div></div>
+        <p class="small">Staying ends ahead in <b>${pc(y.ahead)} of 100</b> simulated futures, with a range of ₹${l1(y.lo)} in poor markets to ₹${l1(y.hi)} in good ones. It also keeps the life cover attached to the plan. If ${esc(first)} needs the money for a goal that is due, exiting is the right answer and Saarthi says so.</p>
+        <div class="fixes"><button class="chip sm" data-keep="Year-five review sent to ${esc(first)}'s app with both paths shown.">Send the review to the app</button></div></section>`;
+    }
+    return h;
+  }
+  function remHTML(c, a) {
+    const due = a.due, auto = c.behaviour.autopay;
+    if (a.lapsed) return `<div class="card blk"><h2>Reminder plan</h2><p class="small muted">All four reminders went out before the lapse. Two were opened. Reminders have stopped; only the revival message is active.</p></div>`;
+    const steps = [['7 days before', 'WhatsApp'], ['1 day before', 'SMS'], ['Due date', auto ? 'AutoPay collects' : 'WhatsApp with pay link'], ['Grace day 10', 'Voice call by Sarvam (proposed)']];
+    const at = [due - 7, due - 1, due, due + 10];
+    return `<div class="card blk"><div class="blk-head"><h2>Reminder plan</h2><span class="pill plain">In ${esc(c.lang)}</span></div><ol class="rplan">${steps.map((x, i) => `<li class="${at[i] <= 0 ? 'done' : ''}"><b>${x[0]}</b><span>${x[1]}</span><small>${auto && i > 0 && i !== 2 ? 'Skipped: AutoPay is on' : at[i] <= 0 ? 'Sent' : 'In ' + at[i] + ' days'}</small></li>`).join('')}</ol><p class="small muted">Each message is worded differently and they stop on payment. No sales offer is ever attached to a reminder.</p></div>`;
   }
   function suitHTML(s) { return `<ul class="checks">${s.checks.map(x => `<li class="${x[0] ? 'ok' : 'no'}">${svg(x[0] ? 'check' : 'x')}<span>${esc(x[1])}</span></li>`).join('')}</ul>`; }
   function drawRecs(c, a) {

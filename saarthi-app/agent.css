@@ -199,3 +199,20 @@ body.locked .login { display: grid; }
   .facts { grid-template-columns: 1fr 1fr; }
   #bookChart text { font-size: 16px; }
 }
+
+/* keeping customers */
+.keep.bad { border-color: var(--berry); }
+.alts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.alt { background: var(--berry-soft); border-radius: var(--r-sm); padding: 14px; display: grid; gap: 4px; align-content: start; }
+.alt.good { background: var(--good-soft); }
+.alt b { font-size: 13.5px; }
+.alt .big { font-family: var(--serif); font-size: 28px; line-height: 1.1; }
+.alt .big.lo { color: var(--berry); }
+.alt p { font-size: 13px; color: var(--ink-2); }
+.rplan { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rplan li { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; border-left: 2px solid var(--line); padding-left: 12px; }
+.rplan li.done { border-left-color: var(--good); }
+.rplan b { font-size: 14px; }
+.rplan span { grid-column: 1; font-size: 13px; color: var(--ink-2); }
+.rplan small { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 12px; color: var(--ink-3); text-align: right; }
+@media (max-width: 1020px) { .alts { grid-template-columns: 1fr 1fr; } }

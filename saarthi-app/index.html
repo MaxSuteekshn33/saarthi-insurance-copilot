@@ -27,6 +27,7 @@
       <a href="#learn" data-nav="learn"><i data-ic="book"></i>Learn</a>
       <a href="#ask" data-nav="ask"><i data-ic="mic"></i>Ask</a>
       <a href="#track" data-nav="track"><i data-ic="route"></i>Track</a>
+      <a href="#care" data-nav="care"><i data-ic="heart"></i>Care</a>
     </nav>
     <a class="adv" href="agent.html" title="Open the advisor window"><i data-ic="users"></i><span>Advisor login</span></a>
     <button class="calls" id="callsToggle" role="switch" aria-checked="true" aria-label="Sales calls">
@@ -179,7 +180,7 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow"><i></i>Two windows, one engine</span>
-        <h2 class="display">Built for the buyer <em>and</em> for SBI Life's 2.9 lakh advisers.</h2>
+        <h2 class="display">Built for the buyer <em>and</em> for SBI Life's 3.1 lakh advisers.</h2>
       </div>
       <div class="windows">
         <a class="card win rv2" href="#plan">
@@ -520,6 +521,52 @@
   </div>
 </div>
 
+<!-- ================= CARE ================= -->
+<div class="view" id="v-care">
+  <div class="wrap care">
+    <div class="care-head">
+      <div>
+        <span class="eyebrow"><i></i>After you buy</span>
+        <h1 class="display" style="font-size:clamp(38px,5vw,64px);margin-top:10px">Buying cover is one day. <em>Keeping</em> it is thirty years.</h1>
+        <p class="lede" style="margin-top:12px">Most people who lose their cover did not decide to. A payment slipped, money got tight, or nobody told them the options. This page is what Saarthi does about that.</p>
+      </div>
+      <div class="card care-plan">
+        <span class="lbl">Your plan</span>
+        <b class="num" id="cCover">₹1.5 Cr</b>
+        <span id="cLine">Balanced · ₹1,215 a month</span>
+        <span class="pill good" id="cState"><i data-ic="check"></i>Active</span>
+      </div>
+    </div>
+
+    <section class="card care-blk">
+      <div class="care-top"><div><span class="eyebrow"><i></i>Reminders</span><h2>A nudge before the due date, in your language.</h2><p class="muted">Four short messages, each worded differently, and they stop the moment you pay. A reminder never carries a sales offer.</p></div>
+        <div class="chips" role="radiogroup" aria-label="Reminder channel" id="remCh">
+          <button class="chip" role="radio" aria-checked="true" data-v="WhatsApp">WhatsApp</button>
+          <button class="chip" role="radio" aria-checked="false" data-v="SMS">SMS</button>
+          <button class="chip" role="radio" aria-checked="false" data-v="Voice call">Voice call</button>
+        </div></div>
+      <ol class="rem" id="remList"></ol>
+      <p class="small muted">Voice reminders are proposed on Sarvam AI in the language you chose on the Ask page. With UPI AutoPay switched on, only the first message is sent.</p>
+    </section>
+
+    <section class="card care-blk">
+      <div><span class="eyebrow"><i></i>Thinking of stopping?</span><h2>See every option before you let the cover go.</h2><p class="muted">Tap an option. Saarthi re-runs the simulation and shows what it costs and what it does to your family's safety.</p></div>
+      <div class="chips" role="radiogroup" aria-label="Options" id="stopOpts"></div>
+      <div class="stop-out" id="stopOut" aria-live="polite"></div>
+    </section>
+
+    <div class="care-two">
+      <section class="card care-blk" id="reviveCard"></section>
+      <section class="card care-blk">
+        <div><span class="eyebrow"><i></i>Year-five review</span><h2>Stay or exit? See both, honestly.</h2><p class="muted">A market-linked plan can be exited without a charge after five years, and that is when many people leave. Before that date Saarthi shows both paths for your goal fund.</p></div>
+        <svg class="chart" id="y5Chart" viewBox="0 0 520 230" role="img" aria-label="Projected value in five more years if you stay invested or exit now"></svg>
+        <p id="y5Line" style="font-size:15px"></p>
+        <p class="small muted">Assumes ₹<span id="y5Inv">3,800</span> a month for five years so far. Staying: returns average 9% a year before a 1.35% fund charge, and swing by 14 points. Exiting: the money and the same monthly amount go into a deposit at 6.5%. Illustrative, not a forecast.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
 </main>
 
 <footer>
@@ -529,12 +576,13 @@
   </div>
 </footer>
 
-<nav class="bnav" aria-label="Primary (mobile)">
+<nav class="bnav six" aria-label="Primary (mobile)">
   <a href="#home" data-nav="home"><i data-ic="home"></i>Home</a>
   <a href="#plan" data-nav="plan"><i data-ic="sliders"></i>Plan</a>
   <a href="#learn" data-nav="learn"><i data-ic="book"></i>Learn</a>
   <a href="#ask" data-nav="ask"><i data-ic="mic"></i>Ask</a>
   <a href="#track" data-nav="track"><i data-ic="route"></i>Track</a>
+  <a href="#care" data-nav="care"><i data-ic="heart"></i>Care</a>
 </nav>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="lessonTitle">
