@@ -1,6 +1,6 @@
 // Calm particle wave behind the hero (three.js). Fails silently if the CDN is unreachable.
 const canvas = document.getElementById('heroCanvas');
-const still = window.SAARTHI && window.SAARTHI.STILL;
+const still = window.IRAADA && window.IRAADA.STILL;
 if (canvas) {
   import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(THREE => {
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });

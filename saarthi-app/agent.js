@@ -1,4 +1,4 @@
-/* Saarthi advisor window — concept prototype. Clients are fictional and all figures are illustrative. */
+/* Iraada advisor window — concept prototype. Clients are fictional and all figures are illustrative. */
 (function () {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -77,8 +77,8 @@
   ];
   // A visitor who booked a slot in the buyer window on this device appears here as a live lead.
   try {
-    const h = JSON.parse(localStorage.getItem('saarthi_handoff') || 'null');
-    if (h && h.S) LEADS.unshift({ id: 'live', name: 'Visitor from the buyer window', age: h.S.age, gender: h.S.gender, smoker: h.S.smoker === 'y', city: 'This device', lang: h.lang || 'English', job: 'Used the Saarthi app',
+    const h = JSON.parse(localStorage.getItem('iraada_handoff') || 'null');
+    if (h && h.S) LEADS.unshift({ id: 'live', name: 'Visitor from the buyer window', age: h.S.age, gender: h.S.gender, smoker: h.S.smoker === 'y', city: 'This device', lang: h.lang || 'English', job: 'Used the Iraada app',
       income: h.S.income, spend: h.S.spend, loans: h.S.loans, savings: h.S.savings, kids: h.S.kids, years: h.S.years, goals: h.S.goals || [], policies: [],
       lead: { slot: h.slot || 'No call booked yet', noSlot: !h.slot, ask: 'Chose the ' + (h.plan || 'Balanced') + ' option at ₹' + lakh(h.cover || 0) + ' in the app.', plan: h.plan || 'Balanced', mins: 'Just now, from the buyer window', live: true } });
   } catch (e) { /* storage unavailable */ }
@@ -168,10 +168,10 @@
 
   /* ---------- login ---------- */
   const AGENT = { name: 'Priya Nair', role: 'Life Mitra', city: 'Kolkata' };
-  function openCockpit() { document.body.classList.remove('locked'); try { sessionStorage.setItem('saarthi_agent', AGENT.role); } catch (e) { /* ok */ } $('#whoRole').textContent = AGENT.role + ' · ' + AGENT.city; go(true); }
+  function openCockpit() { document.body.classList.remove('locked'); try { sessionStorage.setItem('iraada_agent', AGENT.role); } catch (e) { /* ok */ } $('#whoRole').textContent = AGENT.role + ' · ' + AGENT.city; go(true); }
   $('#roleChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; $$('#roleChips .chip').forEach(x => x.setAttribute('aria-checked', String(x === b))); AGENT.role = b.dataset.v; });
   $('#loginForm').addEventListener('submit', e => { e.preventDefault(); openCockpit(); if (G) G.from('#main', { opacity: 0, y: 16, duration: .5, ease: 'power3.out' }); });
-  let signedIn = false; try { signedIn = !!sessionStorage.getItem('saarthi_agent'); if (signedIn) AGENT.role = sessionStorage.getItem('saarthi_agent'); } catch (e) { /* ok */ }
+  let signedIn = false; try { signedIn = !!sessionStorage.getItem('iraada_agent'); if (signedIn) AGENT.role = sessionStorage.getItem('iraada_agent'); } catch (e) { /* ok */ }
   if (!(signedIn || params.has('demo') || params.has('still'))) document.body.classList.add('locked');
 
   /* ---------- router ---------- */
@@ -269,7 +269,7 @@
             <div class="three">
               <div class="tn lo"><span>No cover at all</span><b class="num">${pc(a.confNone)}%</b></div>
               <div class="tn ${tone(a.confNow)}"><span>With what they hold today${a.E ? ' (₹' + lakh(a.E) + ')' : ''}</span><b class="num">${pc(a.confNow)}%</b></div>
-              <div class="tn hi rec"><span>With Saarthi's plan (₹<span id="tCover">${lakh(a.target)}</span>)</span><b class="num" id="tConf">${pc(a.confRec)}%</b></div>
+              <div class="tn hi rec"><span>With Iraada's plan (₹<span id="tCover">${lakh(a.target)}</span>)</span><b class="num" id="tConf">${pc(a.confRec)}%</b></div>
             </div>
             <div class="lab2">
               <div class="lab-ctl">
@@ -292,7 +292,7 @@
             <div class="blk-head"><div><h2>SBI Life plans that fit</h2><p class="muted small">Picked from the plan shelf for this person's numbers. Each one is checked before it can be sent.</p></div><a class="btn btn-ghost btn-sm" href="#shelf">Open the shelf</a></div>
             <div class="recs" id="recs"></div>
             <div class="tryp">
-              <label for="tryProd"><b>Test a different plan.</b> Pick any plan and Saarthi checks whether it suits ${esc(first)}.</label>
+              <label for="tryProd"><b>Test a different plan.</b> Pick any plan and Iraada checks whether it suits ${esc(first)}.</label>
               <select class="txt" id="tryProd"><option value="">Choose a plan to test</option>${SBI.list.filter(p => !['rider', 'gap'].includes(p.type)).map(p => `<option value="${p.id}">${esc(p.name)} (${esc(p.cat)})</option>`).join('')}</select>
               <div id="tryOut"></div>
             </div>
@@ -316,7 +316,7 @@
         </aside>
       </div>`;
     $('#prep').addEventListener('click', () => openPrep(c, a));
-    $('#sendPlan').addEventListener('click', () => { addLog(c, `Plan sent to ${first}'s app: ₹${lakh(D.cover)} cover, ${pc(D.conf)}% confidence. No call made.`); toast(`Sent to ${first}'s Saarthi app. They can read it in ${c.lang} in their own time.`); });
+    $('#sendPlan').addEventListener('click', () => { addLog(c, `Plan sent to ${first}'s app: ₹${lakh(D.cover)} cover, ${pc(D.conf)}% confidence. No call made.`); toast(`Sent to ${first}'s Iraada app. They can read it in ${c.lang} in their own time.`); });
     const cv = $('#dCover'); fillRange(cv);
     cv.addEventListener('input', () => { D.cover = +cv.value; fillRange(cv); updateWhatIf(); });
     $$('[data-r]').forEach(t => t.addEventListener('click', () => { const on = t.getAttribute('aria-checked') !== 'true'; t.setAttribute('aria-checked', String(on)); D[t.dataset.r] = on; updateWhatIf(); }));
@@ -361,7 +361,7 @@
       const p = a.y5, y = y5Calc(p.premium, p.month);
       h += `<section class="card blk keep"><div class="blk-head"><div><h2>Year-five review: ${esc(polName(p))}</h2><p class="muted small">Month ${p.month} of 60. After the lock-in ${esc(first)} can exit without a charge, and this is when many people leave. Show both paths.</p></div><span class="pill">${svg('clock')}${60 - p.month} months to go</span></div>
         <div class="three"><div class="tn"><span>Fund value today</span><b class="num" style="font-size:36px">₹${l1(y.now)}</b></div><div class="tn"><span>Exit to a 6.5% deposit, in 5 years</span><b class="num" style="font-size:36px">₹${l1(y.exit)}</b></div><div class="tn rec hi"><span>Stay invested, middle outcome</span><b class="num" style="font-size:36px">₹${l1(y.mid)}</b></div></div>
-        <p class="small">Staying ends ahead in <b>${pc(y.ahead)} of 100</b> simulated futures, with a range of ₹${l1(y.lo)} in poor markets to ₹${l1(y.hi)} in good ones. It also keeps the life cover attached to the plan. If ${esc(first)} needs the money for a goal that is due, exiting is the right answer and Saarthi says so.</p>
+        <p class="small">Staying ends ahead in <b>${pc(y.ahead)} of 100</b> simulated futures, with a range of ₹${l1(y.lo)} in poor markets to ₹${l1(y.hi)} in good ones. It also keeps the life cover attached to the plan. If ${esc(first)} needs the money for a goal that is due, exiting is the right answer and Iraada says so.</p>
         <div class="fixes"><button class="chip sm" data-keep="Year-five review sent to ${esc(first)}'s app with both paths shown.">Send the review to the app</button></div></section>`;
     }
     return h;
@@ -380,7 +380,7 @@
   function drawTry(c, a, id) {
     const p = P(id); if (!p) { $('#tryOut').innerHTML = ''; return; }
     const prem = ['term', 'rop'].includes(p.type) ? a.premAdd * (p.type === 'rop' ? 2.1 : 1) : (p.minPrem || 50000), s = suit(c, a, p, prem);
-    $('#tryOut').innerHTML = `<div class="rec ${s.ok ? '' : 'blocked'}"><div class="rec-h"><div><span class="pill plain">${esc(p.cat)}</span><h3>${esc(p.name)}</h3></div><span class="pill ${s.ok ? 'good' : 'berry'}">${svg(s.ok ? 'check' : 'x')}${s.ok ? 'Suitable' : 'Blocked from sending'}</span></div><p class="what">${esc(p.what)} Assumed premium: about ₹${inr(prem)} a year.</p>${suitHTML(s)}${s.ok ? '' : `<p class="small"><b>What Saarthi does:</b> the send button stays off for this plan and the reason is saved to the record, so the sale cannot go through quietly.</p>`}</div>`;
+    $('#tryOut').innerHTML = `<div class="rec ${s.ok ? '' : 'blocked'}"><div class="rec-h"><div><span class="pill plain">${esc(p.cat)}</span><h3>${esc(p.name)}</h3></div><span class="pill ${s.ok ? 'good' : 'berry'}">${svg(s.ok ? 'check' : 'x')}${s.ok ? 'Suitable' : 'Blocked from sending'}</span></div><p class="what">${esc(p.what)} Assumed premium: about ₹${inr(prem)} a year.</p>${suitHTML(s)}${s.ok ? '' : `<p class="small"><b>What Iraada does:</b> the send button stays off for this plan and the reason is saved to the record, so the sale cannot go through quietly.</p>`}</div>`;
     if (G) G.from('#tryOut .rec', { opacity: 0, y: 10, duration: .35, ease: 'power3.out' });
   }
   function updateWhatIf(first) {
@@ -436,7 +436,7 @@
     const obj = [
       ['“It is too expensive.”', a.gap ? `Show the smaller step: even ₹${lakh(Math.max(25, Math.round(a.topup / 50) * 25))} more cover lifts the number. Let them move the slider themselves.` : 'Offer the monthly mode. Do not push a larger plan.'],
       [c.policies.length ? '“I already have a policy.”' : '“I will buy it later.”', c.policies.length ? `Agree, then show the one number: funded in ${pc(a.confNow)} of 100 futures with what they hold.` : `The premium is fixed on the day they buy. Show the cost-of-waiting lesson in their app. Do not press.`],
-      ['“Let me think about it.”', `Send the plan to their app and end the call. Saarthi will not let you call again unless they book a time.`]
+      ['“Let me think about it.”', `Send the plan to their app and end the call. Iraada will not let you call again unless they book a time.`]
     ];
     $('#mBody').innerHTML = `<span class="eyebrow" id="mTitle"><i></i>Conversation brief</span>
       <h2 class="display" style="font-size:36px;margin-top:8px">${esc(c.name)}</h2>
@@ -452,7 +452,7 @@
     $('#modal').classList.add('on'); $('#modalX').focus();
     if (G) G.fromTo('#sheet', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .35, ease: 'power3.out' });
     $('#playOpen').addEventListener('click', () => { if (!('speechSynthesis' in window)) return toast('This browser has no voice. In production Sarvam AI would speak it.'); try { speechSynthesis.cancel(); const hi = /Hindi/.test(c.lang); const u = new SpeechSynthesisUtterance(hi ? HI[kind](first) : open); u.lang = hi ? 'hi-IN' : 'en-IN'; speechSynthesis.speak(u); } catch (e) { /* no voice */ } });
-    $('#logSpoke').addEventListener('click', () => { addLog(c, 'Spoke at the booked time. Plan sent to the app. No follow-up call scheduled.'); closeModal(); toast('Logged. Saarthi will not prompt another call unless they ask.'); });
+    $('#logSpoke').addEventListener('click', () => { addLog(c, 'Spoke at the booked time. Plan sent to the app. No follow-up call scheduled.'); closeModal(); toast('Logged. Iraada will not prompt another call unless they ask.'); });
     $('#logNo').addEventListener('click', () => { addLog(c, 'No answer. A message was left in the app; no repeat call.'); closeModal(); toast('Logged. A note was left in their app, with no repeat call.'); });
   }
   function closeModal() { $('#modal').classList.remove('on'); if ('speechSynthesis' in window) speechSynthesis.cancel(); }

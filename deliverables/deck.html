@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Saarthi — 2-slide deck</title>
+<html lang="en"><head><meta charset="utf-8"><title>Iraada: IdeationX 3.0 deck</title>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 @page { size: 1280px 720px; margin: 0; }
@@ -75,173 +75,240 @@ tr:last-child td { border-bottom: 0; }
 .reach { display: grid; gap: 5px; }
 .rb { display: grid; grid-template-columns: 1fr; }
 .rb .bar { height: 20px; border-radius: 5px; display: flex; align-items: center; padding: 0 8px; color: #fff; font-size: 9.6px; font-weight: 600; white-space: nowrap; }
+
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 9px; flex: 1; min-height: 0; }
+.shot { display: flex; flex-direction: column; gap: 4px; min-height: 0; }
+.shot .tg { font-size: 8.6px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); display: flex; gap: 6px; align-items: center; }
+.shot .tg i { font-style: normal; background: var(--navy); color: #fff; border-radius: 4px; padding: 1px 6px; font-size: 8px; }
+.shot .tg i.a { background: var(--berry); }
+.shot .fr { flex: 1; min-height: 0; border-radius: 8px; border: 1px solid var(--line); overflow: hidden; background: #fff; box-shadow: 0 6px 18px rgba(27,22,64,.10); }
+.shot .fr img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.lv { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+.lv div { background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 5px 7px; font-size: 8.8px; color: var(--ink2); line-height: 1.28; }
+.lv b { display: block; font-size: 10px; color: var(--navy); }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.vs div { border-radius: 7px; padding: 5px 8px; font-size: 8.8px; line-height: 1.3; color: var(--ink2); background: var(--bs); }
+.vs div + div { background: var(--gs); }
+.vs b { display: block; font-size: 9.6px; color: var(--ink); }
+.keep4 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.keep4 div { border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; font-size: 8.8px; color: var(--ink2); line-height: 1.28; background: var(--paper); }
+.keep4 b { display: block; font-size: 10px; color: var(--ink); }
+
+.cover { padding: 0; flex-direction: row; gap: 0; background: #fff; border-top: 10px solid var(--cyan); border-bottom: 10px solid var(--navy); }
+.cv-l { flex: 1; padding: 40px 48px 26px 56px; display: flex; flex-direction: column; }
+.cv-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.cv-rule { width: 96px; height: 2px; background: var(--berry); margin-top: 14px; }
+.cv-brand { display: flex; align-items: center; gap: 9px; font-family: var(--serif); font-size: 30px; color: var(--ink); }
+.cv-h { font-size: 44px; line-height: 1.08; margin-top: 24px; max-width: none; }
+.cv-h em { color: var(--berry); }
+.cv-sub { font-size: 14.5px; color: var(--ink2); margin-top: 12px; }
+.mems { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 26px; }
+.mem { text-align: center; }
+.mem .pic { aspect-ratio: 4 / 4.9; border-radius: 12px; overflow: hidden; background: var(--paper); border: 1px solid var(--line); }
+.mem .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mem b { display: block; font-size: 14.5px; margin-top: 9px; line-height: 1.2; }
+.cv-ft { margin-top: auto; border-top: 1px solid var(--line); padding-top: 14px; display: flex; gap: 54px; }
+.cv-ft span { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); }
+.cv-ft b { font-size: 16px; display: block; margin-top: 3px; }
+.cv-r { width: 470px; background: var(--navy); color: #fff; padding: 40px 38px 26px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.cv-fan { position: absolute; left: 0; top: 14px; width: 470px; }
+.cv-n { font-family: var(--serif); font-size: 84px; line-height: 1; margin-top: 322px; color: #7fdcff; }
+.cv-nl { font-size: 14px; color: #dedbf7; max-width: 330px; margin-top: 6px; line-height: 1.35; }
+.cv-links { margin-top: auto; display: grid; gap: 8px; }
+.cv-links a { display: block; text-decoration: none; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; padding: 8px 12px; color: #fff; }
+.cv-links span { display: block; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #7fdcff; }
+.cv-links b { font-size: 13px; font-weight: 600; }
+.cv-note { font-size: 9px; color: #b9b5e0; margin-top: 10px; }
+.try { display: flex; gap: 6px; margin-top: 4px; }
+.try a { flex: 1; text-decoration: none; border: 1px solid var(--line); border-radius: 7px; padding: 4px 8px; white-space: nowrap; background: var(--cs); color: var(--navy); font-size: 9.2px; font-weight: 600; line-height: 1.3; }
+.try a span { display: block; font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--berry); }
+.photo .cap a { color: #7fdcff; text-decoration: none; font-weight: 600; }
 </style></head><body>
+
+<!-- ============ COVER ============ -->
+<div class="slide cover">
+  <div class="cv-l">
+    <div class="cv-top"><div><div class="kick" style="font-size:12px;letter-spacing:.16em">SBI Life IdeationX 3.0 &nbsp;·&nbsp; Round 1 &nbsp;·&nbsp; Idea screening</div><div class="cv-rule"></div></div>
+      <div class="cv-brand"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#292075"/><path d="M17 8.5c3 2.4 5.6 3 8 3.2 0 7-2.6 11.6-8 14-5.4-2.4-8-7-8-14 2.4-.2 5-.8 8-3.2z" fill="none" stroke="#00b5ef" stroke-width="2"/><path d="M13.6 17.2l2.5 2.5 4.4-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Iraada</div></div>
+    <h1 class="cv-h">Iraada: insurance that never calls you,<br><em>and is still there in year five</em></h1>
+    <p class="cv-sub">One simulation engine, two windows. The buyer plans alone; the advisor sees the same answer.</p>
+    <div class="mems"><div class="mem"><div class="pic"><img src="img/team/m1.jpg" alt=""></div><b>[Member 1 name]</b></div><div class="mem"><div class="pic"><img src="img/team/m2.jpg" alt=""></div><b>[Member 2 name]</b></div><div class="mem"><div class="pic"><img src="img/team/m3.jpg" alt=""></div><b>[Member 3 name]</b></div><div class="mem"><div class="pic"><img src="img/team/m4.jpg" alt=""></div><b>[Member 4 name]</b></div></div>
+    <div class="cv-ft">
+      <div><span>Team name</span><b>The Frontrunners</b></div>
+      <div><span>Institute</span><b>Indian Institute of Foreign Trade</b></div>
+      <div><span>Deck</span><b>Cover + 2 slides</b></div>
+    </div>
+  </div>
+  <div class="cv-r">
+    <svg viewBox="0 0 470 330" class="cv-fan"><polyline points="20.0,250.0 37.9,250.4 55.8,245.2 73.8,239.3 91.7,228.9 109.6,223.8 127.5,228.6 145.4,228.3 163.3,232.6 181.2,231.0 199.2,230.5 217.1,228.4 235.0,212.4 252.9,215.3 270.8,215.7 288.8,215.9 306.7,199.7 324.6,183.2 342.5,173.0 360.4,166.0 378.3,164.8 396.2,161.0 414.2,161.4 432.1,153.1 450.0,152.0" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,258.8 55.8,258.9 73.8,263.8 91.7,255.0 109.6,245.4 127.5,238.7 145.4,233.8 163.3,234.5 181.2,232.2 199.2,224.8 217.1,213.5 235.0,205.5 252.9,210.6 270.8,200.4 288.8,198.2 306.7,197.3 324.6,182.0 342.5,178.3 360.4,184.0 378.3,164.8 396.2,158.3 414.2,153.4 432.1,143.2 450.0,142.8" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,250.9 55.8,250.6 73.8,252.4 91.7,257.9 109.6,255.4 127.5,251.0 145.4,235.9 163.3,235.2 181.2,225.3 199.2,216.7 217.1,201.9 235.0,189.3 252.9,180.0 270.8,184.4 288.8,163.9 306.7,147.6 324.6,144.1 342.5,149.7 360.4,148.7 378.3,129.2 396.2,105.0 414.2,102.4 432.1,91.5 450.0,77.9" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,249.7 55.8,250.1 73.8,251.9 91.7,262.4 109.6,265.6 127.5,268.1 145.4,270.7 163.3,257.5 181.2,265.7 199.2,271.4 217.1,273.9 235.0,257.7 252.9,251.5 270.8,256.4 288.8,241.3 306.7,238.5 324.6,244.7 342.5,233.4 360.4,244.0 378.3,246.7 396.2,244.2 414.2,245.2 432.1,248.6 450.0,248.0" fill="none" stroke="#ff7fb0" stroke-width="1.1" opacity="0.55"/><polyline points="20.0,250.0 37.9,242.8 55.8,246.5 73.8,242.6 91.7,231.9 109.6,234.9 127.5,241.8 145.4,234.4 163.3,220.0 181.2,214.9 199.2,209.7 217.1,203.3 235.0,209.8 252.9,198.0 270.8,203.3 288.8,189.7 306.7,179.7 324.6,180.4 342.5,184.8 360.4,187.1 378.3,185.6 396.2,182.6 414.2,179.6 432.1,179.8 450.0,174.4" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,247.8 55.8,251.3 73.8,253.3 91.7,266.1 109.6,266.3 127.5,260.8 145.4,255.8 163.3,253.5 181.2,258.2 199.2,253.4 217.1,254.0 235.0,265.6 252.9,244.1 270.8,233.4 288.8,233.0 306.7,233.8 324.6,233.3 342.5,227.8 360.4,230.5 378.3,230.4 396.2,224.2 414.2,240.2 432.1,240.6 450.0,234.2" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,246.1 55.8,222.2 73.8,215.1 91.7,219.2 109.6,207.0 127.5,203.1 145.4,206.8 163.3,209.8 181.2,217.5 199.2,201.3 217.1,195.2 235.0,189.2 252.9,190.5 270.8,195.2 288.8,171.7 306.7,176.4 324.6,162.1 342.5,163.8 360.4,149.2 378.3,147.0 396.2,152.6 414.2,148.0 432.1,146.0 450.0,148.5" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,258.3 55.8,262.9 73.8,257.5 91.7,274.8 109.6,263.0 127.5,266.6 145.4,261.4 163.3,259.1 181.2,261.2 199.2,259.6 217.1,261.2 235.0,246.5 252.9,231.9 270.8,233.3 288.8,222.9 306.7,211.9 324.6,197.7 342.5,203.9 360.4,206.3 378.3,214.1 396.2,203.9 414.2,200.6 432.1,188.9 450.0,191.4" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,257.3 55.8,260.2 73.8,254.5 91.7,235.2 109.6,241.4 127.5,236.2 145.4,227.2 163.3,225.8 181.2,224.4 199.2,231.2 217.1,219.2 235.0,223.2 252.9,230.0 270.8,236.4 288.8,230.6 306.7,220.6 324.6,223.8 342.5,220.3 360.4,216.7 378.3,223.0 396.2,216.6 414.2,194.9 432.1,187.6 450.0,169.2" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,242.8 55.8,240.1 73.8,243.7 91.7,241.7 109.6,249.0 127.5,245.9 145.4,251.1 163.3,259.7 181.2,269.1 199.2,261.4 217.1,265.4 235.0,248.7 252.9,238.0 270.8,220.6 288.8,226.0 306.7,214.2 324.6,211.4 342.5,207.4 360.4,204.5 378.3,197.5 396.2,196.6 414.2,207.4 432.1,205.1 450.0,206.5" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,237.2 55.8,229.6 73.8,234.2 91.7,218.5 109.6,210.6 127.5,214.8 145.4,217.3 163.3,214.0 181.2,216.6 199.2,214.5 217.1,202.2 235.0,187.1 252.9,178.9 270.8,182.5 288.8,174.8 306.7,164.6 324.6,155.5 342.5,140.6 360.4,136.3 378.3,124.1 396.2,123.4 414.2,102.3 432.1,101.4 450.0,93.2" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,245.9 55.8,227.2 73.8,218.6 91.7,218.8 109.6,213.3 127.5,217.2 145.4,220.8 163.3,223.7 181.2,224.2 199.2,232.2 217.1,235.1 235.0,236.5 252.9,218.8 270.8,223.5 288.8,231.3 306.7,227.1 324.6,221.6 342.5,234.1 360.4,218.9 378.3,220.4 396.2,236.6 414.2,227.6 432.1,230.8 450.0,242.9" fill="none" stroke="#ff7fb0" stroke-width="1.1" opacity="0.55"/><polyline points="20.0,250.0 37.9,254.5 55.8,245.5 73.8,242.5 91.7,242.5 109.6,246.4 127.5,243.9 145.4,240.2 163.3,230.3 181.2,225.3 199.2,229.8 217.1,228.3 235.0,219.6 252.9,211.0 270.8,228.8 288.8,235.1 306.7,237.6 324.6,215.9 342.5,218.3 360.4,219.6 378.3,230.0 396.2,231.0 414.2,228.2 432.1,229.9 450.0,213.0" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,242.1 55.8,249.5 73.8,260.4 91.7,247.3 109.6,239.7 127.5,239.2 145.4,238.0 163.3,232.4 181.2,222.5 199.2,235.8 217.1,240.9 235.0,229.4 252.9,216.7 270.8,226.8 288.8,231.6 306.7,242.7 324.6,246.1 342.5,237.0 360.4,236.3 378.3,217.5 396.2,209.3 414.2,206.2 432.1,207.6 450.0,199.5" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,250.4 55.8,252.8 73.8,251.9 91.7,247.1 109.6,250.6 127.5,248.6 145.4,240.0 163.3,232.8 181.2,230.4 199.2,227.2 217.1,226.0 235.0,223.5 252.9,222.5 270.8,219.0 288.8,207.2 306.7,207.9 324.6,213.4 342.5,214.3 360.4,210.4 378.3,211.4 396.2,201.7 414.2,185.1 432.1,183.1 450.0,173.7" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,225.6 55.8,213.0 73.8,220.1 91.7,212.6 109.6,197.6 127.5,187.1 145.4,186.3 163.3,185.3 181.2,181.9 199.2,188.3 217.1,188.9 235.0,184.0 252.9,183.7 270.8,191.4 288.8,194.0 306.7,196.9 324.6,184.1 342.5,178.2 360.4,179.0 378.3,172.0 396.2,175.3 414.2,175.1 432.1,177.2 450.0,170.8" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,247.1 55.8,246.6 73.8,264.8 91.7,261.0 109.6,266.3 127.5,272.4 145.4,271.2 163.3,261.2 181.2,261.4 199.2,262.9 217.1,270.1 235.0,274.7 252.9,273.7 270.8,278.8 288.8,281.6 306.7,281.9 324.6,281.1 342.5,278.1 360.4,282.0 378.3,272.8 396.2,266.9 414.2,265.7 432.1,253.4 450.0,248.9" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,250.1 55.8,250.3 73.8,245.7 91.7,239.9 109.6,225.1 127.5,234.7 145.4,234.4 163.3,238.5 181.2,227.8 199.2,222.3 217.1,204.5 235.0,206.2 252.9,209.1 270.8,190.8 288.8,186.2 306.7,186.8 324.6,169.5 342.5,151.7 360.4,139.6 378.3,130.7 396.2,116.1 414.2,112.2 432.1,109.9 450.0,110.6" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,257.9 55.8,247.2 73.8,242.6 91.7,233.8 109.6,224.8 127.5,223.4 145.4,222.6 163.3,225.4 181.2,212.7 199.2,202.5 217.1,201.5 235.0,199.2 252.9,196.0 270.8,194.7 288.8,188.1 306.7,192.5 324.6,194.4 342.5,192.9 360.4,187.0 378.3,184.8 396.2,163.6 414.2,155.4 432.1,154.8 450.0,142.7" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,236.8 55.8,232.0 73.8,226.8 91.7,227.4 109.6,229.1 127.5,225.9 145.4,216.7 163.3,212.7 181.2,209.3 199.2,212.0 217.1,211.3 235.0,203.0 252.9,190.0 270.8,184.3 288.8,175.8 306.7,164.6 324.6,160.9 342.5,154.3 360.4,152.2 378.3,153.3 396.2,147.3 414.2,161.9 432.1,156.6 450.0,161.9" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,230.8 55.8,223.7 73.8,224.1 91.7,227.2 109.6,243.3 127.5,244.3 145.4,252.5 163.3,256.8 181.2,262.5 199.2,264.9 217.1,262.3 235.0,264.7 252.9,255.2 270.8,262.6 288.8,253.5 306.7,254.0 324.6,268.5 342.5,265.4 360.4,264.1 378.3,271.4 396.2,270.2 414.2,262.7 432.1,263.2 450.0,266.1" fill="none" stroke="#ff7fb0" stroke-width="1.1" opacity="0.55"/><polyline points="20.0,250.0 37.9,258.9 55.8,267.1 73.8,263.0 91.7,260.8 109.6,253.3 127.5,259.6 145.4,250.1 163.3,250.9 181.2,243.0 199.2,233.6 217.1,234.7 235.0,240.4 252.9,236.1 270.8,226.8 288.8,228.6 306.7,224.0 324.6,222.0 342.5,229.2 360.4,233.4 378.3,225.3 396.2,238.1 414.2,233.9 432.1,235.5 450.0,226.4" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,257.7 55.8,262.2 73.8,247.4 91.7,230.3 109.6,212.5 127.5,215.5 145.4,206.4 163.3,200.2 181.2,192.1 199.2,185.5 217.1,171.6 235.0,166.1 252.9,149.6 270.8,143.3 288.8,139.9 306.7,137.7 324.6,130.2 342.5,117.7 360.4,113.2 378.3,103.8 396.2,109.8 414.2,109.9 432.1,103.3 450.0,94.0" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,242.8 55.8,240.6 73.8,239.9 91.7,239.7 109.6,250.9 127.5,241.1 145.4,236.7 163.3,253.2 181.2,234.7 199.2,226.2 217.1,223.0 235.0,219.7 252.9,218.2 270.8,211.9 288.8,210.1 306.7,206.0 324.6,207.3 342.5,188.6 360.4,177.5 378.3,173.0 396.2,160.7 414.2,148.4 432.1,148.6 450.0,139.2" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,250.3 55.8,252.1 73.8,249.4 91.7,236.8 109.6,234.6 127.5,236.0 145.4,230.1 163.3,227.4 181.2,231.0 199.2,222.4 217.1,225.3 235.0,237.2 252.9,231.1 270.8,230.2 288.8,227.1 306.7,236.7 324.6,237.1 342.5,241.8 360.4,234.7 378.3,232.6 396.2,230.5 414.2,215.2 432.1,224.0 450.0,228.8" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,247.0 55.8,248.4 73.8,249.2 91.7,236.0 109.6,232.4 127.5,241.6 145.4,235.3 163.3,225.6 181.2,213.5 199.2,202.3 217.1,202.9 235.0,213.6 252.9,214.8 270.8,214.7 288.8,229.4 306.7,223.5 324.6,216.5 342.5,218.5 360.4,220.6 378.3,211.0 396.2,200.3 414.2,200.5 432.1,200.3 450.0,188.6" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,249.5 55.8,244.7 73.8,240.2 91.7,233.6 109.6,237.6 127.5,244.1 145.4,237.5 163.3,239.9 181.2,230.3 199.2,226.9 217.1,228.6 235.0,236.1 252.9,229.3 270.8,224.8 288.8,222.4 306.7,207.2 324.6,203.4 342.5,194.5 360.4,193.3 378.3,180.9 396.2,162.2 414.2,158.6 432.1,156.6 450.0,148.6" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,241.9 55.8,242.0 73.8,226.7 91.7,218.2 109.6,214.5 127.5,217.4 145.4,212.6 163.3,211.4 181.2,203.0 199.2,201.8 217.1,210.7 235.0,202.1 252.9,216.3 270.8,208.0 288.8,204.6 306.7,202.4 324.6,206.5 342.5,193.8 360.4,174.5 378.3,175.5 396.2,178.0 414.2,179.1 432.1,195.4 450.0,193.4" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,251.1 55.8,261.8 73.8,250.8 91.7,246.3 109.6,218.8 127.5,223.2 145.4,218.7 163.3,223.9 181.2,238.3 199.2,236.6 217.1,233.0 235.0,227.5 252.9,219.5 270.8,213.1 288.8,216.2 306.7,214.8 324.6,213.5 342.5,210.5 360.4,215.7 378.3,217.7 396.2,214.9 414.2,218.2 432.1,215.4 450.0,205.0" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,240.4 55.8,246.1 73.8,246.3 91.7,232.2 109.6,241.8 127.5,241.9 145.4,246.2 163.3,245.3 181.2,241.8 199.2,227.8 217.1,232.6 235.0,230.5 252.9,225.9 270.8,226.1 288.8,224.3 306.7,227.0 324.6,221.8 342.5,219.1 360.4,200.7 378.3,195.1 396.2,197.8 414.2,205.4 432.1,200.3 450.0,197.0" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,251.9 55.8,260.9 73.8,257.6 91.7,263.2 109.6,254.3 127.5,252.3 145.4,248.1 163.3,245.4 181.2,250.3 199.2,264.6 217.1,256.0 235.0,248.1 252.9,248.3 270.8,236.8 288.8,236.9 306.7,237.6 324.6,231.9 342.5,232.3 360.4,217.1 378.3,219.2 396.2,204.1 414.2,195.3 432.1,187.5 450.0,180.9" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,244.0 55.8,245.1 73.8,254.0 91.7,251.1 109.6,250.9 127.5,257.2 145.4,256.2 163.3,243.6 181.2,259.3 199.2,272.9 217.1,255.0 235.0,251.8 252.9,251.9 270.8,256.2 288.8,258.2 306.7,253.2 324.6,242.3 342.5,240.1 360.4,244.9 378.3,233.7 396.2,223.0 414.2,219.9 432.1,202.4 450.0,197.4" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,242.3 55.8,233.3 73.8,227.9 91.7,225.1 109.6,217.7 127.5,215.4 145.4,218.6 163.3,225.0 181.2,235.4 199.2,227.1 217.1,221.5 235.0,200.5 252.9,212.3 270.8,204.4 288.8,201.8 306.7,203.2 324.6,190.6 342.5,191.7 360.4,189.1 378.3,173.0 396.2,172.7 414.2,179.3 432.1,162.8 450.0,166.4" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,250.9 55.8,258.3 73.8,254.3 91.7,258.4 109.6,253.0 127.5,256.0 145.4,247.5 163.3,244.3 181.2,254.9 199.2,255.9 217.1,252.3 235.0,241.3 252.9,233.0 270.8,232.1 288.8,236.7 306.7,237.5 324.6,239.1 342.5,236.4 360.4,244.1 378.3,238.8 396.2,232.3 414.2,236.6 432.1,234.7 450.0,230.2" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,251.2 55.8,250.4 73.8,237.8 91.7,237.5 109.6,235.4 127.5,224.4 145.4,226.7 163.3,221.1 181.2,215.1 199.2,217.6 217.1,224.0 235.0,215.4 252.9,215.2 270.8,205.1 288.8,219.0 306.7,211.8 324.6,217.3 342.5,208.9 360.4,211.5 378.3,224.7 396.2,202.1 414.2,195.4 432.1,195.7 450.0,191.5" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,250.7 55.8,238.5 73.8,245.1 91.7,232.3 109.6,241.0 127.5,236.8 145.4,238.0 163.3,247.6 181.2,248.6 199.2,238.3 217.1,225.7 235.0,234.7 252.9,240.4 270.8,234.4 288.8,241.0 306.7,244.9 324.6,249.8 342.5,233.0 360.4,230.9 378.3,237.8 396.2,243.4 414.2,250.1 432.1,231.8 450.0,233.2" fill="none" stroke="#ff7fb0" stroke-width="1.1" opacity="0.55"/><polyline points="20.0,250.0 37.9,243.6 55.8,241.8 73.8,242.8 91.7,250.2 109.6,247.6 127.5,256.9 145.4,251.8 163.3,254.5 181.2,251.3 199.2,253.2 217.1,248.7 235.0,237.5 252.9,246.4 270.8,249.4 288.8,245.9 306.7,248.2 324.6,256.3 342.5,249.7 360.4,249.6 378.3,254.4 396.2,259.1 414.2,257.3 432.1,242.2 450.0,252.3" fill="none" stroke="#ff7fb0" stroke-width="1.1" opacity="0.55"/><polyline points="20.0,250.0 37.9,244.8 55.8,243.7 73.8,237.5 91.7,226.7 109.6,218.1 127.5,210.5 145.4,202.8 163.3,191.1 181.2,192.8 199.2,179.8 217.1,181.7 235.0,171.0 252.9,170.6 270.8,177.8 288.8,176.3 306.7,167.7 324.6,165.0 342.5,163.0 360.4,146.9 378.3,139.3 396.2,137.4 414.2,130.8 432.1,128.3 450.0,130.8" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,252.7 55.8,248.8 73.8,246.9 91.7,243.1 109.6,239.0 127.5,235.9 145.4,221.3 163.3,217.0 181.2,215.1 199.2,206.1 217.1,204.1 235.0,206.3 252.9,203.3 270.8,217.1 288.8,195.8 306.7,192.5 324.6,177.1 342.5,182.7 360.4,200.9 378.3,180.4 396.2,179.6 414.2,181.7 432.1,177.7 450.0,180.1" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,251.0 55.8,249.3 73.8,243.1 91.7,246.1 109.6,240.6 127.5,240.4 145.4,234.8 163.3,216.1 181.2,214.1 199.2,213.8 217.1,217.6 235.0,209.2 252.9,207.1 270.8,209.9 288.8,209.2 306.7,216.7 324.6,229.8 342.5,221.2 360.4,205.0 378.3,209.6 396.2,219.2 414.2,224.3 432.1,228.6 450.0,222.1" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,241.4 55.8,226.0 73.8,216.8 91.7,233.7 109.6,246.4 127.5,239.4 145.4,232.2 163.3,232.2 181.2,224.8 199.2,232.9 217.1,230.5 235.0,220.6 252.9,228.6 270.8,222.5 288.8,222.4 306.7,220.5 324.6,216.4 342.5,217.1 360.4,210.1 378.3,194.5 396.2,176.2 414.2,164.9 432.1,157.5 450.0,155.5" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,248.6 55.8,240.4 73.8,232.8 91.7,214.7 109.6,211.1 127.5,212.5 145.4,214.2 163.3,211.0 181.2,207.5 199.2,212.2 217.1,210.1 235.0,213.3 252.9,215.4 270.8,214.8 288.8,222.3 306.7,215.8 324.6,210.8 342.5,202.5 360.4,194.2 378.3,203.6 396.2,214.6 414.2,212.5 432.1,214.5 450.0,221.0" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,239.2 55.8,233.1 73.8,235.3 91.7,244.7 109.6,244.2 127.5,236.5 145.4,232.5 163.3,226.3 181.2,218.6 199.2,228.5 217.1,222.5 235.0,221.4 252.9,236.3 270.8,243.9 288.8,245.1 306.7,239.3 324.6,241.1 342.5,251.9 360.4,255.3 378.3,263.5 396.2,262.9 414.2,265.5 432.1,262.7 450.0,264.6" fill="none" stroke="#ff7fb0" stroke-width="1.1" opacity="0.55"/><polyline points="20.0,250.0 37.9,244.3 55.8,240.8 73.8,231.3 91.7,223.8 109.6,224.4 127.5,234.2 145.4,233.6 163.3,230.8 181.2,214.0 199.2,223.2 217.1,218.5 235.0,213.0 252.9,199.4 270.8,193.7 288.8,180.2 306.7,175.5 324.6,173.8 342.5,168.8 360.4,165.6 378.3,154.0 396.2,159.4 414.2,149.3 432.1,130.4 450.0,123.8" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,242.7 55.8,240.3 73.8,226.8 91.7,221.2 109.6,227.3 127.5,227.8 145.4,222.0 163.3,218.3 181.2,212.8 199.2,207.9 217.1,208.7 235.0,203.4 252.9,180.8 270.8,176.0 288.8,164.7 306.7,165.0 324.6,155.8 342.5,152.3 360.4,164.0 378.3,151.5 396.2,138.5 414.2,123.3 432.1,100.7 450.0,82.0" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><polyline points="20.0,250.0 37.9,231.9 55.8,216.8 73.8,217.3 91.7,207.5 109.6,200.6 127.5,199.1 145.4,205.2 163.3,215.7 181.2,219.4 199.2,216.4 217.1,213.7 235.0,223.2 252.9,229.8 270.8,223.4 288.8,222.8 306.7,220.9 324.6,217.3 342.5,209.4 360.4,195.4 378.3,187.4 396.2,171.7 414.2,176.9 432.1,176.8 450.0,163.7" fill="none" stroke="#7fdcff" stroke-width="1.1" opacity="0.34"/><line x1="20" y1="235" x2="450" y2="235" stroke="#fff" stroke-dasharray="3 5" opacity=".5"/><text x="450" y="322" text-anchor="end" font-size="10.5" fill="#fff" opacity=".85">dashed line: the family stays funded above it</text></svg>
+    <div class="cv-n">5,000</div>
+    <div class="cv-nl">possible futures simulated for every plan, for the buyer and the advisor alike</div>
+    <div class="cv-links">
+      <a href="https://saarthi-insurance-copilot.vercel.app/"><span>Buyer window</span><b>saarthi-insurance-copilot.vercel.app</b></a>
+      <a href="https://saarthi-insurance-copilot.vercel.app/agent.html"><span>Advisor window</span><b>saarthi-insurance-copilot.vercel.app/agent.html</b></a>
+    </div>
+    <div class="cv-note">Working prototype. Student concept, not an SBI Life product.</div>
+  </div>
+</div>
 
 <!-- ============ SLIDE 1 ============ -->
 <div class="slide">
   <div class="hd">
     <div>
       <div class="kick">IdeationX 3.0 · Idea screening · Slide 1 of 2 · Problem and idea</div>
-      <h1>Indians want life cover but avoid the buying process. A <em>no-call</em> AI agent that tests every plan against 5,000 simulated futures lets them choose with confidence, and self-chosen policies last.</h1>
+      <h1>SBI Life wins customers but loses them by year five. Iraada gives the buyer and the advisor the <em>same</em> simulated answer, so the right plan is sold once and kept.</h1>
     </div>
-    <div class="team"><b><svg width="22" height="22" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#292075"/><path d="M17 8.5c3 2.4 5.6 3 8 3.2 0 7-2.6 11.6-8 14-5.4-2.4-8-7-8-14 2.4-.2 5-.8 8-3.2z" fill="none" stroke="#00b5ef" stroke-width="2"/><path d="M13.6 17.2l2.5 2.5 4.4-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Saarthi</b>[Team name] · [Institute]<br>Draft for internal review</div>
+    <div class="team"><b><svg width="22" height="22" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#292075"/><path d="M17 8.5c3 2.4 5.6 3 8 3.2 0 7-2.6 11.6-8 14-5.4-2.4-8-7-8-14 2.4-.2 5-.8 8-3.2z" fill="none" stroke="#00b5ef" stroke-width="2"/><path d="M13.6 17.2l2.5 2.5 4.4-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Iraada</b>The Frontrunners · IIFT<br>SBI Life IdeationX 3.0</div>
   </div>
 
-  <div class="body" style="grid-template-columns: 300px 318px 1fr">
-    <!-- PROBLEM -->
+  <div class="body" style="grid-template-columns: 300px 306px 1fr">
     <div class="col">
-      <div class="lab"><i>1</i>Problem: the process pushes people away</div>
-      <div class="card stat"><div class="n">95%</div><div><b>Too many calls</b><p>get unwanted calls daily; 66% say most sell financial products.</p></div></div>
-      <div class="card stat"><div class="n">26,667</div><div><b>Too little trust</b><p>mis-selling complaints against life insurers in FY25, up 14%.</p></div></div>
-      <div class="card stat"><div class="n">25%</div><div><b>Too little clarity</b><p>of Gen Z are very confident they understand a term plan.</p></div></div>
+      <div class="lab"><i>1</i>Problem: a keeping and advising gap</div>
+      <div class="card stat"><div class="n">58.1%</div><div><b>Customers leave by year five</b><p>of premium is still being paid at month 61 (FY26), down from 63.6%. Month 13 is 87.9%.</p></div></div>
+      <div class="card stat"><div class="n">9.3%</div><div><b>Little protection is sold</b><p>of FY26 new business is protection. 59% is market-linked plans; 60% comes through SBI branches.</p></div></div>
+      <div class="card stat"><div class="n">26,667</div><div><b>Trust is under pressure</b><p>mis-selling complaints against life insurers in FY25, up 14%. IRDAI now proposes tying each policy to its seller.</p></div></div>
       <div class="card" style="display:flex;flex-direction:column">
-        <h3>Result: life insurance penetration has fallen three years running</h3>
-        <p style="font-size:9px">Life premium as % of GDP</p>
-        <svg viewBox="0 0 280 118" style="width:100%;flex:1">
-          <g stroke="#e6e3dc"><line x1="26" x2="274" y1="18" y2="18"/><line x1="26" x2="274" y1="52" y2="52"/><line x1="26" x2="274" y1="86" y2="86"/></g>
-          <g font-size="8.5" fill="#7d7a99"><text x="21" y="21" text-anchor="end">3.2</text><text x="21" y="55" text-anchor="end">2.9</text><text x="21" y="89" text-anchor="end">2.6</text><text x="46" y="110" text-anchor="middle">FY22</text><text x="116" y="110" text-anchor="middle">FY23</text><text x="186" y="110" text-anchor="middle">FY24</text><text x="256" y="110" text-anchor="middle">FY25</text></g>
-          <path d="M46 18 L116 40.7 L186 63.3 L256 74.7 L256 98 L46 98Z" fill="#c2185b" opacity=".09"/>
-          <path d="M46 18 L116 40.7 L186 63.3 L256 74.7" fill="none" stroke="#c2185b" stroke-width="2.5" stroke-linejoin="round"/>
-          <g fill="#fff" stroke="#c2185b" stroke-width="2"><circle cx="46" cy="18" r="3.2"/><circle cx="116" cy="40.7" r="3.2"/><circle cx="186" cy="63.3" r="3.2"/><circle cx="256" cy="74.7" r="3.2"/></g>
-          <g font-size="10" font-weight="700" fill="#1b1640"><text x="56" y="14">3.2%</text><text x="116" y="33" text-anchor="middle">3.0%</text><text x="186" y="56" text-anchor="middle">2.8%</text><text x="256" y="67" text-anchor="middle">2.7%</text></g>
+        <h3>Still paying after five years: SBI Life against peers</h3>
+        <svg viewBox="0 0 280 112" style="width:100%;flex:1;margin-top:4px">
+          <g font-size="9" fill="#4b4770"><text x="0" y="13">Tata AIA</text><text x="0" y="31">HDFC Life</text><text x="0" y="49">ICICI Pru</text><text x="0" y="67">LIC</text><text x="0" y="85" fill="#292075" font-weight="700">SBI Life</text><text x="0" y="103">Bajaj Life</text></g>
+          <rect x="58" y="3" width="180" height="13" rx="3" fill="#cfcbe6"/><rect x="58" y="21" width="171.5" height="13" rx="3" fill="#cfcbe6"/><rect x="58" y="39" width="162.4" height="13" rx="3" fill="#cfcbe6"/><rect x="58" y="57" width="158.6" height="13" rx="3" fill="#cfcbe6"/><rect x="58" y="75" width="152.7" height="13" rx="3" fill="#c2185b"/><rect x="58" y="93" width="135.6" height="13" rx="3" fill="#cfcbe6"/>
+          <g font-size="10" font-weight="700" fill="#1b1640"><text x="243" y="14">69.3%</text><text x="234" y="32">66.0%</text><text x="225" y="50">62.5%</text><text x="221" y="68">61.0%</text><text x="215" y="86" fill="#8e1043">58.8%</text><text x="198" y="104">52.2%</text></g>
         </svg>
+        <span class="src">61st-month persistency, premium basis, H1 FY27. Public disclosures via Cafemutual, Nov 2026.</span>
       </div>
     </div>
 
-    <!-- INSIGHT -->
     <div class="col">
-      <div class="lab"><i>2</i>Insight: self-chosen policies stay</div>
+      <div class="lab"><i>2</i>Insight: people keep what they chose</div>
       <div class="card">
         <h3>Policies still active after 5 years, by how they were sold</h3>
-        <svg viewBox="0 0 290 112" style="width:100%;margin-top:5px">
-          <g font-size="9.5" fill="#4b4770"><text x="0" y="17">Bought online</text><text x="0" y="44">Brokers</text><text x="0" y="71">Individual agents</text><text x="0" y="98">Banks, corp. agents</text></g>
-          <rect x="100" y="5" width="142" height="17" rx="4" fill="#292075"/><rect x="100" y="32" width="102" height="17" rx="4" fill="#cfcbe6"/><rect x="100" y="59" width="94" height="17" rx="4" fill="#cfcbe6"/><rect x="100" y="86" width="86" height="17" rx="4" fill="#c2185b"/>
-          <g font-size="11" font-weight="700" fill="#1b1640"><text x="248" y="18">71%</text><text x="208" y="45">51%</text><text x="200" y="72">47%</text><text x="192" y="99">43%</text></g>
+        <svg viewBox="0 0 290 108" style="width:100%;margin-top:5px">
+          <g font-size="9.5" fill="#4b4770"><text x="0" y="17">Bought online</text><text x="0" y="43">Brokers</text><text x="0" y="69">Individual agents</text><text x="0" y="95">Banks, corp. agents</text></g>
+          <rect x="100" y="5" width="142" height="17" rx="4" fill="#292075"/><rect x="100" y="31" width="102" height="17" rx="4" fill="#cfcbe6"/><rect x="100" y="57" width="94" height="17" rx="4" fill="#cfcbe6"/><rect x="100" y="83" width="86" height="17" rx="4" fill="#c2185b"/>
+          <g font-size="11" font-weight="700" fill="#1b1640"><text x="248" y="18">71%</text><text x="208" y="44">51%</text><text x="200" y="70">47%</text><text x="192" y="96">43%</text></g>
         </svg>
-        <span class="src">61st-month persistency, policy count. IRDAI data via Cafemutual, Oct 2026.</span>
+        <span class="src">61st-month persistency, policy count, industry. IRDAI data via Cafemutual, Oct 2026.</span>
       </div>
       <div class="call">
-        <div class="q">Yet only <em>0.87%</em> of individual life premium is bought online.</div>
-        <p style="margin-top:5px">SBI Life sells about 60% through bank branches, the channel with the weakest five-year retention. The most loyal kind of buyer is the one the industry serves least.</p>
+        <div class="q">And <em>23%</em> of Gen Z already ask an AI about insurance.</div>
+        <p style="margin-top:5px">A buyer who understands and chooses stays. But a general chatbot gives a different answer each time, and leading models pass only 7% of random-sampling tests, the core of a simulation. Someone has to be the answer it gives.</p>
       </div>
       <div class="photo" style="flex:1;min-height:0">
         <img src="../saarthi-app/assets/lift.jpg" alt="" style="object-position:50% 22%">
-        <div class="cap"><b>Who the cover is for</b>83% of 21 to 30 year olds research insurance for their families. Only 36% have bought any.</div>
+        <div class="cap"><b>Who the cover is for</b>The sale is one day. The family needs the policy to still be there in year twenty.</div>
       </div>
     </div>
 
-    <!-- IDEA -->
     <div class="col">
-      <div class="lab"><i>3</i>Idea: Saarthi, an agentic AI inside SBI Life that does the adviser's job without the calls</div>
-      <div class="stage">
-        <div class="lap"><div class="bar"><i></i><i></i><i></i></div><img src="img/home.png" alt="Saarthi home screen"></div>
-        <div class="ph"><img src="img/m_results.png" alt="Saarthi planner on a phone"></div>
+      <div class="lab"><i>3</i>Idea: Iraada, one simulation engine with two windows</div>
+      <div class="shots">
+        <div class="shot"><div class="tg"><i>Buyer</i>Plans alone, no calls</div><div class="fr"><img src="img/results_top.png" alt=""></div></div>
+        <div class="shot"><div class="tg"><i class="a">Advisor</i>Sees who asked and who is at risk</div><div class="fr"><img src="img/a_today.png" alt=""></div></div>
+        <div class="shot"><div class="tg"><i>Buyer</i>Care: every option before stopping</div><div class="fr"><img src="img/b_care.png" alt=""></div></div>
+        <div class="shot"><div class="tg"><i class="a">Advisor</i>An unsuitable plan is blocked</div><div class="fr"><img src="img/a_blocked.png" alt=""></div></div>
       </div>
       <div class="chips">
-        <div class="chip"><b>Plan</b><span>Monte Carlo: 5,000 futures per plan, picks the cheapest above 90% confidence</span></div>
-        <div class="chip"><b>Learn</b><span>3-minute lessons with Zerodha Varsity</span></div>
-        <div class="chip"><b>Ask</b><span>Voice AI in 6 Indian languages (Sarvam AI)</span></div>
-        <div class="chip"><b>Track</b><span>KYC, medicals and papers at your door</span></div>
-        <div class="chip" style="background:var(--navy);border-color:var(--navy)"><b style="color:#fff">Calls off</b><span style="color:#dedbf7">A human rings only in a slot you book</span></div>
+        <div class="chip"><b>Simulate</b><span>5,000 futures per plan; picks the cheapest above 90% confidence</span></div>
+        <div class="chip"><b>Real plans</b><span>Maps to SBI Life's current shelf and shows the gaps</span></div>
+        <div class="chip"><b>Suitability</b><span>Five checks; the reason is saved with the sale</span></div>
+        <div class="chip"><b>Care</b><span>Reminders, revival and a year-five review</span></div>
+        <div class="chip" style="background:var(--navy);border-color:var(--navy)"><b style="color:#fff">Calls off</b><span style="color:#dedbf7">An advisor rings only in a slot the buyer books</span></div>
       </div>
     </div>
   </div>
-  <div class="ft"><span>Sources: LocalCircles (Sept 2024, 71,000+ responses); IRDAI Annual Reports FY22 to FY25; Policybazaar survey (2025); Bajaj Capital Suraksha Kavach Report (2025); SBI Life FY26 earnings call. Screens from our working prototype; prices in it are illustrative.</span><span>Student concept, not an SBI Life product. Photos: Unsplash; people shown are not customers or team members.</span></div>
+  <div class="ft"><span>Sources: SBI Life FY26 news release and Annual Report; IRDAI Annual Report 2024-25; Cafemutual (peer figures are from one trade article; SBI Life's own release says 58.7%); Policybazaar survey 2025 (n=4,620); Zhao, Du and Wang, ACL 2026. Screens are from our working prototype; prices in it are illustrative.</span><span>Student concept, not an SBI Life product. Photo: Unsplash; people shown are not customers.</span></div>
 </div>
 
 <!-- ============ SLIDE 2 ============ -->
 <div class="slide">
   <div class="hd">
     <div>
-      <div class="kick">IdeationX 3.0 · Idea screening · Slide 2 of 2 · How it works, impact and feasibility</div>
-      <h1>Saarthi plugs into what SBI Life already owns, can be piloted in <em>90 days</em>, and pays back through customers who keep their policies.</h1>
+      <div class="kick">IdeationX 3.0 · Idea screening · Slide 2 of 2 · How it works, retention, AI search and impact</div>
+      <h1>It keeps customers as well as winning them, is built to be the answer an <em>AI</em> gives, and runs on what SBI Life already owns.</h1>
     </div>
-    <div class="team"><b><svg width="22" height="22" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#292075"/><path d="M17 8.5c3 2.4 5.6 3 8 3.2 0 7-2.6 11.6-8 14-5.4-2.4-8-7-8-14 2.4-.2 5-.8 8-3.2z" fill="none" stroke="#00b5ef" stroke-width="2"/><path d="M13.6 17.2l2.5 2.5 4.4-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Saarthi</b>[Team name] · [Institute]<br>Draft for internal review</div>
+    <div class="team"><b><svg width="22" height="22" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#292075"/><path d="M17 8.5c3 2.4 5.6 3 8 3.2 0 7-2.6 11.6-8 14-5.4-2.4-8-7-8-14 2.4-.2 5-.8 8-3.2z" fill="none" stroke="#00b5ef" stroke-width="2"/><path d="M13.6 17.2l2.5 2.5 4.4-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Iraada</b>The Frontrunners · IIFT<br>SBI Life IdeationX 3.0</div>
   </div>
 
-  <div class="body" style="grid-template-columns: 438px 1fr 372px">
-    <!-- HOW -->
+  <div class="body" style="grid-template-columns: 430px 1fr 356px">
     <div class="col">
-      <div class="lab"><i>4</i>How it works: four steps, zero branch visits</div>
+      <div class="lab"><i>4</i>How it works: buyer and advisor, one number</div>
       <div class="phones">
-        <div class="pcard"><div class="p"><img src="img/m_home.png" alt=""></div><span class="s">01</span><b>Tell it once</b><span>Age, income, dependants, loans. No phone number asked.</span></div>
-        <div class="pcard"><div class="p"><img src="img/m_results.png" alt=""></div><span class="s">02</span><b>Simulate and compare</b><span>15,000 runs, three options, a confidence score on each.</span></div>
-        <div class="pcard"><div class="p"><img src="img/m_ask.png" alt=""></div><span class="s">03</span><b>Ask out loud</b><span>Doubts answered by voice in your language.</span></div>
-        <div class="pcard"><div class="p"><img src="img/m_track.png" alt=""></div><span class="s">04</span><b>Done at the door</b><span>e-KYC, home medical, papers delivered.</span></div>
+        <div class="pcard"><div class="p"><img src="img/m_results.png" alt=""></div><span class="s">01</span><b>Buyer simulates</b><span>Ten answers, three options, a confidence score on each. No phone number.</span></div>
+        <div class="pcard"><div class="p"><img src="img/m_today.png" alt=""></div><span class="s">02</span><b>Buyer books a slot</b><span>The advisor sees the request with the simulation attached.</span></div>
+        <div class="pcard"><div class="p"><img src="img/m_agent.png" alt=""></div><span class="s">03</span><b>Advisor checks fit</b><span>Same engine on the client's book. Unsuitable plans cannot be sent.</span></div>
+        <div class="pcard"><div class="p"><img src="img/m_care.png" alt=""></div><span class="s">04</span><b>Care keeps it</b><span>Reminders, options, revival, year-five review.</span></div>
       </div>
       <div class="card" style="flex:1;display:flex;flex-direction:column;gap:6px">
         <h3>Partner stack: each does what it is already good at</h3>
         <div class="eco">
           <div class="core"><b>SBI Life</b>Products, underwriting, claims. Holds the money.</div>
-          <div><b>Sarvam AI</b>Voice in Indian languages, already an SBI Life partner</div>
-          <div><b>Zerodha Varsity</b>2M+ learners; has no life-cover module yet</div>
+          <div><b>Sarvam AI</b>Voice in Indian languages; already SBI Life's partner</div>
+          <div><b>YONO SBI</b>Entry point for SBI customers and branch staff</div>
+          <div><b>DigiLocker + UPI</b>Paperless KYC; AutoPay to the insurer</div>
+          <div><b>Zerodha Varsity</b>2M+ learners; no life-cover module yet</div>
           <div><b>Doorstep partner</b>Document pickup, medicals, welcome kit</div>
-          <div><b>DigiLocker + UPI</b>Paperless KYC, AutoPay to insurer</div>
-          <div><b>YONO SBI</b>Entry point for SBI bank customers</div>
         </div>
       </div>
     </div>
 
-    <!-- WHY NOW / REACH -->
     <div class="col">
-      <div class="lab"><i>5</i>Why now, and who it reaches</div>
+      <div class="lab"><i>5</i>Keeping customers, and being the answer an AI gives</div>
       <div class="card">
-        <h3>Why now</h3>
-        <ul style="margin-top:4px">
-          <li><b>Policy push:</b> IRDAI's "Insurance for All by 2047" needs new buyers, and penetration is falling.</li>
-          <li><b>Call fatigue:</b> 31 lakh spam complaints to TRAI in 2025. Tele-selling is wearing out.</li>
-          <li><b>Voice AI is ready:</b> SBI Life already works with Sarvam AI (Feb 2026). Saarthi builds on that partnership.</li>
-          <li><b>Gen Z is undecided:</b> they research heavily and buy rarely.</li>
-        </ul>
+        <h3>Retention: four moves aimed at the year-five drop</h3>
+        <div class="keep4" style="margin-top:5px">
+          <div><b>Reminders in their language</b>Four differently worded nudges that stop on payment. Never a sales offer.</div>
+          <div><b>Options before stopping</b>Pay monthly, reduce cover or pause, each re-simulated. Stopping takes the sample buyer from 95% to 0%.</div>
+          <div><b>One-tap revival</b>A lapsed policy can come back for up to five years. Most people are never told.</div>
+          <div><b>Year-five review</b>Stay or exit, both shown honestly, before the lock-in ends.</div>
+        </div>
       </div>
       <div class="card">
-        <h3>Reach: start where SBI Life is strongest</h3>
-        <div class="reach" style="margin-top:6px">
-          <div class="rb"><div class="bar" style="width:100%;background:var(--navy)">8 crore+ existing SBI Life policyholders: top-up and nominee journeys</div></div>
-          <div class="rb"><div class="bar" style="width:88%;background:#4a3fa8">SBI bank customers via YONO and branches (60% of sales)</div></div>
-          <div class="rb"><div class="bar" style="width:74%;background:#2c88c9">First-jobbers aged 21 to 30, through Bima School</div></div>
-          <div class="rb"><div class="bar" style="width:60%;background:var(--cyan);color:var(--ink)">Non-English speakers, through voice</div></div>
+        <h3>AI search (AEO): readable, citable, callable</h3>
+        <div class="lv" style="margin-top:5px">
+          <div><b>1 Readable</b>Guide pages in plain text; AI crawlers allowed in.</div>
+          <div><b>2 Citable</b>Published method, sourced answers, our own cost-of-waiting table.</div>
+          <div><b>3 Callable</b>An AI assistant can run the simulation through one web address.</div>
         </div>
+        <div class="vs" style="margin-top:5px">
+          <div><b>Ask a general AI</b>A rule of thumb, a different figure each time, no working, plan names that may be out of date.</div>
+          <div><b>Ask Iraada</b>₹1.5 crore, tested on 5,000 futures, the same every time, working shown, current SBI Life plans.</div>
+        </div>
+        <p style="margin-top:4px;font-size:9px">All three levels are live in the prototype. We found no Indian life insurer with a tool inside an AI assistant yet.</p>
       </div>
-      <div class="card" style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 212px;gap:12px">
-        <div>
-          <h3>Feasibility: a phased rollout</h3>
-          <div class="road" style="margin-top:5px;grid-template-columns:1fr;gap:4px;font-size:8.6px">
-            <div><b>0 to 3 months: pilot</b>One term plan, English and Hindi, inside YONO in one city.</div>
-            <div><b>3 to 9 months: scale</b>6 languages by voice, doorstep partner in 20 cities.</div>
-            <div><b>9 to 18 months: open</b>Voice claims for nominees; agents get the same tool.</div>
-          </div>
+      <div class="card" style="flex:1;min-height:0">
+        <h3>Feasibility: a phased rollout</h3>
+        <div class="road" style="margin-top:6px">
+          <div><b>0 to 3 months: pilot</b>One term plan, English and Hindi, in YONO and with advisors in one city.</div>
+          <div><b>3 to 9 months: scale</b>Sarvam voice, a counter view for bank staff, reminders and revival.</div>
+          <div><b>9 to 18 months: open</b>Iraada inside AI assistants; renewal-risk model trained on real data.</div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:4px;min-height:0">
-          <div style="flex:1;min-height:0;border-radius:8px;border:1px solid var(--line);background:#fff url(img/results_lab.png) center/contain no-repeat"></div>
-          
-        </div>
+        <h3 style="margin-top:6px">Try both windows now</h3>
+        <div class="try"><a style="flex:1.25" href="https://saarthi-insurance-copilot.vercel.app/"><span>Buyer window</span>saarthi-insurance-copilot.vercel.app</a><a href="https://saarthi-insurance-copilot.vercel.app/agent.html"><span>Advisor window</span>…copilot.vercel.app/agent.html</a></div>
       </div>
     </div>
 
-    <!-- IMPACT -->
     <div class="col">
       <div class="lab"><i>6</i>Impact and risks</div>
       <div class="kpis">
-        <div class="kpi"><div class="n">₹600 Cr</div><span>new premium a year if 2% of SBI Life's individual new business moves to Saarthi*</span></div>
-        <div class="kpi"><div class="n">+28 pts</div><span>five-year retention gap between online and bank-sold policies</span></div>
-        <div class="kpi"><div class="n">96%</div><span>of 5,000 simulated futures stay funded on the agent's pick, vs 75% on the cheapest plan (sample profile)</span></div>
+        <div class="kpi"><div class="n">8 pts</div><span>year-five gap to HDFC Life (58 vs 66). Closing it is the prize.</span></div>
+        <div class="kpi"><div class="n">₹600 Cr</div><span>new premium a year if 2% of individual new business moves to Iraada*</span></div>
+        <div class="kpi"><div class="n">96%</div><span>of simulated futures stay funded on the agent's pick, vs 75% on the cheapest plan (sample)</span></div>
       </div>
       <div class="card">
         <h3>Risks, and how we handle them</h3>
         <table style="margin-top:4px">
-          <tr><td>Agents feel replaced</td><td>Agents get Saarthi as their own tool and earn on booked-slot calls.</td></tr>
-          <tr><td>AI gives wrong advice</td><td>The pick comes from a transparent simulation, not a black box. All six agent steps and every assumption are shown.</td></tr>
-          <tr><td>Data privacy</td><td>Consent-based DigiLocker pull; number never shared with tele-callers.</td></tr>
-          <tr><td>Low trust in a bot</td><td>One-tap human slot, 30-day free-look shown up front.</td></tr>
+          <tr><td>Agents feel replaced</td><td>They get their own window: warm requests, a ranked client list, and renewal income protected.</td></tr>
+          <tr><td>AI gives wrong advice</td><td>A transparent simulation, not a black box. Every step and assumption is published.</td></tr>
+          <tr><td>Mis-selling</td><td>A plan that fails the suitability check cannot be sent, and the reason is recorded.</td></tr>
+          <tr><td>A gap on the shelf</td><td>SBI Life has no critical illness payout on its main term plan. Iraada shows the gap openly; it is also a product idea.</td></tr>
         </table>
       </div>
       <div class="photo" style="flex:1;min-height:0">
         <img src="../saarthi-app/assets/doorway.jpg" alt="" style="object-position:50% 45%">
-        <div class="cap"><b>Why us</b>We are the customer this is built for, and we have already built a working prototype of all five parts.</div>
+        <div class="cap"><b>Why us</b>We are the customer this is built for, and both windows already work. Links are in the roadmap box.</div>
       </div>
     </div>
   </div>
-  <div class="ft"><span>*Illustrative: 2% of FY26 individual new business premium of ₹29,783 crore (SBI Life results release). Retention gap is the industry figure by channel (71% online vs 43% corporate agents), not an SBI Life forecast. Other sources: TRAI; Angel One (Sarvam AI); Zerodha (Nov 2024).</span><span>Student concept, not an SBI Life product. Photos: Unsplash; people shown are not customers or team members.</span></div>
+  <div class="ft"><span>*Illustrative: 2% of FY26 individual new business premium of ₹29,783 crore (SBI Life Annual Report). The renewal-risk score in the prototype is a simple demonstration model. Retention figures in the prototype are illustrative. Other sources: Sarvam AI case study (Feb 2026); Zerodha (Nov 2024); HDFC Life H1 FY27 newsletter.</span><span>Student concept, not an SBI Life product. Photo: Unsplash; people shown are not customers.</span></div>
 </div>
 </body></html>

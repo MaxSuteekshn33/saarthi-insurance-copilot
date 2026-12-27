@@ -39,7 +39,7 @@
       fit: 'Savings-plan holders who could not keep paying if they fell ill.' },
     { id: 'gap_ci', name: 'Critical illness lump sum', type: 'gap', cat: 'Not on the shelf today', needs: ['health'], online: false,
       what: 'A payout on diagnosis of a serious illness. SBI Life has no individual plan or rider that pays this today.',
-      facts: ['In the simulation, 1 in 5 shocks is an illness, not a death', 'Without this payout the same cover clears far fewer futures', 'Saarthi shows it as a gap and never pretends a plan covers it'],
+      facts: ['In the simulation, 1 in 5 shocks is an illness, not a death', 'Without this payout the same cover clears far fewer futures', 'Iraada shows it as a gap and never pretends a plan covers it'],
       fit: 'A product idea for SBI Life, and a reason to hold separate health cover meanwhile.' },
     // ---- market-linked ----
     { id: 'ewealth_plus', name: 'SBI Life eWealth Plus', type: 'ulip', cat: 'Market-linked (ULIP)', needs: ['grow'], online: true, minAge: 5, maxAge: 50, horizon: 10, minPrem: 36000, url: U + 'ulip/ewealth-plus',

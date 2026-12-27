@@ -1,4 +1,4 @@
-# Saarthi: student concept prototype. Search and AI answer engines are welcome.
+# Iraada: student concept prototype. Search and AI answer engines are welcome.
 User-agent: *
 Allow: /
 

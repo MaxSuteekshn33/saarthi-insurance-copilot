@@ -1,4 +1,4 @@
-// Saarthi simulate endpoint: runs the same Monte Carlo engine as the app and returns the result as JSON.
+// Iraada simulate endpoint: runs the same Monte Carlo engine as the app and returns the result as JSON.
 // Student concept prototype. All figures are illustrative and nothing here is financial advice.
 global.window = global.window || {};
 require('../engine.js');
@@ -35,7 +35,7 @@ module.exports = (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Cache-Control', 'public, max-age=3600');
   res.status(200).json({
-    tool: 'Saarthi life cover simulation (student concept prototype, not an SBI Life product)',
+    tool: 'Iraada life cover simulation (student concept prototype, not an SBI Life product)',
     inputs: { age: p.age, gender: p.gender, smoker: p.smoker, yearly_income_lakh: p.income, monthly_expenses_thousand: p.spend, loans_lakh: p.loans, savings_lakh: p.savings, children: p.kids, years_of_support: p.years },
     result: {
       cover_needed_lakh: cover, rule_of_thumb_cover_lakh: rule, policy_term_years: term,

@@ -1,4 +1,4 @@
-/* Saarthi — concept prototype. All figures are illustrative. */
+/* Iraada — concept prototype. All figures are illustrative. */
 (function () {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -8,7 +8,7 @@
   const DEMO = params.get('demo') || '';
   const G = window.gsap && !STILL ? window.gsap : null;
   if (G && window.ScrollTrigger) G.registerPlugin(window.ScrollTrigger);
-  window.SAARTHI = { STILL };
+  window.IRAADA = { STILL };
 
   /* ---------- icons (Lucide-style, 24px grid, 1.8 stroke) ---------- */
   const IC = {
@@ -277,7 +277,7 @@
       grow: `This holds up in ${pc(CONF.grow)}% of simulated futures. The cover handles the worst case and the goal fund builds a cushion in the years nothing goes wrong.`
     }[k];
     $('#whyMain').textContent = (k === REC ? 'Why this one: ' : 'About this option: ') + why;
-    $('#whySub').textContent = k === REC ? 'Saarthi picks the lowest-cost plan that clears its 90% confidence target and stays within a safe share of your income. It earns nothing extra on a costlier plan.' : `Saarthi's pick for your numbers is still ${PLANS[REC].name}.`;
+    $('#whySub').textContent = k === REC ? 'Iraada picks the lowest-cost plan that clears its 90% confidence target and stays within a safe share of your income. It earns nothing extra on a costlier plan.' : `Iraada's pick for your numbers is still ${PLANS[REC].name}.`;
     updateLab(first); renderFit(k);
   }
   // The real SBI Life plans behind the chosen option, matched to this person's goals and budget.
@@ -286,7 +286,7 @@
     const ids = PLANS[k].prods.slice(), small = NEED.cover <= 25;
     if (small) ids[0] = 'saral_jeevan';
     if (k === 'grow') { ids.push(S.goals.includes('edu') && S.kids > 0 ? (S.income >= 12 ? 'scholar_plus' : 'platina_young') : S.goals.includes('retire') ? 'retire_smart_plus' : 'ewealth_plus'); }
-    const why = { smart_shield_plus: `Pure term cover of ₹${lakh(NEED.cover)}. This is what pays your family the full amount.`, saral_jeevan: `A simple standard term plan for a cover of ₹${lakh(NEED.cover)}.`, rider_acc: 'Adds an extra payout if death is caused by an accident.', gap_ci: 'The simulation counts on a lump sum for a critical illness. SBI Life does not sell that add-on today, so Saarthi flags it instead of hiding it.', scholar_plus: `Your ₹${inr(planPrice('grow').inv)} a month goal fund, invested for your child's education. Premiums are waived if you are not around.`, platina_young: 'A guaranteed amount for your child, with premiums waived if you are not around.', retire_smart_plus: 'Builds a retirement fund for your spouse from the monthly goal amount.', ewealth_plus: `Your ₹${inr(planPrice('grow').inv)} a month goal fund, invested in market-linked funds with no entry charge.` };
+    const why = { smart_shield_plus: `Pure term cover of ₹${lakh(NEED.cover)}. This is what pays your family the full amount.`, saral_jeevan: `A simple standard term plan for a cover of ₹${lakh(NEED.cover)}.`, rider_acc: 'Adds an extra payout if death is caused by an accident.', gap_ci: 'The simulation counts on a lump sum for a critical illness. SBI Life does not sell that add-on today, so Iraada flags it instead of hiding it.', scholar_plus: `Your ₹${inr(planPrice('grow').inv)} a month goal fund, invested for your child's education. Premiums are waived if you are not around.`, platina_young: 'A guaranteed amount for your child, with premiums waived if you are not around.', retire_smart_plus: 'Builds a retirement fund for your spouse from the monthly goal amount.', ewealth_plus: `Your ₹${inr(planPrice('grow').inv)} a month goal fund, invested in market-linked funds with no entry charge.` };
     const items = ids.map(id => SBI.byId[id]).filter(Boolean);
     $('#fit').innerHTML = `<div class="fit-head"><div><span class="eyebrow"><i></i>Real plans behind this option</span><h3 class="display" style="margin-top:8px">What ${PLANS[k].name} is made of at SBI Life.</h3></div><span class="pill plain">${svg('layers')}From SBI Life's public brochures, ${SBI.asOf}</span></div>
       <div class="fit-list">${items.map(p => `<div class="fit-item${p.type === 'gap' ? ' gapi' : ''}"><span class="pill ${p.type === 'gap' ? 'berry' : 'plain'}" style="justify-self:start">${p.cat}</span><h4>${p.name}</h4><p class="fwhy">${why[p.id] || ''}</p><ul>${p.facts.slice(0, 3).map(f => `<li>${svg('check')}<span>${f}</span></li>`).join('')}</ul>${p.url ? `<a href="${p.url}" target="_blank" rel="noopener">${svg('link')}Official page</a>` : ''}</div>`).join('')}</div>
@@ -301,7 +301,7 @@
       ['Checked your budget', `${PLANS[REC].name} costs ${(planPrice(REC).prem * 12 / (S.income * 100000) * 100).toFixed(1)}% of your income, inside the 5% safe limit.`],
       ['Picked and explained', `${PLANS[REC].name} at ₹${lakh(NEED.cover)}: ${pc(CONF[REC])}% confidence, against ${pc(CONF.none)}% with no cover at all.`]
     ];
-    $('#trace').innerHTML = `<div class="trace-head"><div><span class="eyebrow"><i></i>How Saarthi decided</span><h3 class="display" style="margin-top:8px">Six steps, shown in full.</h3></div><span class="pill plain">${svg('clock')}Ran on your device in ${NEED.ms} ms</span></div><ol class="trace-list">${steps.map((s, i) => `<li><span class="k">${i + 1}</span><div><b>${s[0]}</b><p>${s[1]}</p></div></li>`).join('')}</ol>`;
+    $('#trace').innerHTML = `<div class="trace-head"><div><span class="eyebrow"><i></i>How Iraada decided</span><h3 class="display" style="margin-top:8px">Six steps, shown in full.</h3></div><span class="pill plain">${svg('clock')}Ran on your device in ${NEED.ms} ms</span></div><ol class="trace-list">${steps.map((s, i) => `<li><span class="k">${i + 1}</span><div><b>${s[0]}</b><p>${s[1]}</p></div></li>`).join('')}</ol>`;
   }
   function updateLab(first) {
     const cfg = { cover: C.cover, ci: C.ci, acc: C.acc, wop: C.wop, invest: C.invest };
@@ -312,7 +312,7 @@
     $('#kWith').textContent = pc(conf) + '%'; $('#kWithout').textContent = pc(CONF.none) + '%';
     $('#chartTitle').textContent = `If your income stopped today: where the family's money could go over ${S.years} years`;
     const hint = $('#mcHint');
-    if (conf >= MC.target) { hint.className = 'mc-hint ok'; hint.innerHTML = svg('check') + `<span>This clears Saarthi's 90% confidence target.</span>`; }
+    if (conf >= MC.target) { hint.className = 'mc-hint ok'; hint.innerHTML = svg('check') + `<span>This clears Iraada's 90% confidence target.</span>`; }
     else {
       const fix = findCover(cfg, cfg.invest);
       hint.className = 'mc-hint';
@@ -369,7 +369,7 @@
       { q: 'A premium waiver rider…', o: ['Returns all premiums at the end', 'Keeps the policy running if you are disabled', 'Doubles the cover'], a: 1, why: 'The insurer pays the remaining premiums for you.' }] },
     { t: 'What happens in a claim', d: 'The moment the policy exists for.', m: 3, s: [
       ['The steps', 'The nominee tells the insurer, submits the death certificate, ID and bank details, and the insurer pays into the nominee\'s account. Death claims without investigation must be settled within 15 days.', 'Keep your nominee updated and tell them the policy exists. Most delays come from missing papers.'],
-      ['Honesty at purchase', 'Claims are most often disputed when health or habits were hidden on the form. Declare everything. After three years a policy cannot be questioned on those grounds.', 'Saarthi asks plainly and never fills the form for you.'],
+      ['Honesty at purchase', 'Claims are most often disputed when health or habits were hidden on the form. Declare everything. After three years a policy cannot be questioned on those grounds.', 'Iraada asks plainly and never fills the form for you.'],
       { q: 'The best way to protect a future claim is…', o: ['Buy the costliest plan', 'Declare health and habits truthfully', 'Buy from two insurers'], a: 1, why: 'Full disclosure is what makes a claim smooth.' }] },
     { t: 'Tax, briefly', d: 'What you save, and what stays tax-free.', m: 2, s: [
       ['Two sections to know', 'Under the old tax regime, premiums count towards the Section 80C deduction of up to ₹1.5 lakh. The death benefit your family receives is tax-free under Section 10(10D).', 'The new tax regime does not give the 80C deduction. Tax rules change, so check the current year.'],
@@ -430,13 +430,13 @@
 
   /* ---------- ASK ---------- */
   let lang = 'en', speakOn = true, listening = false, orbLevel = 0;
-  const HELLO = { en: 'Hello, I am Saarthi. Ask me anything about life cover. I will not try to sell you anything.', hi: 'नमस्ते, मैं सारथी हूँ। जीवन बीमा के बारे में कुछ भी पूछिए। मैं आपको कुछ बेचने की कोशिश नहीं करूँगा।', bn: 'নমস্কার, আমি সারথি। জীবন বিমা নিয়ে যা খুশি জিজ্ঞাসা করুন।', ta: 'வணக்கம், நான் சாரதி. ஆயுள் காப்பீடு பற்றி எதையும் கேளுங்கள்.', te: 'నమస్కారం, నేను సారథి. జీవిత బీమా గురించి ఏదైనా అడగండి.', mr: 'नमस्कार, मी सारथी. जीवन विम्याबद्दल काहीही विचारा.' };
+  const HELLO = { en: 'Hello, I am Iraada. Ask me anything about life cover. I will not try to sell you anything.', hi: 'नमस्ते, मैं इरादा हूँ। जीवन बीमा के बारे में कुछ भी पूछिए। मैं आपको कुछ बेचने की कोशिश नहीं करूँगा।', bn: 'নমস্কার, আমি ইরাদা। জীবন বিমা নিয়ে যা খুশি জিজ্ঞাসা করুন।', ta: 'வணக்கம், நான் இராதா. ஆயுள் காப்பீடு பற்றி எதையும் கேளுங்கள்.', te: 'నమస్కారం, నేను ఇరాదా. జీవిత బీమా గురించి ఏదైనా అడగండి.', mr: 'नमस्कार, मी इरादा. जीवन विम्याबद्दल काहीही विचारा.' };
   const SUGG = { en: ['How much cover do I need?', 'How sure are you?', 'Term plan or ULIP?', 'Will anyone call me?', 'What happens in a claim?', 'Why buy at my age?'], hi: ['मुझे कितना कवर चाहिए?', 'टर्म प्लान या यूलिप?', 'क्या कोई मुझे कॉल करेगा?', 'क्लेम में क्या होता है?'] };
   const INTENTS = [
     { k: ['how much', 'cover do i', 'kitna', 'कितना', 'need'], en: () => NEED ? `From your answers, about ₹${lakh(NEED.cover)}. That replaces ₹${inr(S.spend * 1000)} a month for ${S.years} years, clears ₹${lakh(S.loans)} of loans and funds your goals, after counting your ₹${lakh(S.savings)} of savings.` : 'A common starting point is 10 to 15 times your yearly income, plus your loans. The planner works out an exact figure from your expenses and goals in about 90 seconds.', hi: () => NEED ? `आपके जवाबों के हिसाब से लगभग ₹${lakh(NEED.cover)}। इससे ${S.years} साल तक हर महीने ₹${inr(S.spend * 1000)} का खर्च, आपका कर्ज़ और आपके लक्ष्य पूरे हो जाते हैं।` : 'आम तौर पर सालाना आय का 10 से 15 गुना और साथ में आपका कर्ज़। प्लानर 90 सेकंड में सही रकम निकाल देता है।', link: ['#plan', 'Open the planner'] },
     { k: ['ulip', 'endowment', 'difference', 'यूलिप', 'vs', 'invest'], en: () => 'A term plan is pure protection: low premium, large cover, nothing back if you outlive it. A ULIP adds market-linked investing with a five-year lock-in. Fix the cover with term first, then decide where your savings should go.', hi: () => 'टर्म प्लान सिर्फ़ सुरक्षा है: कम प्रीमियम, बड़ा कवर। यूलिप में सुरक्षा के साथ निवेश भी होता है और पाँच साल का लॉक-इन रहता है। पहले टर्म से कवर तय कीजिए, फिर बचत का फ़ैसला कीजिए।', link: ['#learn', 'Read the 4-minute lesson'] },
     { k: ['call', 'agent', 'human', 'कॉल', 'phone', 'spam'], en: () => 'No. Sales calls are off by default and your number is never shared with tele-callers. If you want to speak to a licensed adviser, you pick a time and get exactly one call.', hi: () => 'नहीं। सेल्स कॉल बंद हैं और आपका नंबर किसी टेली-कॉलर को नहीं दिया जाता। सलाहकार से बात करनी हो तो समय आप चुनेंगे और सिर्फ़ एक कॉल आएगी।', link: ['#track', 'Book a slot'] },
-    { k: ['claim', 'क्लेम', 'reject', 'nominee'], en: () => 'Your nominee informs the insurer and shares the death certificate, ID and bank details. In Saarthi the papers are collected from home, and the status is read out in their language. Honest health disclosure at purchase is what keeps a claim smooth.', hi: () => 'नॉमिनी बीमा कंपनी को सूचना देता है और मृत्यु प्रमाण पत्र, पहचान पत्र और बैंक विवरण देता है। सारथी में काग़ज़ घर से लिए जाते हैं और स्थिति आपकी भाषा में बताई जाती है।', link: ['#learn', 'See the claim lesson'] },
+    { k: ['claim', 'क्लेम', 'reject', 'nominee'], en: () => 'Your nominee informs the insurer and shares the death certificate, ID and bank details. In Iraada the papers are collected from home, and the status is read out in their language. Honest health disclosure at purchase is what keeps a claim smooth.', hi: () => 'नॉमिनी बीमा कंपनी को सूचना देता है और मृत्यु प्रमाण पत्र, पहचान पत्र और बैंक विवरण देता है। इरादा में काग़ज़ घर से लिए जाते हैं और स्थिति आपकी भाषा में बताई जाती है।', link: ['#learn', 'See the claim lesson'] },
     { k: ['age', 'young', 'early', 'wait', 'later', 'उम्र', 'why buy'], en: () => `Because the premium is fixed on the day you buy. At ${S.age}, ₹1 crore of cover costs roughly ₹${inr(ratePerLakh(S.age) * 100)} a year. Ten years later the same cover is about ₹${inr(ratePerLakh(S.age + 10) * 100)} a year, for the rest of the term.`, hi: () => `क्योंकि प्रीमियम ख़रीद के दिन तय हो जाता है। ${S.age} की उम्र में ₹1 करोड़ का कवर लगभग ₹${inr(ratePerLakh(S.age) * 100)} सालाना है। दस साल बाद यही कवर लगभग ₹${inr(ratePerLakh(S.age + 10) * 100)} सालाना पड़ेगा।`, link: ['#learn', 'Try the cost-of-waiting slider'] },
     { k: ['rider', 'critical', 'accident', 'राइडर'], en: () => 'Riders are optional add-ons. Critical illness pays a lump sum on diagnosis, accident cover pays extra, and premium waiver keeps the policy alive if you cannot work. Switch each on and off in the what-if lab to see the price change.', hi: () => 'राइडर वैकल्पिक जोड़ हैं। गंभीर बीमारी पर एकमुश्त रकम, दुर्घटना पर अतिरिक्त भुगतान और काम न कर पाने पर प्रीमियम माफ़ी। प्लानर में इन्हें चालू-बंद करके कीमत देखिए।', link: ['#plan', 'Open the what-if lab'] },
     { k: ['tax', '80c', 'टैक्स'], en: () => 'Under the old tax regime, premiums count towards the Section 80C limit of ₹1.5 lakh. The death benefit is tax-free under Section 10(10D). The new regime has no 80C deduction, so check which one you file under.', hi: () => 'पुरानी कर व्यवस्था में प्रीमियम धारा 80C की ₹1.5 लाख की सीमा में गिना जाता है। मृत्यु लाभ धारा 10(10D) के तहत कर-मुक्त है।' },
@@ -509,7 +509,7 @@
     ['check', 'Plan locked', 'Your choice and price are held for 15 days. Nothing is charged yet.', ''],
     ['id', 'Paperless KYC', 'Aadhaar and PAN are fetched from DigiLocker with your consent. About two minutes, no photocopies.', '<button class="btn btn-primary btn-sm" data-adv>Verify with DigiLocker</button>'],
     ['pulse', 'Health check at home', 'A technician visits in a slot you choose. For lower covers a short video call is enough.', '<div class="slots"><button class="chip" data-adv>Tomorrow 8:00 am</button><button class="chip" data-adv>Sat 9:30 am</button></div>'],
-    ['rupee', 'First premium', 'Paid by UPI AutoPay straight to SBI Life. Saarthi never holds your money.', '<button class="btn btn-primary btn-sm" data-adv>Approve UPI AutoPay</button>'],
+    ['rupee', 'First premium', 'Paid by UPI AutoPay straight to SBI Life. Iraada never holds your money.', '<button class="btn btn-primary btn-sm" data-adv>Approve UPI AutoPay</button>'],
     ['file', 'Policy issued', 'Your e-policy is saved to DigiLocker and your e-Insurance Account. The 30-day free-look period starts now.', '<button class="btn btn-ghost btn-sm" data-adv>View e-policy</button>'],
     ['box', 'Welcome kit at your door', 'A printed policy copy and a nominee card are delivered by the doorstep partner. Your nominee gets a short voice note explaining what to do if they ever need to claim.', '<div class="door"><img src="assets/rider.jpg" alt="A delivery rider on a motorbike in city traffic"><div><b>Arriving today, 5:10 to 5:40 pm</b>Rider is 2.4 km away. Hand over the signed proposal copy at the door.<div class="eta"><i id="etaBar"></i></div></div></div>']
   ];
@@ -536,15 +536,15 @@
   function handoff(slot) {
     if (!NEED) return;
     try {
-      const prev = JSON.parse(localStorage.getItem('saarthi_handoff') || 'null') || {};
-      localStorage.setItem('saarthi_handoff', JSON.stringify({ S, plan: PLANS[C.plan].name, cover: C.cover, term: C.term, prem: C.prem, conf: C.conf, slot: slot || prev.slot || '', lang: { en: 'English', hi: 'Hindi', bn: 'Bengali', ta: 'Tamil', te: 'Telugu', mr: 'Marathi' }[lang], at: Date.now() }));
+      const prev = JSON.parse(localStorage.getItem('iraada_handoff') || 'null') || {};
+      localStorage.setItem('iraada_handoff', JSON.stringify({ S, plan: PLANS[C.plan].name, cover: C.cover, term: C.term, prem: C.prem, conf: C.conf, slot: slot || prev.slot || '', lang: { en: 'English', hi: 'Hindi', bn: 'Bengali', ta: 'Tamil', te: 'Telugu', mr: 'Marathi' }[lang], at: Date.now() }));
     } catch (e) { /* storage unavailable */ }
   }
   let trackDone = false;
   enter.track = () => { if (!NEED) { C.prem = premiumYear(C.cover, C.term, C) / 12; } syncPolicy(); renderTL(); if (G && !trackDone) { trackDone = true; G.from('.tl-item', { opacity: 0, x: -18, duration: .5, ease: 'power3.out', stagger: .08, delay: .1 }); G.from('.rail > *', { opacity: 0, y: 22, duration: .55, ease: 'power3.out', stagger: .1, delay: .2 }); } };
 
   /* ---------- CARE: keeping the cover ---------- */
-  const CARE = { ch: 'WhatsApp', opt: 'keep', lapsed: false };
+  const CARE = { ch: 'WhatsApp', opt: DEMO === 'stop' ? 'stop' : 'keep', lapsed: false };
   const REMS = {
     en: [['7 days before', p => `Your SBI Life premium of ₹${p} is due next week. Nothing to do if AutoPay is on.`], ['1 day before', p => `Tomorrow: ₹${p} keeps your family's cover running for another month.`], ['On the due date', p => `Today is the due date. Pay ₹${p} in one tap. Your cover is still active.`], ['Day 10 of the grace period', p => `Your cover is safe for 20 more days. If money is tight this month, see your options before it stops.`]],
     hi: [['7 दिन पहले', p => `आपका SBI Life प्रीमियम ₹${p} अगले हफ़्ते देय है। AutoPay चालू है तो कुछ नहीं करना।`], ['1 दिन पहले', p => `कल: ₹${p} से आपके परिवार का कवर एक और महीने चलता रहेगा।`], ['देय तिथि पर', p => `आज देय तिथि है। एक टैप में ₹${p} भरें। आपका कवर अभी चालू है।`], ['ग्रेस अवधि का 10वाँ दिन', p => `आपका कवर 20 दिन और सुरक्षित है। इस महीने पैसे की तंगी हो तो कवर रुकने से पहले विकल्प देखें।`]]
@@ -604,7 +604,7 @@
     h += `<text x="${L - 12}" y="140" text-anchor="end" style="fill:#1b1640;font-weight:600">Exit to a deposit</text><rect class="y5b" x="${L}" y="128" width="${x(exit) - L}" height="18" rx="6" fill="#00b5ef"/><text x="${x(exit) + 8}" y="142" style="fill:#075f80;font-weight:700">₹${l1(exit)}</text>`;
     h += `<text x="${x(lo)}" y="98" text-anchor="middle">poor markets ₹${l1(lo)}</text><text x="${x(hi)}" y="38" text-anchor="middle">good markets ₹${l1(hi)}</text>`;
     $('#y5Chart').innerHTML = h;
-    $('#y5Line').innerHTML = `Your fund is worth about <b>₹${l1(now)}</b> today. Staying ends ahead of exiting in <b>${pc(ahead)} of 100</b> simulated futures, and behind in ${100 - pc(ahead)}. Staying also keeps the life cover and premium waiver attached to the plan. Either choice is yours, and Saarthi will not call to change your mind.`;
+    $('#y5Line').innerHTML = `Your fund is worth about <b>₹${l1(now)}</b> today. Staying ends ahead of exiting in <b>${pc(ahead)} of 100</b> simulated futures, and behind in ${100 - pc(ahead)}. Staying also keeps the life cover and premium waiver attached to the plan. Either choice is yours, and Iraada will not call to change your mind.`;
   }
   enter.care = () => { renderCare(); if (G) { G.from('#v-care .card', { opacity: 0, y: 22, duration: .55, ease: 'power3.out', stagger: .08, clearProps: 'transform' }); G.from('#y5Chart .y5b', { scaleX: 0, transformOrigin: '0 50%', duration: .8, ease: 'power3.out', stagger: .15, delay: .3 }); } };
 

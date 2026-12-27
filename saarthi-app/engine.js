@@ -1,4 +1,4 @@
-/* Saarthi engine — shared maths for the advisor window. All figures are illustrative. */
+/* Iraada engine — shared maths for the advisor window. All figures are illustrative. */
 (function () {
   'use strict';
   // Illustrative yearly rate per Rs 1 lakh of term cover, by age at entry.

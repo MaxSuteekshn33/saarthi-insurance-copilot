@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saarthi for advisors — the agent window (student concept for IdeationX 3.0)</title>
-<meta name="description" content="Student concept prototype: the advisor side of Saarthi. An SBI Life agent sees who asked for a conversation, which families are under-covered, and what to say, backed by a Monte Carlo simulation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='16' fill='%23292075'/%3E%3Cpath d='M17 8.5c3 2.4 5.6 3 8 3.2 0 7-2.6 11.6-8 14-5.4-2.4-8-7-8-14 2.4-.2 5-.8 8-3.2z' fill='none' stroke='%2300b5ef' stroke-width='2'/%3E%3Cpath d='M13.6 17.2l2.5 2.5 4.4-4.8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Iraada for advisors — the agent window (student concept for IdeationX 3.0)</title>
+<meta name="description" content="Student concept prototype: the advisor side of Iraada. An SBI Life agent sees who asked for a conversation, which families are under-covered, and what to say, backed by a Monte Carlo simulation.">
 <link rel="canonical" href="https://saarthi-insurance-copilot.vercel.app/agent.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,14 +21,14 @@
   <div class="login-art">
     <img src="assets/river.jpg" alt="A father holding his child, looking at lights across a river at dusk">
     <div class="login-quote">
-      <span class="eyebrow" style="color:#fff"><i></i>Saarthi for advisors</span>
+      <span class="eyebrow" style="color:#fff"><i></i>Iraada for advisors</span>
       <p class="display">Fewer cold calls. More conversations people <em>asked</em> for.</p>
     </div>
   </div>
   <form class="login-card" id="loginForm">
-    <a class="brand" href="index.html" aria-label="Saarthi buyer window">
+    <a class="brand" href="index.html" aria-label="Iraada buyer window">
       <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#292075"/><path d="M17 8.5c3 2.4 5.6 3 8 3.2 0 7-2.6 11.6-8 14-5.4-2.4-8-7-8-14 2.4-.2 5-.8 8-3.2z" fill="none" stroke="#00b5ef" stroke-width="2" stroke-linejoin="round"/><path d="M13.6 17.2l2.5 2.5 4.4-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="brand-name">Saarthi</span>
+      <span class="brand-name">Iraada</span>
     </a>
     <div>
       <h1 class="display" style="font-size:44px">Advisor sign-in</h1>
@@ -51,9 +52,9 @@
 
 <header class="top" id="top">
   <div class="wrap top-in">
-    <a class="brand" href="#today" aria-label="Saarthi advisor home">
+    <a class="brand" href="#today" aria-label="Iraada advisor home">
       <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#292075"/><path d="M17 8.5c3 2.4 5.6 3 8 3.2 0 7-2.6 11.6-8 14-5.4-2.4-8-7-8-14 2.4-.2 5-.8 8-3.2z" fill="none" stroke="#00b5ef" stroke-width="2" stroke-linejoin="round"/><path d="M13.6 17.2l2.5 2.5 4.4-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="brand-name">Saarthi</span>
+      <span class="brand-name">Iraada</span>
       <span class="brand-tag">Advisor window<br>student concept</span>
     </a>
     <nav class="nav" aria-label="Primary">
@@ -75,7 +76,7 @@
       <div>
         <span class="eyebrow"><i></i><span id="todayDate">Today</span></span>
         <h1 class="display" style="font-size:clamp(38px,4.6vw,60px);margin-top:10px">Good day, <span id="helloName">Priya</span>. <em id="helloLine">Five families need you today.</em></h1>
-        <p class="lede" style="margin-top:12px">Saarthi re-ran the simulation for every client in your book overnight. Here is who asked to talk, who is under-covered and whose renewal may slip.</p>
+        <p class="lede" style="margin-top:12px">Iraada re-ran the simulation for every client in your book overnight. Here is who asked to talk, who is under-covered and whose renewal may slip.</p>
       </div>
       <div class="card guard">
         <i data-ic="shield"></i>
@@ -90,7 +91,7 @@
         <div id="leads" class="rows"></div>
       </section>
       <section class="card blk">
-        <div class="blk-head"><div><h2>Next best conversations</h2><p class="muted small">Ranked by how much the family's safety improves and how soon it matters.</p></div><span class="pill">Ranked by Saarthi</span></div>
+        <div class="blk-head"><div><h2>Next best conversations</h2><p class="muted small">Ranked by how much the family's safety improves and how soon it matters.</p></div><span class="pill">Ranked by Iraada</span></div>
         <div id="nba" class="rows"></div>
       </section>
     </div>
@@ -174,7 +175,7 @@
 <div class="view" id="v-shelf">
   <div class="wrap pad">
     <div class="list-head">
-      <div><span class="eyebrow"><i></i>Plan shelf</span><h1 class="display" style="font-size:clamp(34px,4vw,52px);margin-top:8px">SBI Life's plans, sorted by the job they do.</h1><p class="muted" style="margin-top:8px;max-width:62ch">Saarthi picks from this shelf when it recommends. Tap a need to see which plans fit and who they suit.</p></div>
+      <div><span class="eyebrow"><i></i>Plan shelf</span><h1 class="display" style="font-size:clamp(34px,4vw,52px);margin-top:8px">SBI Life's plans, sorted by the job they do.</h1><p class="muted" style="margin-top:8px;max-width:62ch">Iraada picks from this shelf when it recommends. Tap a need to see which plans fit and who they suit.</p></div>
       <div class="list-tools">
         <label class="skip" for="shelfSearch">Search plans</label>
         <input class="txt" id="shelfSearch" placeholder="Search a plan or feature" autocomplete="off">
@@ -190,7 +191,7 @@
 
 <footer>
   <div class="wrap">
-    <p><b>Saarthi is a student concept prototype</b> made for SBI Life's IdeationX 3.0 case competition. It is not an SBI Life product and is not affiliated with or endorsed by SBI Life, Sarvam AI or any other company named. The clients, leads and advisor shown are fictional.</p>
+    <p><b>Iraada is a student concept prototype</b> made for SBI Life's IdeationX 3.0 case competition. It is not an SBI Life product and is not affiliated with or endorsed by SBI Life, Sarvam AI or any other company named. The clients, leads and advisor shown are fictional.</p>
     <p>All premiums, scores and outcomes are illustrative calculations, not quotes or advice. Plan names are real SBI Life products, described from public brochures; check sbilife.co.in for current terms. The renewal-risk score is a simple demonstration model, not one trained on real policy data.</p>
   </div>
 </footer>

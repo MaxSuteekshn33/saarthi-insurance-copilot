@@ -1,6 +1,6 @@
-# Saarthi
+# Iraada
 
-> Saarthi is a student concept prototype (SBI Life IdeationX 3.0 case competition) of a no-call life insurance co-pilot for India. It runs a Monte Carlo simulation (5,000 futures per plan) to recommend how much life cover a family needs, with a confidence score and the working shown. It is not an SBI Life product and sells nothing.
+> Iraada is a student concept prototype (SBI Life IdeationX 3.0 case competition) of a no-call life insurance co-pilot for India. It runs a Monte Carlo simulation (5,000 futures per plan) to recommend how much life cover a family needs, with a confidence score and the working shown. It is not an SBI Life product and sells nothing.
 
 ## Read these
 - [How it works](https://saarthi-insurance-copilot.vercel.app/how-it-works.html): method, every assumption, and a worked example

@@ -1,4 +1,4 @@
-# Saarthi — a no-call insurance co-pilot
+# Iraada — a no-call insurance co-pilot
 
 Student concept prototype for SBI Life's IdeationX 3.0 case competition. It is not an SBI Life product and is not affiliated with or endorsed by any company named in it. All prices and simulation results are illustrative.
 
@@ -28,5 +28,5 @@ Photos are free-licence images from Unsplash; the people shown have no connectio
 ## Version 2 (21 Dec 2026)
 - `saarthi-app/index.html` is the buyer window; `saarthi-app/agent.html` is the advisor window (demo sign-in, no real account).
 - `saarthi-app/products.js` holds SBI Life's current plans, summarised from sbilife.co.in; `engine.js` is the shared simulation for the advisor window.
-- `deliverables/Saarthi_Research_Note.pdf` is the 8-page research note (source: `research-note.html`).
+- `deliverables/Iraada_Research_Note.pdf` is the 8-page research note (source: `research-note.html`).
 - Voice partner is Sarvam AI throughout. To preview locally: `python3 -m http.server 4173 --directory saarthi-app`.
